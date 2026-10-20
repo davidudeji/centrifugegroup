@@ -326,7 +326,7 @@ export const mockOrders: Order[] = [
     tax: 166500,
     discount: 50000,
     total: 2361500,
-    paymentMethod: 'Bank Transfer / Paystack',
+    paymentMethod: 'Direct Wire / Paystack',
     paymentStatus: 'paid',
     orderStatus: 'shipped',
     shippingAddress: {
@@ -411,7 +411,7 @@ export const mockOrders: Order[] = [
     tax: 99750,
     discount: 0,
     total: 1444750,
-    paymentMethod: 'Bank Transfer',
+    paymentMethod: 'Direct Wire',
     paymentStatus: 'pending',
     orderStatus: 'pending',
     shippingAddress: {

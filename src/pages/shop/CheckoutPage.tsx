@@ -76,7 +76,7 @@ export const CheckoutPage: React.FC = () => {
         tax,
         discount: 0,
         total,
-        paymentMethod: paymentMethod === 'paystack' ? 'Paystack / Online Card' : 'Direct Bank Wire',
+        paymentMethod: paymentMethod === 'paystack' ? 'Paystack / Online Card' : 'Direct Corporate Wire',
         paymentStatus: paymentResult.success ? 'paid' : 'pending',
         orderStatus: 'processing',
         shippingAddress,
@@ -127,13 +127,12 @@ export const CheckoutPage: React.FC = () => {
           ].map((s) => (
             <div key={s.num} className="flex items-center gap-2">
               <div
-                className={`h-7 w-7 rounded-full flex items-center justify-center font-bold font-mono transition-colors ${
-                  step === s.num
+                className={`h-7 w-7 rounded-full flex items-center justify-center font-bold font-mono transition-colors ${step === s.num
                     ? 'bg-[#008DDA] text-white'
                     : step > s.num
-                    ? 'bg-[#10B981] text-white'
-                    : 'bg-[#F5F7FA] text-[#64748B]'
-                }`}
+                      ? 'bg-[#10B981] text-white'
+                      : 'bg-[#F5F7FA] text-[#64748B]'
+                  }`}
               >
                 {step > s.num ? <Check className="h-3.5 w-3.5" /> : s.num}
               </div>
@@ -259,35 +258,33 @@ export const CheckoutPage: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div
                 onClick={() => setPaymentMethod('paystack')}
-                className={`p-4 rounded-[10px] border cursor-pointer transition-all ${
-                  paymentMethod === 'paystack'
+                className={`p-4 rounded-[10px] border cursor-pointer transition-all ${paymentMethod === 'paystack'
                     ? 'border-[#008DDA] bg-[#008DDA]/5 ring-1 ring-[#008DDA]'
                     : 'border-[#E2E8F0] hover:border-[#E2E8F0]'
-                }`}
+                  }`}
               >
                 <div className="flex items-center gap-2">
                   <CreditCard className="h-5 w-5 text-[#008DDA]" />
                   <span className="text-sm font-bold text-[#1A1A1A]">Instant Card & Transfer (Paystack)</span>
                 </div>
                 <p className="text-xs text-[#64748B] mt-1">
-                  Mastercard, Visa, Verve, USSD, and instant Nigerian bank account transfer.
+                  Mastercard, Visa, Verve, USSD, and instant Nigerian electronic account transfer.
                 </p>
               </div>
 
               <div
                 onClick={() => setPaymentMethod('transfer')}
-                className={`p-4 rounded-[10px] border cursor-pointer transition-all ${
-                  paymentMethod === 'transfer'
+                className={`p-4 rounded-[10px] border cursor-pointer transition-all ${paymentMethod === 'transfer'
                     ? 'border-[#008DDA] bg-[#008DDA]/5 ring-1 ring-[#008DDA]'
                     : 'border-[#E2E8F0] hover:border-[#E2E8F0]'
-                }`}
+                  }`}
               >
                 <div className="flex items-center gap-2">
                   <Building className="h-5 w-5 text-[#1A1A1A]" />
                   <span className="text-sm font-bold text-[#1A1A1A]">Direct Corporate Invoice Transfer</span>
                 </div>
                 <p className="text-xs text-[#64748B] mt-1">
-                  Generates an electronic commercial proforma invoice for corporate wire transfer.
+                  Generates an electronic commercial proformance invoice for corporate wire transfer.
                 </p>
               </div>
             </div>

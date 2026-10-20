@@ -1,4 +1,4 @@
-﻿import React from 'react'
+import React from 'react'
 import { Link } from 'react-router-dom'
 import { SEO } from '../../components/ui/SEO'
 import {
@@ -103,7 +103,7 @@ export const ServicesPage: React.FC = () => {
       title: 'ENTERPRISE SOLUTIONS',
       subtitle: 'Integrated ERP, Workflow Automation & Core Ledgers',
       description:
-        'Turnkey ERP implementations, banking rails, and automated compliance pipelines tailored to complex regulatory environments across West Africa and emerging markets.',
+        'Turnkey ERP implementations, enterprise operational frameworks, and automated compliance pipelines tailored to complex regulatory environments across West Africa and emerging markets.',
       links: [
         { label: 'ERP (Enterprise Resource Planning)', href: '/solutions/optimax' },
         { label: 'Custom IT Solutions', href: '/solutions/enterprise' },

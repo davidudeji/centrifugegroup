@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react'
+import React, { useState } from 'react'
 import {
   ArrowRight,
   BriefcaseBusiness,
@@ -18,7 +18,7 @@ import { Button } from '../ui/Button'
 
 type StepKey = 1 | 2 | 3 | 4 | 5
 
-export const BankingProcessStudio: React.FC = () => {
+export const ProjectManagementStudio: React.FC = () => {
   const [selectedStep, setSelectedStep] = useState<StepKey>(1)
   const [isRefreshing, setIsRefreshing] = useState(false)
 
@@ -273,4 +273,4 @@ export const BankingProcessStudio: React.FC = () => {
   )
 }
 
-export default BankingProcessStudio
+export default ProjectManagementStudio

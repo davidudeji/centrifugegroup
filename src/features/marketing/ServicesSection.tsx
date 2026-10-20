@@ -70,7 +70,7 @@ const pillars = [
     icon: BarChart3,
     title: 'Enterprise Solutions',
     description:
-      'ERP, banking rails, and operational platforms designed for complex regulatory and multi-entity environments.',
+      'ERP, project delivery frameworks, and operational platforms designed for complex regulatory and multi-entity environments.',
     links: [
       { label: 'Optimax ERP core suite', href: '/solutions/optimax' },
       { label: 'Project Development & Management Studio', href: '/solutions/project-development-management' },

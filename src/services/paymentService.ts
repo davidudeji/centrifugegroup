@@ -1,5 +1,5 @@
 // Payment Service Abstraction
-// Supports pluggable providers (Paystack, Flutterwave, Stripe, Bank Transfer, etc.)
+// Supports pluggable providers (Paystack, Flutterwave, Stripe, Direct Wire Transfer, etc.)
 
 export interface PaymentIntentOptions {
   amount: number

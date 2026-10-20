@@ -1,14 +1,14 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, HeartPulse, Truck, Building2, Landmark, Store, Landmark as Bank } from 'lucide-react'
+import { ArrowRight, HeartPulse, Truck, Building2, Landmark, Store, BriefcaseBusiness } from 'lucide-react'
 
 const industries = [
   {
-    id: 'banking',
+    id: 'project-management',
     name: 'Project Development & Management',
-    icon: Bank,
-    challenge: 'Rigid monolithic legacy stacks with slow reconciliation and fragmented reporting.',
-    solution: 'Decoupled event-driven architecture, automated workflows, and audit-ready integrations.',
+    icon: BriefcaseBusiness,
+    challenge: 'Fragmented project governance, unclear deliverables, and budget variances across complex teams.',
+    solution: 'Structured stage-gate lifecycles, live milestone control, and practical project management training.',
     slug: '/solutions/project-development-management',
     accentColor: '#0756A5',
   },

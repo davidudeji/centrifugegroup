@@ -1,4 +1,4 @@
-﻿import React from 'react'
+import React from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { SEO } from '../../components/ui/SEO'
 import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react'
@@ -112,7 +112,7 @@ const serviceDatabase: Record<string, ServiceData> = {
     ],
     process: [
       { step: '01', title: 'Load Audit', desc: 'On-site power and telemetry audit measuring true surge requirements.' },
-      { step: '02', title: 'Hardware Sizing', desc: 'Selecting calibrated inverters, battery banks, and sensor nodes.' },
+      { step: '02', title: 'Hardware Sizing', desc: 'Selecting calibrated inverters, battery storage arrays, and sensor nodes.' },
       { step: '03', title: 'Turnkey Installation', desc: 'Physical deployment, cable management, and telemetry commissioning.' },
       { step: '04', title: 'Remote Monitoring', desc: 'Connecting hardware to cloud telemetry boards for automated alerts.' },
     ],

@@ -1,9 +1,9 @@
-﻿import React from 'react'
+import React from 'react'
 import { SEO } from '../../components/ui/SEO'
-import { BankingProcessStudio } from '../../components/studio/BankingProcessStudio'
+import { ProjectManagementStudio } from '../../components/studio/ProjectManagementStudio'
 import { BriefcaseBusiness, Gauge, GraduationCap } from 'lucide-react'
 
-export const BankingFrameworkPage: React.FC = () => {
+export const ProjectDevelopmentManagementPage: React.FC = () => {
   return (
     <div className="dark-page min-h-screen pt-28 pb-14">
       <SEO
@@ -39,11 +39,12 @@ export const BankingFrameworkPage: React.FC = () => {
           </div>
         </div>
 
-        <BankingProcessStudio />
+        <ProjectManagementStudio />
       </div>
     </div>
   )
 }
 
-export default BankingFrameworkPage
+export const ProjectManagementPage = ProjectDevelopmentManagementPage
+export default ProjectDevelopmentManagementPage
 

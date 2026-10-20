@@ -1,4 +1,4 @@
-﻿import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 
 // Layouts
@@ -9,7 +9,7 @@ import { AdminLayout } from './components/layout/AdminLayout'
 import { HomePage } from './pages/public/HomePage'
 import { AboutPage } from './pages/public/AboutPage'
 import { SolutionsPage } from './pages/public/SolutionsPage'
-import { BankingFrameworkPage } from './pages/public/BankingFrameworkPage'
+import { ProjectDevelopmentManagementPage } from './pages/public/ProjectDevelopmentManagementPage'
 import { OptimaxPage } from './pages/public/OptimaxPage'
 import { LogisticsPage } from './pages/public/LogisticsPage'
 import { HealthcarePage } from './pages/public/HealthcarePage'
@@ -98,10 +98,10 @@ export default function App() {
             <Route path="/solutions" element={<SolutionsPage />} />
             <Route
               path="/solutions/project-development-management"
-              element={<BankingFrameworkPage />}
+              element={<ProjectDevelopmentManagementPage />}
             />
             <Route
-              path="/solutions/banking-framework"
+              path="/solutions/project-management"
               element={
                 <Navigate
                   to="/solutions/project-development-management"

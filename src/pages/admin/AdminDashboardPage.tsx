@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SEO } from '../../components/ui/SEO'
 import { StatCard } from '../../components/ui/StatCard'
-import { BankingProcessStudio } from '../../components/studio/BankingProcessStudio'
+import { ProjectManagementStudio } from '../../components/studio/ProjectManagementStudio'
 import { mockOrders, mockProducts } from '../../data/mockData'
 import {
   DollarSign,
@@ -62,7 +62,7 @@ export const AdminDashboardPage: React.FC = () => {
 
       {/* ─── TEMPLATE B: TECHNICAL CAPABILITIES & VISUAL STUDIO DASHBOARD ─── */}
       {activeDashboardView === "project" ? (
-        <BankingProcessStudio />
+        <ProjectManagementStudio />
       ) : (
         /* ─── Store & Hardware Operations View ─── */
         <div className="space-y-8">
