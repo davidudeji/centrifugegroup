@@ -74,7 +74,7 @@ export const WhatWeBuildSection: React.FC = () => {
               Engineering digital solutions that scale with your ambition.
             </h2>
             <p className="mt-5 text-[1.0625rem] leading-[1.8] text-[#475569]">
-              We design and develop tailored software that helps organizations simplify operations,
+              We design and develop software that helps organizations simplify operations,
               connect systems, and create better experiences — from enterprise applications to
               cloud platforms built for long-term growth.
             </p>
