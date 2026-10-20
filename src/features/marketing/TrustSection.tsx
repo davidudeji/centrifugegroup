@@ -135,6 +135,43 @@ export const TrustSection: React.FC = () => {
           ))}
         </div>
       </div>
+
+      {/* Atmospheric horizon glow bridging into daylight */}
+      <div
+        aria-hidden="true"
+        className="absolute pointer-events-none"
+        style={{
+          bottom: '-15%',
+          left: '5%',
+          right: '5%',
+          height: '140px',
+          background:
+            'radial-gradient(ellipse at bottom, rgba(22, 119, 210, 0.32) 0%, rgba(7, 86, 165, 0.14) 45%, transparent 75%)',
+        }}
+      />
+      {/* Warm ambient horizon spark */}
+      <div
+        aria-hidden="true"
+        className="absolute pointer-events-none"
+        style={{
+          bottom: '-8%',
+          left: '30%',
+          right: '30%',
+          height: '90px',
+          background:
+            'radial-gradient(ellipse at bottom, rgba(242, 140, 40, 0.20) 0%, transparent 70%)',
+        }}
+      />
+      {/* Luminous horizon hairline */}
+      <div
+        aria-hidden="true"
+        className="absolute bottom-0 left-0 right-0 pointer-events-none z-10"
+        style={{
+          height: '1px',
+          background:
+            'linear-gradient(90deg, transparent 0%, rgba(242,140,40,0.5) 25%, rgba(96,171,255,0.6) 50%, rgba(242,140,40,0.35) 75%, transparent 100%)',
+        }}
+      />
     </section>
   )
 }

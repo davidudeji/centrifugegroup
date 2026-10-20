@@ -1,4 +1,4 @@
-﻿import React from 'react'
+import React from 'react'
 import { Link } from 'react-router-dom'
 import { SEO } from '../../components/ui/SEO'
 import {
@@ -69,7 +69,7 @@ export const OptimaxPage: React.FC = () => {
                 href="https://www.optimaxsuites.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[8px] bg-white border border-white/20 text-[#102A43] hover:border-[#0B1F33]/40 hover:bg-white/[0.08] hover:text-white hover:-translate-y-0.5 text-sm font-semibold transition-all duration-200"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[8px] bg-white/[0.04] border border-white/20 text-[#F0F4FF] hover:border-[#60ABFF]/40 hover:bg-white/[0.08] hover:text-white hover:-translate-y-0.5 text-sm font-semibold transition-all duration-200"
               >
                 <span>Visit OptimaxSuites.com</span>
                 <ArrowUpRight className="h-4 w-4" />
@@ -82,7 +82,7 @@ export const OptimaxPage: React.FC = () => {
       {/* â”€â”€â”€ Operational Problem vs Institutional Solution â”€â”€â”€ */}
       <section className="dark-section-b py-16 sm:py-20">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div className="p-8 rounded-[8px]  space-y-3 shadow-2xs">
+          <div className="dark-card p-8 space-y-3">
             <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#EF4444] block">
               THE OPERATIONAL PROBLEM
             </span>
@@ -97,7 +97,7 @@ export const OptimaxPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-8 rounded-[8px]  space-y-3 shadow-2xs">
+          <div className="dark-card p-8 space-y-3">
             <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#10B981] block">
               THE CENTRIFUGE SOLUTION
             </span>
@@ -135,21 +135,19 @@ export const OptimaxPage: React.FC = () => {
               return (
                 <div
                   key={m.name}
-                  className="dark-card p-6"
+                  className="dark-card p-6 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="h-10 w-10 rounded-[4px] bg-[#0F2C59]/10 text-[#F0F4FF] flex items-center justify-center mb-4 group-hover:bg-[rgba(7,86,165,0.5)] transition-colors duration-200">
+                    <div className="dark-icon-bubble mb-4">
                       <Icon className="h-5 w-5" />
                     </div>
                     <h3 className="text-[16px] font-bold text-[#F0F4FF] tracking-tight">
                       {m.name}
                     </h3>
-                    <p className="text-[13px] text-[#8BA4C8] leading-relaxed pt-1">
+                    <p className="text-[13px] text-[#8BA4C8] leading-relaxed pt-2">
                       {m.desc}
                     </p>
                   </div>
-                  <h4 className="text-[16px] font-semibold text-[#F0F4FF] mb-2">{m.name}</h4>
-                  <p className="text-[13px] text-[#8BA4C8] leading-relaxed">{m.desc}</p>
                 </div>
               )
             })}
@@ -160,7 +158,7 @@ export const OptimaxPage: React.FC = () => {
       {/* â”€â”€â”€ Proven Deployment Outcomes â”€â”€â”€ */}
       <section className="dark-section-b py-16">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="p-8 sm:p-10 rounded-[8px]  shadow-2xs">
+          <div className="dark-card p-8 sm:p-10">
             <div className="max-w-3xl mb-8">
               <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#60ABFF]">
                 MEASURABLE ROI
@@ -172,14 +170,14 @@ export const OptimaxPage: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {outcomes.map((out, idx) => (
-                <div key={idx} className="flex items-start gap-3 p-4 rounded-[4px] bg-white/[0.03] border border-white/[0.09]">
+                <div key={idx} className="flex items-start gap-3 p-4 rounded-[6px] bg-white/[0.03] border border-white/[0.09]">
                   <CheckCircle2 className="h-5 w-5 text-[#10B981] shrink-0 mt-0.5" />
                   <span className="text-[13.5px] text-[#F0F4FF] font-medium leading-relaxed">{out}</span>
                 </div>
               ))}
             </div>
 
-            <div className="mt-8 pt-6 border-t border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="mt-8 pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <span className="text-xs text-[#8BA4C8]">
                 Optimax instances support continuous offline billing with automatic conflict-free delta sync.
               </span>

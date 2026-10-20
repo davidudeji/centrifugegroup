@@ -255,39 +255,44 @@ img {
   justify-content: center;
   gap: 0.55rem;
   border-radius: 8px;
-  padding: 0.7rem 1.15rem;
+  padding: 0.7rem 1.25rem;
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  transition: all 200ms ease;
 }
 
 .cloud-primary-button {
-  border: 1px solid #0756A5;
-  background: #0756A5;
+  border: 1px solid #E87916;
+  background: #E87916;
   color: #fff;
+  box-shadow: 0 10px 24px rgba(232, 121, 22, 0.28);
 }
 
 .cloud-primary-button:hover {
-  border-color: #073B70;
-  background: #073B70;
+  border-color: #D0690E;
+  background: #D0690E;
+  box-shadow: 0 14px 30px rgba(232, 121, 22, 0.36);
+  transform: translateY(-1px);
 }
 
 .cloud-outline-button {
-  border: 1px solid #CBD5E1;
-  background: #fff;
-  color: #0756A5;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  background: rgba(255, 255, 255, 0.04);
+  color: #F0F4FF;
 }
 
 .cloud-outline-button:hover {
-  border-color: #0756A5;
-  color: #073B70;
+  border-color: rgba(96, 171, 255, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  transform: translateY(-1px);
 }
 
 .cloud-light-button {
-  border: 1px solid rgb(255 255 255 / 35%);
-  background: transparent;
-  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  background: rgba(255, 255, 255, 0.06);
+  color: #F0F4FF;
 }
 
 .site-footer {
@@ -337,7 +342,9 @@ img {
 }
 
 .cloud-light-button:hover {
-  background: rgb(255 255 255 / 10%);
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
 }
 
 .site-header {

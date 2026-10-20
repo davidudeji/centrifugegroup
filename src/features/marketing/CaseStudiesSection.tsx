@@ -8,8 +8,58 @@ export const CaseStudiesSection: React.FC = () => {
   const secondary = mockCaseStudies.slice(1, 3)
 
   return (
-    <section className="border-b border-[#E2E8F0] bg-[#F5F7FA] py-20 lg:py-28">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+    <section
+      className="relative overflow-hidden border-b border-[#E2E8F0] py-20 lg:py-28"
+      style={{
+        background:
+          'radial-gradient(ellipse 110% 48% at 50% 0%, #E9F2FD 0%, #F4F7FC 45%, #F5F7FA 100%)',
+      }}
+    >
+      {/* Horizon hairline connecting to ServicesSection */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px z-10"
+        style={{
+          background:
+            'linear-gradient(90deg, transparent 0%, rgba(242,140,40,0.5) 25%, rgba(96,171,255,0.6) 50%, rgba(242,140,40,0.35) 75%, transparent 100%)',
+        }}
+      />
+
+      {/* Atmospheric top lighting bleed from dark section above */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-56"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(7, 86, 165, 0.08) 0%, rgba(22, 119, 210, 0.03) 45%, transparent 100%)',
+        }}
+      />
+
+      {/* Ambient cyan lighting bloom */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute"
+        style={{
+          top: '-10%',
+          right: '15%',
+          width: '50%',
+          height: '380px',
+          background:
+            'radial-gradient(ellipse at top right, rgba(22, 119, 210, 0.09) 0%, transparent 70%)',
+        }}
+      />
+
+      {/* Subtle brand dot pattern tying to hero grid */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.03]"
+        style={{
+          backgroundImage: 'radial-gradient(#0756A5 1px, transparent 1px)',
+          backgroundSize: '32px 32px',
+        }}
+      />
+
+      <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
 
         {/* Header */}
         <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">

@@ -68,6 +68,29 @@ export const IndustriesSection: React.FC = () => {
         borderColor: 'rgba(255,255,255,0.07)',
       }}
     >
+      {/* Top horizon hairline */}
+      <div
+        aria-hidden="true"
+        className="absolute top-0 left-0 right-0 pointer-events-none z-10"
+        style={{
+          height: '1px',
+          background:
+            'linear-gradient(90deg, transparent 0%, rgba(96,171,255,0.5) 25%, rgba(242,140,40,0.5) 50%, rgba(96,171,255,0.35) 75%, transparent 100%)',
+        }}
+      />
+      {/* Top ambient glow */}
+      <div
+        aria-hidden="true"
+        className="absolute pointer-events-none"
+        style={{
+          top: '-15%',
+          left: '10%',
+          right: '10%',
+          height: '130px',
+          background:
+            'radial-gradient(ellipse at top, rgba(22,119,210,0.25) 0%, rgba(7,86,165,0.12) 40%, transparent 70%)',
+        }}
+      />
       {/* Grid texture */}
       <div
         aria-hidden="true"
