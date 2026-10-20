@@ -1,4 +1,4 @@
-﻿import React from 'react'
+import React from 'react'
 import { SEO } from '../../components/ui/SEO'
 import { HeroSection } from '../../features/marketing/HeroSection'
 import { TrustSection } from '../../features/marketing/TrustSection'
@@ -11,6 +11,8 @@ import { CaseStudiesSection } from "../../features/marketing/CaseStudiesSection"
 import { InsightsSection } from "../../features/marketing/InsightsSection";
 import { FinalCTASection } from "../../features/marketing/FinalCTASection";
 
+import { SectionDivider } from '../../components/ui/SectionDivider'
+
 export const HomePage: React.FC = () => {
   return (
     <div className="w-full">
@@ -20,11 +22,13 @@ export const HomePage: React.FC = () => {
       />
       <HeroSection />
       <TrustSection />
+      <SectionDivider color="#11143C" bgColor="#E9F2FD" variant="chevron" />
       <WhatWeBuildSection />
       <OptimaxShowcaseSection />
       <ProjectsShowcaseSection />
       <IndustriesSection />
       <ServicesSection />
+      <SectionDivider color="#11143C" bgColor="#E9F2FD" variant="chevron" />
       <CaseStudiesSection />
       <InsightsSection />
       <FinalCTASection />
