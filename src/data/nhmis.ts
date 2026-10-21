@@ -37,14 +37,14 @@ export const mandatoryDocLinks: MandatoryDocLink[] = [
     title: 'Ministry of Health Guide',
     url: 'http://nhmis.optimaxsuites.com/docs/ministry-of-health.html',
     audience: 'Health authorities, government decision-makers, HMIS teams & reporting stakeholders',
-    description: 'Strategic overview of governance, data ownership, national datasets, and implementation outcomes across the 36 states and FCT.',
+    description: 'Strategic overview of governance, data ownership, national datasets, and implementation considerations across the 36 states and FCT.',
     badge: 'Strategic & Governance',
   },
   {
     title: 'International Partners Guide',
     url: 'https://nhmis.optimaxsuites.com/docs/international-partners.html',
     audience: 'International programmes, development partners & technical organisations',
-    description: 'Standards alignment (DHIS2, HL7 FHIR R4, OAuth2), microservices architecture, and global deployability without country-specific lock-in.',
+    description: 'Documentation of DHIS2, HL7 FHIR R4, OAuth2, the described microservices architecture, and configuration for other deployments.',
     badge: 'Standards & Reusability',
   },
   {
@@ -63,7 +63,7 @@ export const mandatoryDocLinks: MandatoryDocLink[] = [
   },
 ]
 
-export const verifiedMetrics = [
+export const documentedMetrics = [
   { value: '372', label: 'Standard Data Elements', desc: 'Covering maternal, child health, malaria, HIV, nutrition, and surveillance' },
   { value: '37', label: 'Report Sections', desc: 'Directly mapped to national monthly summary forms' },
   { value: '36 + FCT', label: 'States Covered', desc: 'National scope across Primary, Secondary, and Tertiary facilities' },

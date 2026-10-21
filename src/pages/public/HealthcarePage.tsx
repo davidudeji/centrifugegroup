@@ -92,6 +92,7 @@ export const HealthcarePage: React.FC = () => {
               <p className="text-[14px] text-[#8BA4C8] mt-2">
                 For NGO and public health programmes, discovery may include field data capture, programme and beneficiary information, and coordinated reporting. Fit depends on each programme's scope, data governance, and interoperability requirements.
               </p>
+            </div>
             <div className="rounded-2xl border border-emerald-500/40 bg-gradient-to-r from-emerald-950/40 via-[#0E0D32] to-[#0A0923] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
               <div className="space-y-2 max-w-2xl">
                 <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-950/70 px-3 py-0.5 text-xs font-semibold text-emerald-300">
@@ -172,6 +173,5 @@ export const HealthcarePage: React.FC = () => {
 }
 
 export default HealthcarePage
-
 
 

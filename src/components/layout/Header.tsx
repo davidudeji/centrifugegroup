@@ -4,7 +4,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { ChevronDown, Menu, ShoppingBag, X } from 'lucide-react'
 import { brandAssets } from '../../assets'
 import { optimaXCloudLinks } from '../../data/optimaXCloud'
-import { nhmisNavLinks } from '../../data/nhmis'
+import { mandatoryDocLinks, nhmisNavLinks } from '../../data/nhmis'
 import { siteNavigationGroups, type NavigationGroup } from '../../data/navigation'
 import { useCartStore } from '../../stores/cartStore'
 
@@ -263,16 +263,13 @@ export const Header: React.FC = () => {
                 OptimaXCloud
               </Link>
               <Link
-                className={`site-header__nav-link ${location.pathname.startsWith('/nhmis') ? 'is-active text-emerald-400 font-semibold' : ''}`}
+                className={`site-header__nav-link ${location.pathname.startsWith('/nhmis') ? 'is-active font-semibold' : ''}`}
                 to="/nhmis/"
                 aria-current={location.pathname.startsWith('/nhmis') ? 'page' : undefined}
                 onMouseEnter={() => setOpenMenu(null)}
                 onFocus={() => setOpenMenu(null)}
               >
-                <span className="flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-                  <span>NHMIS Platform</span>
-                </span>
+                NHMIS Platform
               </Link>
             </nav>
 
@@ -432,34 +429,28 @@ export const Header: React.FC = () => {
                   aria-controls="mobile-nhmis-links"
                   onClick={() => setExpandedMobileGroup((current) => current === 'nhmis' ? null : 'nhmis')}
                 >
-                  <span className="flex items-center gap-2">
-                    <span className="h-2 w-2 rounded-full bg-[#10B981]" aria-hidden="true" />
-                    <span>NHMIS Platform</span>
-                  </span>
+                  NHMIS Platform
                   <ChevronDown size={16} aria-hidden="true" />
                 </button>
                 <div id="mobile-nhmis-links" hidden={expandedMobileGroup !== 'nhmis'}>
                   {nhmisNavLinks.map((item) => (
                     <Link key={item.path} to={item.path} aria-current={location.pathname === item.path ? 'page' : undefined} onClick={() => setMobileNavigationOpen(false)}>{item.label}</Link>
                   ))}
-                  <a
-                    href="http://nhmis.optimaxsuites.com/docs/ministry-of-health.html"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-emerald-400 font-medium"
-                    onClick={() => setMobileNavigationOpen(false)}
-                  >
-                    Ministry Documentation ↗
-                  </a>
-                  <a
-                    href="https://nhmis.optimaxsuites.com/docs/emr-vendors.html"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-emerald-400 font-medium"
-                    onClick={() => setMobileNavigationOpen(false)}
-                  >
-                    EMR Developer Guide ↗
-                  </a>
+                  <p className="px-4 pt-3 text-xs font-semibold uppercase tracking-wide text-slate-400">
+                    Documentation
+                  </p>
+                  {mandatoryDocLinks.map((doc) => (
+                    <a
+                      key={doc.url}
+                      href={doc.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#D99A63] font-medium"
+                      onClick={() => setMobileNavigationOpen(false)}
+                    >
+                      {doc.title} ↗
+                    </a>
+                  ))}
                 </div>
               </section>
               <Link className="site-mobile-nav__cta" to="/contact" onClick={() => setMobileNavigationOpen(false)}>
