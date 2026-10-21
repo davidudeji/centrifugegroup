@@ -29,10 +29,20 @@ const footerLinks = {
   solutions: [
     { label: 'Project Development & Management', href: '/solutions/project-development-management' },
     { label: 'Optimax ERP Suite', href: '/solutions/optimax' },
+    { label: 'NHMIS Integration Platform', href: '/nhmis/' },
     { label: 'Healthcare Systems (HRHIS)', href: '/solutions/healthcare' },
     { label: 'Logistics & Telematics', href: '/solutions/logistics' },
     { label: 'Enterprise Integration', href: '/solutions/enterprise' },
     { label: 'Business Intelligence', href: '/solutions/data-analytics' },
+  ],
+  nhmis: [
+    { label: 'Platform Overview', href: '/nhmis/' },
+    { label: 'How It Works (Queues)', href: '/nhmis/how-it-works/' },
+    { label: 'Integration & Standards', href: '/nhmis/integration-and-standards/' },
+    { label: 'Health Data & Quality', href: '/nhmis/health-data-and-reporting/' },
+    { label: 'Security & Deployment', href: '/nhmis/security-governance-deployment/' },
+    { label: 'Stakeholders & Onboarding', href: '/nhmis/stakeholders-and-implementation/' },
+    { label: 'MOH Documentation ↗', href: 'http://nhmis.optimaxsuites.com/docs/ministry-of-health.html' },
   ],
   optimaxCloud: [
     { label: 'Overview', href: '/optima-xcloud/' },
@@ -122,7 +132,7 @@ export const Footer: React.FC = () => {
 
       {/* Main footer grid */}
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1fr_1fr]">
 
           {/* Brand column */}
           <div className="space-y-6">
@@ -193,6 +203,37 @@ export const Footer: React.FC = () => {
                   <Link to={link.href} className="text-[#8BAACC] transition-colors hover:text-white">
                     {link.label}
                   </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* NHMIS Platform */}
+          <div>
+            <div className="flex items-center gap-1.5 mb-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+              <h4 className="text-[11px] font-bold uppercase tracking-[0.14em] text-white">NHMIS Platform</h4>
+            </div>
+            <p className="mb-4 text-[12px] leading-[1.6] text-[#6A8AA8]">
+              National health data & DHIS2 integration middleware.
+            </p>
+            <ul className="space-y-2.5 text-[13.5px]">
+              {footerLinks.nhmis.map((link) => (
+                <li key={link.href}>
+                  {link.href.startsWith('http') ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-emerald-400 transition-colors hover:text-white"
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link to={link.href} className="text-[#8BAACC] transition-colors hover:text-white">
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
