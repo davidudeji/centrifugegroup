@@ -1,4 +1,4 @@
-﻿import React from 'react'
+import React from 'react'
 import { Link } from 'react-router-dom'
 import { SEO } from '../../components/ui/SEO'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
@@ -61,6 +61,14 @@ export const HealthcarePage: React.FC = () => {
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
+                  to="/nhmis/"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[8px] bg-emerald-600/90 text-white border border-emerald-400/40 hover:bg-emerald-600 hover:shadow-[0_14px_30px_rgba(5,150,105,0.36)] hover:-translate-y-0.5 text-sm font-semibold transition-all duration-200"
+                >
+                  <span className="h-2 w-2 rounded-full bg-emerald-300" aria-hidden="true" />
+                  <span>NHMIS Integration Platform</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
                   to="/case-studies/fmoh-national-health-workforce"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[8px] bg-white border border-white/20 text-[#102A43] hover:border-[#0B1F33]/40 hover:bg-white/[0.08] hover:text-white hover:-translate-y-0.5 text-sm font-semibold transition-all duration-200"
                 >
@@ -84,6 +92,38 @@ export const HealthcarePage: React.FC = () => {
               <p className="text-[14px] text-[#8BA4C8] mt-2">
                 For NGO and public health programmes, discovery may include field data capture, programme and beneficiary information, and coordinated reporting. Fit depends on each programme's scope, data governance, and interoperability requirements.
               </p>
+            </div>
+            <div className="rounded-2xl border border-emerald-500/40 bg-gradient-to-r from-emerald-950/40 via-[#0E0D32] to-[#0A0923] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
+              <div className="space-y-2 max-w-2xl">
+                <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-950/70 px-3 py-0.5 text-xs font-semibold text-emerald-300">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                  <span>Flagship National Health Initiative</span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                  NHMIS Integration Platform (DHIS2 Middleware)
+                </h3>
+                <p className="text-sm text-[#A5B4FC] leading-relaxed">
+                  Developed for the Federal Ministry of Health (DHPRS) to integrate electronic medical record (EMR) systems directly with the national DHIS2 instance across 36 states and FCT. Supporting 372 data elements and 6 interoperability modes.
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+                <Link
+                  to="/nhmis/"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-600 text-white font-semibold text-xs hover:bg-emerald-500 transition-colors shadow-md"
+                >
+                  <span>Explore NHMIS Platform</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+                <a
+                  href="http://nhmis.optimaxsuites.com/docs/ministry-of-health.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg border border-white/[0.14] bg-white/[0.04] text-xs font-semibold text-white hover:bg-white/[0.08] transition-colors"
+                >
+                  <span>MOH Guide</span>
+                  <span className="text-emerald-400">↗</span>
+                </a>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -133,6 +173,5 @@ export const HealthcarePage: React.FC = () => {
 }
 
 export default HealthcarePage
-
 
 

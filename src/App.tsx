@@ -31,6 +31,7 @@ import { ContactPage } from './pages/public/ContactPage'
 import { ProjectsPage } from './pages/public/ProjectsPage'
 import { ProjectDetailPage } from './pages/public/ProjectDetailPage'
 import { OptimaXCloudPage } from './pages/public/OptimaXCloudPage'
+import { NHMISPage } from './pages/public/NHMISPage'
 
 // Shop Pages
 import { ShopPage } from './pages/shop/ShopPage'
@@ -93,6 +94,24 @@ export default function App() {
             <Route path="/optima-xcloud/migration/" element={<OptimaXCloudPage page="migration" />} />
             <Route path="/optima-xcloud/pricing/" element={<OptimaXCloudPage page="pricing" />} />
             <Route path="/optima-xcloud/documentation/" element={<OptimaXCloudPage page="documentation" />} />
+
+            {/* NHMIS Integration Platform product pages */}
+            <Route path="/nhmis" element={<Navigate to="/nhmis/" replace />} />
+            <Route path="/nhmis/" element={<NHMISPage page="overview" />} />
+            <Route path="/nhmis/how-it-works" element={<Navigate to="/nhmis/how-it-works/" replace />} />
+            <Route path="/nhmis/how-it-works/" element={<NHMISPage page="how-it-works" />} />
+            <Route path="/nhmis/integration-and-standards" element={<Navigate to="/nhmis/integration-and-standards/" replace />} />
+            <Route path="/nhmis/integration-and-standards/" element={<NHMISPage page="integration-and-standards" />} />
+            <Route path="/nhmis/integrations" element={<Navigate to="/nhmis/integration-and-standards/" replace />} />
+            <Route path="/nhmis/health-data-and-reporting" element={<Navigate to="/nhmis/health-data-and-reporting/" replace />} />
+            <Route path="/nhmis/health-data-and-reporting/" element={<NHMISPage page="health-data-and-reporting" />} />
+            <Route path="/nhmis/reporting" element={<Navigate to="/nhmis/health-data-and-reporting/" replace />} />
+            <Route path="/nhmis/security-governance-deployment" element={<Navigate to="/nhmis/security-governance-deployment/" replace />} />
+            <Route path="/nhmis/security-governance-deployment/" element={<NHMISPage page="security-governance-deployment" />} />
+            <Route path="/nhmis/security" element={<Navigate to="/nhmis/security-governance-deployment/" replace />} />
+            <Route path="/nhmis/stakeholders-and-implementation" element={<Navigate to="/nhmis/stakeholders-and-implementation/" replace />} />
+            <Route path="/nhmis/stakeholders-and-implementation/" element={<NHMISPage page="stakeholders-and-implementation" />} />
+            <Route path="/nhmis/stakeholders" element={<Navigate to="/nhmis/stakeholders-and-implementation/" replace />} />
 
             {/* Solutions */}
             <Route path="/solutions" element={<SolutionsPage />} />

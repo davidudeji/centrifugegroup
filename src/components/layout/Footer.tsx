@@ -29,10 +29,23 @@ const footerLinks = {
   solutions: [
     { label: 'Project Development & Management', href: '/solutions/project-development-management' },
     { label: 'Optimax ERP Suite', href: '/solutions/optimax' },
+    { label: 'NHMIS Integration Platform', href: '/nhmis/' },
     { label: 'Healthcare Systems (HRHIS)', href: '/solutions/healthcare' },
     { label: 'Logistics & Telematics', href: '/solutions/logistics' },
     { label: 'Enterprise Integration', href: '/solutions/enterprise' },
     { label: 'Business Intelligence', href: '/solutions/data-analytics' },
+  ],
+  nhmis: [
+    { label: 'Platform Overview', href: '/nhmis/' },
+    { label: 'How It Works (Queues)', href: '/nhmis/how-it-works/' },
+    { label: 'Integration & Standards', href: '/nhmis/integration-and-standards/' },
+    { label: 'Health Data & Quality', href: '/nhmis/health-data-and-reporting/' },
+    { label: 'Security & Deployment', href: '/nhmis/security-governance-deployment/' },
+    { label: 'Stakeholders & Onboarding', href: '/nhmis/stakeholders-and-implementation/' },
+    { label: 'Ministry of Health Guide ↗', href: 'http://nhmis.optimaxsuites.com/docs/ministry-of-health.html' },
+    { label: 'International Partners Guide ↗', href: 'https://nhmis.optimaxsuites.com/docs/international-partners.html' },
+    { label: 'EMR Vendors Guide ↗', href: 'https://nhmis.optimaxsuites.com/docs/emr-vendors.html' },
+    { label: 'System Integrators Guide ↗', href: 'https://nhmis.optimaxsuites.com/docs/system-integrators.html' },
   ],
   optimaxCloud: [
     { label: 'Overview', href: '/optima-xcloud/' },
@@ -100,10 +113,10 @@ const FooterColumn: React.FC<FooterColumnProps> = ({ heading, links, highlight }
         <li key={link.href}>
           <Link
             to={link.href}
-            className={`transition-colors hover:text-white ${
+            className={`text-[#8BAACC] transition-colors hover:text-[#E87916] ${
               link.label === highlight
-                ? 'text-[#60A5FA] font-medium'
-                : 'text-[#8BAACC]'
+                ? 'font-medium'
+                : ''
             }`}
           >
             {link.label}
@@ -122,7 +135,7 @@ export const Footer: React.FC = () => {
 
       {/* Main footer grid */}
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1fr_1fr]">
 
           {/* Brand column */}
           <div className="space-y-6">
@@ -135,22 +148,22 @@ export const Footer: React.FC = () => {
               />
             </Link>
 
-            <p className="text-[13.5px] leading-[1.75] text-[#7A9BBC] max-w-[280px]">
+            <p className="text-[13.5px] leading-[1.75] text-white max-w-[280px]">
               Enterprise software engineering, systems integration, and digital infrastructure for complex operational environments.
             </p>
 
             {/* Contact details */}
-            <div className="space-y-3 text-[13px] text-[#7A9BBC]">
+            <div className="space-y-3 text-[13px] text-white">
               <a
                 href="mailto:enquiries@centrifugegroup.com"
-                className="flex items-center gap-2.5 hover:text-white transition-colors"
+                className="flex items-center gap-2.5 text-white hover:text-[#E87916] transition-colors"
               >
                 <Mail className="h-3.5 w-3.5 text-[#E87916] shrink-0" />
                 <span>enquiries@centrifugegroup.com</span>
               </a>
               <a
                 href="tel:+2348155026555"
-                className="flex items-center gap-2.5 hover:text-white transition-colors"
+                className="flex items-center gap-2.5 text-white hover:text-[#E87916] transition-colors"
               >
                 <Phone className="h-3.5 w-3.5 text-[#E87916] shrink-0" />
                 <span>+234 815 5026 555</span>
@@ -170,7 +183,7 @@ export const Footer: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Centrifuge Group on ${label}`}
-                  className="flex h-9 w-9 items-center justify-center rounded-[6px] border border-white/[0.1] bg-white/[0.04] text-[#7A9BBC] transition-all hover:border-[#F28C28]/60 hover:bg-[#F28C28] hover:text-white hover:scale-105"
+                  className="footer-social-link flex h-9 w-9 items-center justify-center rounded-[6px] border border-white/[0.1] bg-white/[0.04] text-white transition-all hover:border-[#E87916]/60 hover:bg-[#E87916] hover:text-white hover:scale-105"
                 >
                   <Icon className="h-3.5 w-3.5" />
                 </a>
@@ -184,15 +197,43 @@ export const Footer: React.FC = () => {
           {/* OptimaXCloud */}
           <div>
             <h4 className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-white">OptimaXCloud</h4>
-            <p className="mb-4 text-[12px] leading-[1.6] text-[#6A8AA8]">
+            <p className="mb-4 text-[12px] leading-[1.6] text-white">
               Cloud infrastructure & managed services from Centrifuge Group.
             </p>
             <ul className="space-y-2.5 text-[13.5px]">
               {footerLinks.optimaxCloud.map((link) => (
                 <li key={link.href}>
-                  <Link to={link.href} className="text-[#8BAACC] transition-colors hover:text-white">
+                  <Link to={link.href} className="text-[#8BAACC] transition-colors hover:text-[#E87916]">
                     {link.label}
                   </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* NHMIS Platform */}
+          <div>
+            <h4 className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-white">NHMIS Platform</h4>
+            <p className="mb-4 text-[12px] leading-[1.6] text-white">
+              National health data & DHIS2 integration middleware.
+            </p>
+            <ul className="space-y-2.5 text-[13.5px]">
+              {footerLinks.nhmis.map((link) => (
+                <li key={link.href}>
+                  {link.href.startsWith('http') ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#8BAACC] transition-colors hover:text-[#E87916]"
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link to={link.href} className="text-[#8BAACC] transition-colors hover:text-[#E87916]">
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -210,13 +251,13 @@ export const Footer: React.FC = () => {
       <div className="border-t border-white/[0.07]" />
 
       {/* Bottom bar */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-[12.5px] text-[#4A6A8C]">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-[12.5px] text-white">
         <p>
           &copy; {year} Centrifuge Group. Enterprise technology and engineering. All rights reserved.
         </p>
         <div className="flex items-center gap-5">
-          <Link to="/contact" className="hover:text-white transition-colors">Security Disclosure</Link>
-          <Link to="/admin" className="inline-flex items-center gap-1 hover:text-white transition-colors">
+          <Link to="/contact" className="text-[#8BAACC] hover:text-[#E87916] transition-colors">Security Disclosure</Link>
+          <Link to="/admin" className="inline-flex items-center gap-1 text-[#8BAACC] hover:text-[#E87916] transition-colors">
             <ShieldCheck className="h-3.5 w-3.5" />
             <span>Admin</span>
           </Link>

@@ -38,6 +38,7 @@ export const siteNavigationGroups: NavigationGroup[] = [
         heading: 'Digital operations',
         links: [
           { label: 'Healthcare Systems', href: '/solutions/healthcare' },
+          { label: 'NHMIS Integration Platform', href: '/nhmis/', description: 'National health information & DHIS2 middleware.' },
           { label: 'Logistics & Telematics', href: '/solutions/logistics' },
         ],
       },
@@ -92,7 +93,10 @@ export const siteNavigationGroups: NavigationGroup[] = [
     columns: [
       {
         heading: 'Healthcare',
-        links: [{ label: 'Healthcare & Public Health', href: '/industries/healthcare' }],
+        links: [
+          { label: 'Healthcare & Public Health', href: '/industries/healthcare' },
+          { label: 'NHMIS Platform', href: '/nhmis/' },
+        ],
       },
       {
         heading: 'Mobility',

@@ -303,6 +303,7 @@ img {
     linear-gradient(180deg, #0D1030 0%, #0A0D28 60%, #080C22 100%);
   border-top: 1px solid rgba(255,255,255,0.07);
   overflow: hidden;
+  color: #fff;
 }
 
 /* Subtle top-edge glow for the footer */
@@ -338,6 +339,7 @@ img {
 }
 
 .site-footer a {
+  color: #8BAACC;
   transition: color var(--motion-fast) ease;
 }
 
@@ -725,7 +727,11 @@ img {
 }
 
 .site-footer a:hover {
-  color: var(--brand-orange);
+  color: #E87916;
+}
+
+.site-footer a.footer-social-link:hover {
+  color: #fff;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1891,4 +1897,3 @@ textarea {
   color: #60ABFF;
   font-family: var(--font-mono);
 }
-
