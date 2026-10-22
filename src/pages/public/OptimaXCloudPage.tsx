@@ -588,7 +588,6 @@ function IntegrationCards({ compact = false }: { compact?: boolean }) {
 function OverviewPage() {
   return (
     <>
-      <PageHero page="overview" />
       <Section
         variant="a"
         title="One connected approach to cloud operations."
@@ -723,7 +722,6 @@ function PlatformPage() {
   const sections = pageSections.platform ?? []
   return (
     <>
-      <PageHero page="platform" />
       {sections.slice(0, 4).map((section, idx) => (
         <Section
           key={section.title}
@@ -824,7 +822,6 @@ function ArchitectureArrow() {
 function IntegrationsPage() {
   return (
     <>
-      <PageHero page="integrations" />
       <Section
         variant="a"
         title="A provider-adapter architecture"
@@ -906,7 +903,6 @@ function SolutionsPage() {
   const icons = [Globe2, Boxes, Workflow, ShieldCheck, Cpu, Layers3]
   return (
     <>
-      <PageHero page="solutions" />
       <Section
         variant="a"
         title="Workloads and their requirements"
@@ -979,7 +975,6 @@ function MigrationPage() {
   const sections = pageSections.migration ?? []
   return (
     <>
-      <PageHero page="migration" />
       <Section
         variant="a"
         title="A structured migration, from assessment to support"
@@ -1099,7 +1094,6 @@ function PricingPage() {
   ]
   return (
     <>
-      <PageHero page="pricing" />
       <Section
         variant="a"
         title="Published indicative plans"
@@ -1189,7 +1183,6 @@ function PricingPage() {
 function DocumentationPage() {
   return (
     <>
-      <PageHero page="documentation" />
       <Section
         variant="a"
         title="Product information, guides, and access"
@@ -1242,6 +1235,7 @@ export function OptimaXCloudPage({ page }: { page: CloudPageKey }) {
   return (
     <div className="dark-page">
       <SEO title={meta.title} description={meta.description} />
+      <PageHero page={page} />
       <OptimaXCloudSubNav currentPage={page} />
       {content}
     </div>
