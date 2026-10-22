@@ -333,7 +333,7 @@ function OptimaXCloudSubNav({ currentPage }: { currentPage: CloudPageKey }) {
     <div className="sticky top-16 z-30 border-y border-white/[0.08] bg-[#0E0D32]/90 backdrop-blur-md">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 py-2.5 overflow-x-auto scrollbar-none">
         <div className="flex items-center gap-2.5 shrink-0">
-          <div className="h-2 w-2 rounded-full bg-[#E87916] ring-4 ring-[#E87916]/20" aria-hidden="true" />
+
           <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#F0F4FF]">
             OptimaXCloud
           </span>
@@ -349,11 +349,10 @@ function OptimaXCloudSubNav({ currentPage }: { currentPage: CloudPageKey }) {
               <Link
                 key={item.path}
                 to={item.path}
-                className={`whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-semibold transition-all duration-150 ${
-                  isActive
-                    ? 'bg-[#0756A5] text-white shadow-sm ring-1 ring-[#60ABFF]/40'
-                    : 'text-[#8BA4C8] hover:bg-white/[0.06] hover:text-[#F0F4FF]'
-                }`}
+                className={`whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-semibold transition-all duration-150 ${isActive
+                  ? 'bg-[#0756A5] text-white shadow-sm ring-1 ring-[#60ABFF]/40'
+                  : 'text-[#8BA4C8] hover:bg-white/[0.06] hover:text-[#F0F4FF]'
+                  }`}
               >
                 {item.label}
               </Link>
@@ -365,40 +364,14 @@ function OptimaXCloudSubNav({ currentPage }: { currentPage: CloudPageKey }) {
   )
 }
 
-function Breadcrumbs({ current }: { current: string }) {
-  return (
-    <nav aria-label="Breadcrumb" className="text-xs text-[#8BA4C8]">
-      <ol className="flex flex-wrap items-center gap-2">
-        <li>
-          <Link to="/" className="underline-offset-4 hover:text-[#F0F4FF] hover:underline transition-colors">
-            Home
-          </Link>
-        </li>
-        <li aria-hidden="true" className="text-white/30">/</li>
-        <li>
-          <Link to={`${root}/`} className="underline-offset-4 hover:text-[#F0F4FF] hover:underline transition-colors">
-            OptimaXCloud
-          </Link>
-        </li>
-        {current !== 'CLOUD INFRASTRUCTURE & APPLICATION OPERATIONS' && (
-          <>
-            <li aria-hidden="true" className="text-white/30">/</li>
-            <li aria-current="page" className="text-[#60ABFF] font-medium">
-              {current}
-            </li>
-          </>
-        )}
-      </ol>
-    </nav>
-  )
-}
+
 
 function PageHero({ page }: { page: CloudPageKey }) {
   const meta = pageMeta[page]
   return (
     <section className="dark-section-hero pt-32 pb-16 sm:pt-36 sm:pb-20">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <Breadcrumbs current={meta.eyebrow} />
+
         <Reveal
           className={`pt-6 ${page === 'overview' ? 'grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]' : ''}`}
           duration={500}
@@ -1136,11 +1109,10 @@ function PricingPage() {
           {plans.map((plan, idx) => (
             <article
               key={plan.title}
-              className={`dark-card relative flex flex-col justify-between p-7 sm:p-8 ${
-                idx === 1
-                  ? 'border-[#E87916]/50 shadow-[0_0_30px_rgba(232,121,22,0.15)] ring-1 ring-[#E87916]/40'
-                  : ''
-              }`}
+              className={`dark-card relative flex flex-col justify-between p-7 sm:p-8 ${idx === 1
+                ? 'border-[#E87916]/50 shadow-[0_0_30px_rgba(232,121,22,0.15)] ring-1 ring-[#E87916]/40'
+                : ''
+                }`}
             >
               {idx === 1 && (
                 <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-[#E87916] px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">
