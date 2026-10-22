@@ -110,15 +110,6 @@ export const NHMISPage: React.FC<NHMISPageProps> = ({ page }) => {
     <div className="dark-page min-h-screen bg-[#0B0A26] text-[#E0E7FF] selection:bg-[#D99A63] selection:text-white">
       <SEO title={meta.title} description={meta.description} />
 
-      {/* Flag accent stripe */}
-      <div
-        className="h-1 flex w-full fixed top-0 left-0 right-0 z-50 pointer-events-none"
-        aria-hidden="true"
-      >
-        <div className="flex-1 bg-[#008751]" />
-        <div className="flex-1 bg-white/[0.85]" />
-        <div className="flex-1 bg-[#008751]" />
-      </div>
 
       {/* Hero Section */}
       <NHMISHero page={page} />
@@ -159,7 +150,7 @@ function NHMISSubNav({ currentPage }: { currentPage: NHMISPageKey }) {
           >
             NHMIS Platform
           </Link>
-         
+
         </div>
 
         {/* Tab links */}
@@ -173,11 +164,10 @@ function NHMISSubNav({ currentPage }: { currentPage: NHMISPageKey }) {
               <Link
                 key={item.path}
                 to={item.path}
-                className={`whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-semibold transition-all duration-150 ${
-                  isActive
-                    ? "bg-[#D99A63] text-white shadow-sm ring-1 ring-[#E1A36D]/40"
-                    : "text-[#94A3B8] hover:bg-white/[0.06] hover:text-[#F0F4FF]"
-                }`}
+                className={`whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-semibold transition-all duration-150 ${isActive
+                  ? "bg-[#D99A63] text-white shadow-sm ring-1 ring-[#E1A36D]/40"
+                  : "text-[#94A3B8] hover:bg-white/[0.06] hover:text-[#F0F4FF]"
+                  }`}
               >
                 {item.label}
               </Link>
@@ -196,7 +186,7 @@ function NHMISSubNav({ currentPage }: { currentPage: NHMISPageKey }) {
               }
             }}
           >
-           
+
             <div
               id="nhmis-documentation-menu"
               aria-label="Official NHMIS documentation"
@@ -766,11 +756,10 @@ function HowItWorksView() {
                   key={svc.name}
                   type="button"
                   onClick={() => setSelectedService(svc.name)}
-                  className={`w-full text-left rounded-xl p-3.5 transition-all flex items-center justify-between border ${
-                    active
-                      ? "border-[#D99A63]/50 bg-[#33251E]/30 text-white shadow-md"
-                      : "border-white/[0.06] bg-[#0E0D32] text-[#94A3B8] hover:bg-white/[0.04] hover:text-white"
-                  }`}
+                  className={`w-full text-left rounded-xl p-3.5 transition-all flex items-center justify-between border ${active
+                    ? "border-[#D99A63]/50 bg-[#33251E]/30 text-white shadow-md"
+                    : "border-white/[0.06] bg-[#0E0D32] text-[#94A3B8] hover:bg-white/[0.04] hover:text-white"
+                    }`}
                 >
                   <div className="flex items-center gap-3">
                     <Server
@@ -894,11 +883,10 @@ function IntegrationsView() {
                 key={mode.id}
                 type="button"
                 onClick={() => setActiveTab(mode.id)}
-                className={`rounded-lg px-4 py-2 text-xs font-semibold transition-all ${
-                  active
-                    ? "bg-[#CB8750] text-white shadow-md"
-                    : "bg-white/[0.04] text-[#94A3B8] hover:bg-white/[0.08] hover:text-white"
-                }`}
+                className={`rounded-lg px-4 py-2 text-xs font-semibold transition-all ${active
+                  ? "bg-[#CB8750] text-white shadow-md"
+                  : "bg-white/[0.04] text-[#94A3B8] hover:bg-white/[0.08] hover:text-white"
+                  }`}
               >
                 {mode.name}
               </button>
@@ -1518,71 +1506,7 @@ function StakeholdersView() {
   );
 }
 
-/* ─────────────────────────────────────────────────────────────
-   UNIVERSAL DOCUMENTATION BANNER (All 4 Mandatory Guides)
-───────────────────────────────────────────────────────────── */
-function NHMISDocumentationBanner() {
-  return (
-    <section className="border-t border-white/[0.08] bg-[#09081E] py-16">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#E1A36D] uppercase tracking-wider mb-2">
-              <BookOpen size={14} />
-              <span>Mandatory Documentation Guides</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              Official Technical &amp; Operational Documentation
-            </h2>
-            <p className="mt-2 text-sm text-[#94A3B8] max-w-2xl">
-              Access the four comprehensive documentation portals developed for
-              government authorities, development partners, software vendors,
-              and deployment engineers.
-            </p>
-          </div>
-        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {mandatoryDocLinks.map((doc) => (
-            <a
-              key={doc.url}
-              href={doc.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group rounded-2xl border border-white/[0.1] bg-[#0E0D32] p-6 hover:border-[#E1A36D]/60 hover:bg-[#12113D] transition-all flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="rounded-full bg-[#33251E]/70 border border-[#D99A63]/30 px-2.5 py-0.5 text-[10px] font-semibold text-[#E8B17E]">
-                    {doc.badge}
-                  </span>
-                  <ExternalLink
-                    size={14}
-                    className="text-[#94A3B8] group-hover:text-[#E8B17E] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
-                  />
-                </div>
-                <h3 className="text-base font-bold text-white group-hover:text-[#E8B17E] transition-colors">
-                  {doc.title}
-                </h3>
-                <p className="mt-2 text-xs font-medium text-[#E1A36D]/90">
-                  {doc.audience}
-                </p>
-                <p className="mt-3 text-xs text-[#94A3B8] leading-relaxed">
-                  {doc.description}
-                </p>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs font-semibold text-[#E1A36D]">
-                <span>View Documentation</span>
-                <span aria-hidden="true">→</span>
-              </div>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 /* ─────────────────────────────────────────────────────────────
    GLOBAL CTA
