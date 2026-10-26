@@ -23,7 +23,11 @@ export const siteNavigationGroups: NavigationGroup[] = [
       {
         heading: 'Project delivery',
         links: [
-          { label: 'Project Development & Management', href: '/solutions/project-development-management', description: 'Structured delivery and governance for complex initiatives.' },
+          {
+            label: 'Project Development & Management',
+            href: '/solutions/project-development-management',
+            description: 'Structured delivery and governance for complex initiatives.',
+          },
           { label: 'All Solutions', href: '/solutions' },
         ],
       },
@@ -38,7 +42,6 @@ export const siteNavigationGroups: NavigationGroup[] = [
         heading: 'Digital operations',
         links: [
           { label: 'Healthcare Systems', href: '/solutions/healthcare' },
-          { label: 'NHMIS Integration Platform', href: '/nhmis/', description: 'National health information & DHIS2 middleware.' },
           { label: 'Logistics & Telematics', href: '/solutions/logistics' },
         ],
       },
@@ -68,7 +71,10 @@ export const siteNavigationGroups: NavigationGroup[] = [
         links: [
           { label: 'IT Consulting', href: '/services/consulting' },
           { label: 'IT Training', href: '/services/training' },
-          { label: 'Project Development & Management', href: '/solutions/project-development-management' },
+          {
+            label: 'Project Development & Management',
+            href: '/solutions/project-development-management',
+          },
         ],
       },
       {
@@ -112,6 +118,65 @@ export const siteNavigationGroups: NavigationGroup[] = [
           { label: 'Enterprise & Energy', href: '/industries/enterprise' },
           { label: 'Commercial SMEs', href: '/industries/smes' },
           { label: 'All Industries', href: '/industries' },
+        ],
+      },
+    ],
+  },
+  // ─── Projects & Platforms ───────────────────────────────────────────────────
+  // Single authoritative navigation group for platforms and portfolio.
+  // Desktop mega-menu and mobile accordion are both derived from this definition.
+  // To add a future platform or project link: add a NavigationLink to the
+  // relevant column below. No other file needs to change.
+  {
+    id: 'projects',
+    label: 'Projects',
+    columns: [
+      {
+        heading: 'Platforms & products',
+        links: [
+          {
+            label: 'OptimaXCloud',
+            href: '/optima-xcloud/',
+            description: 'Enterprise cloud platform for modern workloads.',
+          },
+          {
+            label: 'NHMIS Integration Platform',
+            href: '/nhmis/',
+            description: 'National health information & DHIS2 middleware.',
+          },
+        ],
+      },
+      {
+        heading: 'OptimaXCloud',
+        links: [
+          { label: 'Platform Overview', href: '/optima-xcloud/' },
+          { label: 'Integrations', href: '/optima-xcloud/integrations/' },
+          { label: 'Solutions', href: '/optima-xcloud/solutions/' },
+          { label: 'Migration', href: '/optima-xcloud/migration/' },
+          { label: 'Pricing', href: '/optima-xcloud/pricing/' },
+          { label: 'Documentation', href: '/optima-xcloud/documentation/' },
+        ],
+      },
+      {
+        heading: 'NHMIS Platform',
+        links: [
+          { label: 'Platform Overview', href: '/nhmis/' },
+          { label: 'How It Works', href: '/nhmis/how-it-works/' },
+          { label: 'Integration & Standards', href: '/nhmis/integration-and-standards/' },
+          { label: 'Health Data & Reporting', href: '/nhmis/health-data-and-reporting/' },
+          { label: 'Security & Deployment', href: '/nhmis/security-governance-deployment/' },
+          { label: 'Stakeholders & Onboarding', href: '/nhmis/stakeholders-and-implementation/' },
+        ],
+      },
+      {
+        heading: 'Portfolio',
+        links: [
+          {
+            label: 'All Projects',
+            href: '/projects',
+            description: 'Enterprise software, healthcare systems & more.',
+          },
+          { label: 'Case Studies', href: '/case-studies' },
         ],
       },
     ],
