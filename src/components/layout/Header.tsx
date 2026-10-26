@@ -3,8 +3,6 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Link, useLocation } from 'react-router-dom'
 import { ChevronDown, Menu, ShoppingBag, X } from 'lucide-react'
 import { brandAssets } from '../../assets'
-import { optimaXCloudLinks } from '../../data/optimaXCloud'
-import { mandatoryDocLinks, nhmisNavLinks } from '../../data/nhmis'
 import { siteNavigationGroups, type NavigationGroup } from '../../data/navigation'
 import { useCartStore } from '../../stores/cartStore'
 
@@ -244,33 +242,6 @@ export const Header: React.FC = () => {
                   </button>
                 )
               })}
-              <Link
-                className={`site-header__nav-link ${location.pathname.startsWith('/projects') ? 'is-active' : ''}`}
-                to="/projects"
-                aria-current={location.pathname.startsWith('/projects') ? 'page' : undefined}
-                onMouseEnter={() => setOpenMenu(null)}
-                onFocus={() => setOpenMenu(null)}
-              >
-                Projects
-              </Link>
-              <Link
-                className={`site-header__nav-link site-header__cloud-link ${location.pathname.startsWith('/optima-xcloud') ? 'is-active' : ''}`}
-                to="/optima-xcloud/"
-                aria-current={location.pathname.startsWith('/optima-xcloud') ? 'page' : undefined}
-                onMouseEnter={() => setOpenMenu(null)}
-                onFocus={() => setOpenMenu(null)}
-              >
-                OptimaXCloud
-              </Link>
-              <Link
-                className={`site-header__nav-link ${location.pathname.startsWith('/nhmis') ? 'is-active font-semibold' : ''}`}
-                to="/nhmis/"
-                aria-current={location.pathname.startsWith('/nhmis') ? 'page' : undefined}
-                onMouseEnter={() => setOpenMenu(null)}
-                onFocus={() => setOpenMenu(null)}
-              >
-                NHMIS Platform
-              </Link>
             </nav>
 
             <div className="site-header__actions">
@@ -405,54 +376,7 @@ export const Header: React.FC = () => {
                   </div>
                 </section>
               ))}
-              <Link to="/projects" aria-current={location.pathname === '/projects' ? 'page' : undefined} onClick={() => setMobileNavigationOpen(false)}>Projects</Link>
               <Link to="/shop" onClick={() => setMobileNavigationOpen(false)}>Shop</Link>
-              <section className="site-mobile-nav__group">
-                <button
-                  type="button"
-                  aria-expanded={expandedMobileGroup === 'optima-xcloud'}
-                  aria-controls="mobile-optima-xcloud-links"
-                  onClick={() => setExpandedMobileGroup((current) => current === 'optima-xcloud' ? null : 'optima-xcloud')}
-                >
-                  OptimaXCloud <ChevronDown size={16} aria-hidden="true" />
-                </button>
-                <div id="mobile-optima-xcloud-links" hidden={expandedMobileGroup !== 'optima-xcloud'}>
-                  {optimaXCloudLinks.map((item) => (
-                    <Link key={item.path} to={item.path} aria-current={location.pathname === item.path ? 'page' : undefined} onClick={() => setMobileNavigationOpen(false)}>{item.label}</Link>
-                  ))}
-                </div>
-              </section>
-              <section className="site-mobile-nav__group">
-                <button
-                  type="button"
-                  aria-expanded={expandedMobileGroup === 'nhmis'}
-                  aria-controls="mobile-nhmis-links"
-                  onClick={() => setExpandedMobileGroup((current) => current === 'nhmis' ? null : 'nhmis')}
-                >
-                  NHMIS Platform
-                  <ChevronDown size={16} aria-hidden="true" />
-                </button>
-                <div id="mobile-nhmis-links" hidden={expandedMobileGroup !== 'nhmis'}>
-                  {nhmisNavLinks.map((item) => (
-                    <Link key={item.path} to={item.path} aria-current={location.pathname === item.path ? 'page' : undefined} onClick={() => setMobileNavigationOpen(false)}>{item.label}</Link>
-                  ))}
-                  <p className="px-4 pt-3 text-xs font-semibold uppercase tracking-wide text-slate-400">
-                    Documentation
-                  </p>
-                  {mandatoryDocLinks.map((doc) => (
-                    <a
-                      key={doc.url}
-                      href={doc.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[#D99A63] font-medium"
-                      onClick={() => setMobileNavigationOpen(false)}
-                    >
-                      {doc.title} ↗
-                    </a>
-                  ))}
-                </div>
-              </section>
               <Link className="site-mobile-nav__cta" to="/contact" onClick={() => setMobileNavigationOpen(false)}>
                 Get in touch
               </Link>
