@@ -44,4 +44,13 @@ Created:
 
 Updated the product model, JSON module configuration, product service, shop and product-detail pages, cart persistence, cart presentation, and related admin catalogue, category, dashboard, product-form, and inventory views.
 
-Validation commands and results are recorded after execution; API snapshot integrity checks confirmed 117 unique IDs, names, and slugs, 117 products with descriptions and images, 42 listed prices, and no variation records.
+API snapshot integrity checks confirmed 117 unique IDs, names, and slugs, 117 products with descriptions and source image URLs, 42 listed prices, and no variation records.
+
+### Verification
+
+- `npm run build` — passed, including TypeScript project checks and the Vite production build. Vite reported that the main JavaScript chunk exceeds 500 kB after minification.
+- Focused ESLint on the modified shop and admin files — failed with 23 lint errors, including unused imports, `any` types, and synchronous state updates in effects. These lint errors remain unresolved.
+- Browser smoke checks — `/shop` displayed 117 products; searching for `WH62` returned two matches; selecting `Headset` returned the two headset products. The `WH62` detail showed **Contact for price** and no add-to-cart action. The priced HP 59A toner detail showed ₦234,000.00; adding it updated the cart to one item, and removing it returned the cart to zero.
+- Automated test script — none is defined in `package.json`.
+
+The browser checks verify representative product images and details rendered in the new site, not a manual visual inspection of all 117 source images or product pages. Source availability and technical details have not been independently verified beyond the captured shop data.
