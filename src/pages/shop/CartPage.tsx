@@ -1,43 +1,19 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { SEO } from '../../components/ui/SEO'
 import { useCartStore } from '../../stores/cartStore'
-import { useUIStore } from '../../stores/uiStore'
-import { Trash2, Plus, Minus, ArrowRight, ShoppingBag, ShieldCheck, Tag } from 'lucide-react'
+import { Trash2, Plus, Minus, ArrowRight, ShoppingBag, ShieldCheck } from 'lucide-react'
 import { Button } from '../../components/ui/Button'
-import { Input } from '../../components/ui/Input'
+import { formatCatalogAmount, formatProductPrice } from '../../utils/productCatalog'
 
 export const CartPage: React.FC = () => {
   const { items, updateQuantity, removeItem, clearCart, getSubtotal } = useCartStore()
-  const { addToast } = useUIStore()
   const navigate = useNavigate()
-
-  const [discountCode, setDiscountCode] = useState('')
-  const [appliedDiscount, setAppliedDiscount] = useState<number>(0)
 
   const subtotal = getSubtotal()
   const tax = Math.round(subtotal * 0.075) // 7.5% Nigerian VAT
   const shipping = subtotal > 2000000 || subtotal === 0 ? 0 : 25000
-  const total = Math.max(0, subtotal + tax + shipping - appliedDiscount)
-
-  const handleApplyDiscount = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (discountCode.trim().toUpperCase() === 'CENTRIFUGE10') {
-      const discount = Math.min(100000, Math.round(subtotal * 0.1))
-      setAppliedDiscount(discount)
-      addToast({
-        title: 'Discount Applied',
-        description: '10% discount has been applied to your subtotal.',
-        type: 'success',
-      })
-    } else {
-      addToast({
-        title: 'Invalid Discount Code',
-        description: 'Try CENTRIFUGE10 for 10% off eligible hardware.',
-        type: 'error',
-      })
-    }
-  }
+  const total = subtotal + tax + shipping
 
   if (items.length === 0) {
     return (
@@ -93,16 +69,16 @@ export const CartPage: React.FC = () => {
                   />
                   <div>
                     <span className="text-[10px] font-mono text-[#64748B] block">
-                      {item.product.brand} · SKU: {item.product.sku}
+                      {[item.product.brand, item.product.sku ? `SKU: ${item.product.sku}` : ''].filter(Boolean).join(' · ')}
                     </span>
                     <Link
-                      to={`/shop/product/${item.product.slug}`}
+                      to={`/shop/${item.product.slug}`}
                       className="text-sm font-bold text-[#1A1A1A] hover:text-[#008DDA] transition-colors"
                     >
                       {item.product.name}
                     </Link>
                     <div className="text-xs font-semibold text-[#1A1A1A] mt-1">
-                      ₦{item.product.price.toLocaleString()} each
+                      {formatProductPrice(item.product)} each
                     </div>
                   </div>
                 </div>
@@ -129,7 +105,7 @@ export const CartPage: React.FC = () => {
 
                   {/* Subtotal */}
                   <div className="text-sm font-bold text-[#1A1A1A] font-heading min-w-[100px] text-right">
-                    ₦{(item.product.price * item.quantity).toLocaleString()}
+                    {formatProductPrice({ ...item.product, price: item.product.price * item.quantity })}
                   </div>
 
                   {/* Remove Button */}
@@ -151,44 +127,25 @@ export const CartPage: React.FC = () => {
               Order Summary
             </h3>
 
-            {/* Discount Code Input */}
-            <form onSubmit={handleApplyDiscount} className="flex gap-2">
-              <Input
-                placeholder="Discount code (try CENTRIFUGE10)"
-                value={discountCode}
-                onChange={(e) => setDiscountCode(e.target.value)}
-              />
-              <Button type="submit" variant="secondary" size="md">
-                Apply
-              </Button>
-            </form>
-
             <div className="space-y-3 text-xs border-t border-[#E2E8F0] pt-4">
               <div className="flex justify-between text-[#64748B]">
                 <span>Items Subtotal</span>
-                <span className="font-semibold text-[#1A1A1A]">₦{subtotal.toLocaleString()}</span>
+                <span className="font-semibold text-[#1A1A1A]">{formatCatalogAmount(subtotal)}</span>
               </div>
               <div className="flex justify-between text-[#64748B]">
                 <span>Estimated Freight Shipping</span>
                 <span className="font-semibold text-[#1A1A1A]">
-                  {shipping === 0 ? <span className="text-[#10B981]">Free Shipping</span> : `₦${shipping.toLocaleString()}`}
+                  {shipping === 0 ? <span className="text-[#10B981]">Free Shipping</span> : formatCatalogAmount(shipping)}
                 </span>
               </div>
               <div className="flex justify-between text-[#64748B]">
                 <span>Statutory 7.5% VAT</span>
-                <span className="font-semibold text-[#1A1A1A]">₦{tax.toLocaleString()}</span>
+                <span className="font-semibold text-[#1A1A1A]">{formatCatalogAmount(tax)}</span>
               </div>
-              {appliedDiscount > 0 && (
-                <div className="flex justify-between text-[#10B981]">
-                  <span>Applied Promotional Discount</span>
-                  <span className="font-semibold">-₦{appliedDiscount.toLocaleString()}</span>
-                </div>
-              )}
-
               <div className="pt-3 border-t border-[#E2E8F0] flex justify-between items-baseline">
                 <span className="text-sm font-bold text-[#1A1A1A]">Total Payable</span>
                 <span className="text-xl font-extrabold text-[#1A1A1A] font-heading">
-                  ₦{total.toLocaleString()}
+                  {formatCatalogAmount(total)}
                 </span>
               </div>
             </div>

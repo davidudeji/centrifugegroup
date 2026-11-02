@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import { SEO } from '../../components/ui/SEO'
 import { StatCard } from '../../components/ui/StatCard'
 import { ProjectManagementStudio } from '../../components/studio/ProjectManagementStudio'
-import { mockOrders, mockProducts } from '../../data/mockData'
+import { mockOrders } from '../../data/mockData'
+import { shopProducts } from '../../data/shopCatalog'
 import {
   DollarSign,
   ShoppingBag,
@@ -132,15 +133,15 @@ export const AdminDashboardPage: React.FC = () => {
             />
             <StatCard
               title="Live Products"
-              value="126"
+              value={String(shopProducts.filter((product) => product.status === 'active').length)}
               badgeText="Active"
               badgeVariant="neutral"
               icon={<Package className="h-4 w-4 text-[#0F2C59]" />}
             />
             <StatCard
-              title="Low Stock"
-              value="12"
-              badgeText="Action"
+              title="Stock Quantities Known"
+              value={`${shopProducts.filter((product) => product.stockQuantityKnown).length}/${shopProducts.length}`}
+              badgeText="Review"
               badgeVariant="warning"
               icon={<AlertTriangle className="h-4 w-4 text-[#D97706]" />}
             />
@@ -377,7 +378,7 @@ export const AdminDashboardPage: React.FC = () => {
               </div>
 
               <div className="space-y-3">
-                {mockProducts.slice(0, 4).map((p) => (
+                {shopProducts.slice(0, 4).map((p) => (
                   <div
                     key={p.id}
                     className="flex items-center justify-between p-2.5 rounded-[4px] bg-[#F8FAFC] border border-[#E2E8F0]"
@@ -387,19 +388,19 @@ export const AdminDashboardPage: React.FC = () => {
                         {p.name}
                       </span>
                       <span className="text-[10px] font-mono text-[#64748B]">
-                        SKU: {p.sku}
+                        {p.sku ? `SKU: ${p.sku}` : 'SKU not listed'}
                       </span>
                     </div>
                     <div className="text-right">
                       <Badge
                         variant={
-                          p.stockQuantity <= p.lowStockThreshold
+                          p.stockQuantityKnown && p.stockQuantity <= p.lowStockThreshold
                             ? "warning"
                             : "neutral"
                         }
                         size="sm"
                       >
-                        {p.stockQuantity} left
+                        {p.stockQuantityKnown ? `${p.stockQuantity} left` : 'Quantity unknown'}
                       </Badge>
                     </div>
                   </div>

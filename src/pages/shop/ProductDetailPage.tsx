@@ -11,13 +11,14 @@ import {
   Heart,
   Truck,
   ShieldCheck,
-  CheckCircle2,
   Minus,
   Plus,
   Zap,
+  ExternalLink,
 } from 'lucide-react'
 import { Button } from '../../components/ui/Button'
 import { Badge } from '../../components/ui/Badge'
+import { formatProductPrice, sanitizeProductDescription } from '../../utils/productCatalog'
 
 export const ProductDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>()
@@ -122,7 +123,7 @@ export const ProductDetailPage: React.FC = () => {
               <div className="h-80 sm:h-[420px] rounded-[12px] bg-[#F5F7FA] border border-[#E2E8F0] p-6 flex items-center justify-center overflow-hidden">
                 <img
                   src={selectedImage || product.images[0]}
-                  alt={product.name}
+                  alt={product.imageAlts?.[product.images.indexOf(selectedImage)] || product.name}
                   className="max-h-full max-w-full object-contain"
                 />
               </div>
@@ -151,17 +152,15 @@ export const ProductDetailPage: React.FC = () => {
               <div>
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono font-bold text-[#64748B] uppercase">
-                    {product.brand} · SKU: {product.sku}
+                    {[product.brand, product.sku ? `SKU: ${product.sku}` : ''].filter(Boolean).join(' · ')}
                   </span>
-                  {product.stockQuantity <= product.lowStockThreshold ? (
-                    <Badge variant="warning" size="sm" dot>
-                      Low Stock ({product.stockQuantity} remaining)
-                    </Badge>
-                  ) : (
-                    <Badge variant="success" size="sm" dot>
-                      In Stock ({product.stockQuantity} units)
-                    </Badge>
-                  )}
+                  <Badge
+                    variant={product.availability?.toLowerCase().includes('out of stock') ? 'error' : 'success'}
+                    size="sm"
+                    dot
+                  >
+                    {product.availability || 'Availability not specified'}
+                  </Badge>
                 </div>
 
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] font-heading mt-2">
@@ -177,21 +176,22 @@ export const ProductDetailPage: React.FC = () => {
               <div className="pt-2 pb-4 border-y border-[#E2E8F0]">
                 <div className="flex items-baseline gap-3">
                   <span className="text-3xl font-extrabold text-[#1A1A1A] font-heading">
-                    ₦{product.price.toLocaleString()}
+                    {formatProductPrice(product)}
                   </span>
                   {product.compareAtPrice && (
                     <span className="text-sm text-[#64748B] line-through font-mono">
-                      ₦{product.compareAtPrice.toLocaleString()}
+                      {formatProductPrice({ ...product, price: product.compareAtPrice, priceAvailable: true })}
                     </span>
                   )}
                 </div>
                 <p className="text-[11px] text-[#64748B] mt-1">
-                  Includes 7.5% statutory VAT. Free freight delivery on orders over ₦2,000,000.
+                  Pricing and delivery details are confirmed by Centrifuge at enquiry or checkout.
                 </p>
               </div>
 
               {/* Quantity Selector & Purchase Actions */}
-              <div className="space-y-4">
+              {product.priceAvailable && product.purchasable !== false ? (
+                <div className="space-y-4">
                 <div className="flex items-center gap-4">
                   <span className="text-xs font-bold text-[#1A1A1A]">Quantity:</span>
                   <div className="flex items-center border border-[#E2E8F0] rounded-[8px] bg-[#FFFFFF]">
@@ -203,7 +203,8 @@ export const ProductDetailPage: React.FC = () => {
                     </button>
                     <span className="px-4 text-xs font-bold text-[#1A1A1A]">{quantity}</span>
                     <button
-                      onClick={() => setQuantity(Math.min(product.stockQuantity, quantity + 1))}
+                      onClick={() => setQuantity(product.stockQuantityKnown ? Math.min(product.stockQuantity, quantity + 1) : quantity + 1)}
+                      disabled={product.stockQuantityKnown && quantity >= product.stockQuantity}
                       className="p-2 hover:bg-[#F5F7FA] text-[#64748B] transition-colors rounded-r-[7px]"
                     >
                       <Plus className="h-3.5 w-3.5" />
@@ -242,17 +243,36 @@ export const ProductDetailPage: React.FC = () => {
                     <Heart className={`h-5 w-5 ${isWishlisted ? 'fill-current' : ''}`} />
                   </button>
                 </div>
-              </div>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  <p className="text-sm font-semibold text-[#1A1A1A]">
+                    {product.priceAvailable
+                      ? 'This item is not currently available for online purchase.'
+                      : 'Contact Centrifuge for current pricing and availability.'}
+                  </p>
+                  {product.sourceUrl && (
+                    <a
+                      href={product.sourceUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#0756A5] hover:underline"
+                    >
+                      Enquire about this product <ExternalLink className="h-4 w-4" />
+                    </a>
+                  )}
+                </div>
+              )}
 
               {/* Trust & Guarantee Badges */}
               <div className="pt-6 border-t border-[#E2E8F0] grid grid-cols-2 gap-4 text-xs text-[#64748B]">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4 text-[#10B981] shrink-0" />
-                  <span>24-Month Manufacturer Warranty</span>
+                  <span>Warranty details available on request</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Truck className="h-4 w-4 text-[#008DDA] shrink-0" />
-                  <span>Nationwide Insured Freight Delivery</span>
+                  <span>Delivery details available on request</span>
                 </div>
               </div>
             </div>
@@ -264,9 +284,20 @@ export const ProductDetailPage: React.FC = () => {
               <h3 className="text-lg font-bold text-[#1A1A1A] font-heading">
                 Detailed Product Overview
               </h3>
-              <p className="text-sm text-[#64748B] leading-relaxed">
-                {product.description}
-              </p>
+              <div
+                className="product-description text-sm text-[#64748B] leading-relaxed"
+                dangerouslySetInnerHTML={{ __html: sanitizeProductDescription(product.description) }}
+              />
+              {product.sourceUrl && (
+                <a
+                  href={product.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#0756A5] hover:underline"
+                >
+                  View source listing <ExternalLink className="h-4 w-4" />
+                </a>
+              )}
             </div>
 
             <div className="lg:col-span-5 bg-[#FFFFFF] p-8 rounded-[16px] border border-[#E2E8F0] space-y-4">
@@ -306,7 +337,7 @@ export const ProductDetailPage: React.FC = () => {
                 {relatedProducts.map((rel) => (
                   <Link
                     key={rel.id}
-                    to={`/shop/product/${rel.slug}`}
+                    to={`/shop/${rel.slug}`}
                     className="bg-[#FFFFFF] p-5 rounded-[12px] border border-[#E2E8F0] hover:border-[#E2E8F0] transition-all group flex flex-col justify-between"
                   >
                     <div>
@@ -318,7 +349,7 @@ export const ProductDetailPage: React.FC = () => {
                       </h4>
                     </div>
                     <div className="mt-4 pt-2 border-t border-[#E2E8F0] flex items-center justify-between text-xs">
-                      <span className="font-bold text-[#1A1A1A]">₦{rel.price.toLocaleString()}</span>
+                      <span className="font-bold text-[#1A1A1A]">{formatProductPrice(rel)}</span>
                       <span className="text-[#008DDA] font-semibold">View →</span>
                     </div>
                   </Link>

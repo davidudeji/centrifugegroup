@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { SEO } from '../../components/ui/SEO'
-import { mockCategories } from '../../data/mockData'
+import { shopCategories } from '../../data/shopCatalog'
 import type { Category } from '../../types'
 import { Plus, Edit, Trash2, Layers } from 'lucide-react'
 import { Button } from '../../components/ui/Button'
@@ -10,7 +10,7 @@ import { useUIStore } from '../../stores/uiStore'
 
 export const AdminCategoriesPage: React.FC = () => {
   const { addToast } = useUIStore()
-  const [categories, setCategories] = useState<Category[]>(mockCategories)
+  const [categories, setCategories] = useState<Category[]>(shopCategories)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [editingCategory, setEditingCategory] = useState<Category | null>(null)
   const [name, setName] = useState('')

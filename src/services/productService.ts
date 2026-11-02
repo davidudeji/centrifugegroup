@@ -1,10 +1,10 @@
 import type { Product } from '../types'
-import { mockProducts } from '../data/mockData'
+import { shopProducts } from '../data/shopCatalog'
 
-const STORAGE_KEY = 'centrifuge_products_data'
+const STORAGE_KEY = 'centrifuge_products_data_v2'
 
 function getInitialProducts(): Product[] {
-  if (typeof window === 'undefined') return mockProducts
+  if (typeof window === 'undefined') return shopProducts
   try {
     const stored = localStorage.getItem(STORAGE_KEY)
     if (stored) {
@@ -13,7 +13,7 @@ function getInitialProducts(): Product[] {
   } catch (err) {
     console.error('Error reading products from storage:', err)
   }
-  return mockProducts
+  return shopProducts
 }
 
 function saveProducts(products: Product[]) {
@@ -35,8 +35,11 @@ export const productService = {
     await new Promise((resolve) => setTimeout(resolve, 150))
     let products = getInitialProducts()
 
-    if (filter?.categoryId) {
-      products = products.filter((p) => p.categoryId === filter.categoryId)
+    const categoryId = filter?.categoryId
+    if (categoryId) {
+      products = products.filter((p) =>
+        p.categoryIds?.includes(categoryId) || p.categoryId === categoryId
+      )
     }
     if (filter?.status) {
       products = products.filter((p) => p.status === filter.status)
@@ -109,6 +112,6 @@ export const productService = {
   },
 
   async adjustStock(id: string, newStock: number): Promise<Product> {
-    return this.updateProduct(id, { stockQuantity: newStock })
+    return this.updateProduct(id, { stockQuantity: newStock, stockQuantityKnown: true })
   }
 }

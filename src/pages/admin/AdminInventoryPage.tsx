@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { SEO } from '../../components/ui/SEO'
 import { productService } from '../../services/productService'
-import { mockInventoryMovements } from '../../data/mockData'
 import type { Product, InventoryMovement, InventoryMovementType } from '../../types'
 import { Plus, Minus, History, RefreshCw, AlertTriangle, CheckCircle2 } from 'lucide-react'
 import { Button } from '../../components/ui/Button'
@@ -13,7 +12,7 @@ import { useUIStore } from '../../stores/uiStore'
 export const AdminInventoryPage: React.FC = () => {
   const { addToast } = useUIStore()
   const [products, setProducts] = useState<Product[]>([])
-  const [movements, setMovements] = useState<InventoryMovement[]>(mockInventoryMovements)
+  const [movements, setMovements] = useState<InventoryMovement[]>([])
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
   const [activeTab, setActiveTab] = useState<'inventory' | 'history'>('inventory')
 
@@ -33,15 +32,16 @@ export const AdminInventoryPage: React.FC = () => {
 
   const handleOpenAdjust = (prod: Product) => {
     setSelectedProduct(prod)
-    setAdjustType('increase')
-    setAdjustQuantity(5)
-    setAdjustReason('Warehouse restock shipment')
+    setAdjustType(prod.stockQuantityKnown ? 'increase' : 'correction')
+    setAdjustQuantity(prod.stockQuantityKnown ? 5 : 0)
+    setAdjustReason(prod.stockQuantityKnown ? 'Warehouse restock shipment' : 'Verified physical stock count')
     setIsAdjustModalOpen(true)
   }
 
   const handleSaveAdjustment = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!selectedProduct) return
+    if (!selectedProduct.stockQuantityKnown && adjustType !== 'correction') return
 
     let newStock = selectedProduct.stockQuantity
     if (adjustType === 'increase') newStock += adjustQuantity
@@ -58,7 +58,7 @@ export const AdminInventoryPage: React.FC = () => {
       sku: selectedProduct.sku,
       type: adjustType,
       quantity: adjustQuantity,
-      previousStock: selectedProduct.stockQuantity,
+      ...(selectedProduct.stockQuantityKnown ? { previousStock: selectedProduct.stockQuantity } : {}),
       newStock,
       reason: adjustReason,
       userId: 'usr-admin-1',
@@ -130,19 +130,21 @@ export const AdminInventoryPage: React.FC = () => {
                     <span className="font-semibold text-[#1A1A1A] block line-clamp-1">
                       {p.name}
                     </span>
-                    <span className="font-mono text-[10px] text-[#64748B]">SKU: {p.sku}</span>
+                    <span className="font-mono text-[10px] text-[#64748B]">{p.sku ? `SKU: ${p.sku}` : 'SKU not listed'}</span>
                   </td>
                   <td className="px-6 py-4 text-[#64748B]">
                     {p.categoryName || 'Hardware'}
                   </td>
                   <td className="px-6 py-4 font-bold text-sm text-[#1A1A1A]">
-                    {p.stockQuantity} units
+                    {p.stockQuantityKnown ? `${p.stockQuantity} units` : 'Quantity unknown'}
                   </td>
                   <td className="px-6 py-4 text-[#64748B]">
-                    {p.lowStockThreshold} units
+                    {p.stockQuantityKnown ? `${p.lowStockThreshold} units` : '—'}
                   </td>
                   <td className="px-6 py-4">
-                    {p.stockQuantity === 0 ? (
+                    {!p.stockQuantityKnown ? (
+                      <Badge variant="neutral" size="sm" dot>Physical count required</Badge>
+                    ) : p.stockQuantity === 0 ? (
                       <Badge variant="error" size="sm" dot>Out of Stock</Badge>
                     ) : p.stockQuantity <= p.lowStockThreshold ? (
                       <Badge variant="warning" size="sm" dot>Low Stock</Badge>
@@ -215,7 +217,7 @@ export const AdminInventoryPage: React.FC = () => {
         isOpen={isAdjustModalOpen}
         onClose={() => setIsAdjustModalOpen(false)}
         title={`Adjust Stock: ${selectedProduct?.name}`}
-        description={`Current on-hand inventory: ${selectedProduct?.stockQuantity} units`}
+        description={`Current on-hand inventory: ${selectedProduct?.stockQuantityKnown ? `${selectedProduct.stockQuantity} units` : 'unknown; enter a verified physical count'}`}
       >
         <form onSubmit={handleSaveAdjustment} className="space-y-4">
           <div>
@@ -227,8 +229,12 @@ export const AdminInventoryPage: React.FC = () => {
               onChange={(e) => setAdjustType(e.target.value as InventoryMovementType)}
               className="w-full bg-[#FFFFFF] text-xs border border-[#E2E8F0] rounded-[8px] py-2 px-3 focus:outline-none"
             >
-              <option value="increase">Increase (+ Receipt from Supplier / Restock)</option>
-              <option value="decrease">Decrease (- Order Dispatch / Damaged Unit)</option>
+              {selectedProduct?.stockQuantityKnown && (
+                <>
+                  <option value="increase">Increase (+ Receipt from Supplier / Restock)</option>
+                  <option value="decrease">Decrease (- Order Dispatch / Damaged Unit)</option>
+                </>
+              )}
               <option value="correction">Physical Count Correction (Set Exact Value)</option>
             </select>
           </div>

@@ -3,7 +3,7 @@ import { useParams, useNavigate, Link } from 'react-router-dom'
 import { SEO } from '../../components/ui/SEO'
 import { productService } from '../../services/productService'
 import { useUIStore } from '../../stores/uiStore'
-import { mockCategories } from '../../data/mockData'
+import { shopCategories } from '../../data/shopCatalog'
 import type { Product, ProductStatus } from '../../types'
 import { ArrowLeft, Save, UploadCloud } from 'lucide-react'
 import { Button } from '../../components/ui/Button'
@@ -23,20 +23,21 @@ export const AdminProductFormPage: React.FC = () => {
     name: '',
     slug: '',
     sku: '',
-    brand: 'Centrifuge Power',
-    categoryId: 'cat-1',
+    brand: '',
+    categoryId: shopCategories[0]?.id ?? '',
     price: 0,
     compareAtPrice: 0,
     costPrice: 0,
-    stockQuantity: 10,
-    lowStockThreshold: 3,
+    stockQuantity: 0,
+    stockQuantityKnown: true,
+    lowStockThreshold: 0,
     status: 'active' as ProductStatus,
     featured: false,
     shortDescription: '',
     description: '',
-    imageUrl: 'https://images.unsplash.com/photo-1558441719-8b4bee5e998a?auto=format&fit=crop&w=800&q=80',
-    weight: '15.0 kg',
-    dimensions: '400 x 300 x 150 mm',
+    imageUrl: '',
+    weight: '',
+    dimensions: '',
   })
 
   const [errors, setErrors] = useState<Record<string, string>>({})
@@ -55,6 +56,7 @@ export const AdminProductFormPage: React.FC = () => {
             compareAtPrice: prod.compareAtPrice || 0,
             costPrice: prod.costPrice || 0,
             stockQuantity: prod.stockQuantity,
+            stockQuantityKnown: prod.stockQuantityKnown ?? true,
             lowStockThreshold: prod.lowStockThreshold,
             status: prod.status,
             featured: prod.featured,
@@ -73,8 +75,7 @@ export const AdminProductFormPage: React.FC = () => {
   const validate = () => {
     const errs: Record<string, string> = {}
     if (!formData.name.trim()) errs.name = 'Product name is required'
-    if (!formData.sku.trim()) errs.sku = 'SKU is required'
-    if (formData.price <= 0) errs.price = 'Price must be greater than zero'
+    if (formData.price < 0) errs.price = 'Price cannot be negative'
     if (formData.stockQuantity < 0) errs.stockQuantity = 'Stock cannot be negative'
     setErrors(errs)
     return Object.keys(errs).length === 0
@@ -85,27 +86,38 @@ export const AdminProductFormPage: React.FC = () => {
     if (!validate()) return
 
     setIsSubmitting(true)
-    const selectedCat = mockCategories.find((c) => c.id === formData.categoryId)
+    const selectedCat = shopCategories.find((c) => c.id === formData.categoryId)
 
     try {
       if (isEditing && id) {
+        const existingProduct = await productService.getProductById(id)
         await productService.updateProduct(id, {
           name: formData.name,
           slug: formData.slug || formData.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
           sku: formData.sku,
           brand: formData.brand,
           categoryId: formData.categoryId,
+          categoryIds: [formData.categoryId],
           categoryName: selectedCat?.name || 'Hardware',
           price: Number(formData.price),
+          priceAvailable: Number(formData.price) > 0,
+          purchasable: Number(formData.price) > 0 && (
+            formData.stockQuantityKnown
+              ? formData.stockQuantity > 0
+              : existingProduct?.purchasable ?? false
+          ),
           compareAtPrice: Number(formData.compareAtPrice) || undefined,
           costPrice: Number(formData.costPrice) || undefined,
           stockQuantity: Number(formData.stockQuantity),
+          stockQuantityKnown: formData.stockQuantityKnown,
           lowStockThreshold: Number(formData.lowStockThreshold),
           status: formData.status,
           featured: formData.featured,
           shortDescription: formData.shortDescription,
           description: formData.description,
-          images: [formData.imageUrl],
+          images: formData.imageUrl
+            ? [formData.imageUrl, ...(existingProduct?.images.slice(1) ?? [])]
+            : existingProduct?.images ?? [],
           weight: formData.weight,
           dimensions: formData.dimensions,
         })
@@ -121,11 +133,15 @@ export const AdminProductFormPage: React.FC = () => {
           sku: formData.sku,
           brand: formData.brand,
           categoryId: formData.categoryId,
+          categoryIds: [formData.categoryId],
           categoryName: selectedCat?.name || 'Hardware',
           price: Number(formData.price),
+          priceAvailable: Number(formData.price) > 0,
+          purchasable: Number(formData.price) > 0 && formData.stockQuantity > 0,
           compareAtPrice: Number(formData.compareAtPrice) || undefined,
           costPrice: Number(formData.costPrice) || undefined,
           stockQuantity: Number(formData.stockQuantity),
+          stockQuantityKnown: formData.stockQuantityKnown,
           lowStockThreshold: Number(formData.lowStockThreshold),
           status: formData.status,
           featured: formData.featured,
@@ -134,7 +150,7 @@ export const AdminProductFormPage: React.FC = () => {
           images: [formData.imageUrl],
           weight: formData.weight,
           dimensions: formData.dimensions,
-          specifications: { 'Warranty': '24 Months', 'Input Voltage': '230V AC' },
+          specifications: {},
         })
         addToast({
           title: 'Product Created',
@@ -219,14 +235,12 @@ export const AdminProductFormPage: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Input
                 label="SKU Code"
-                required
                 error={errors.sku}
                 value={formData.sku}
                 onChange={(e) => setFormData({ ...formData, sku: e.target.value })}
               />
               <Input
                 label="Brand"
-                required
                 value={formData.brand}
                 onChange={(e) => setFormData({ ...formData, brand: e.target.value })}
               />
@@ -238,7 +252,6 @@ export const AdminProductFormPage: React.FC = () => {
               </label>
               <textarea
                 rows={2}
-                required
                 className="w-full text-xs p-3 border border-[#E2E8F0] rounded-[8px] focus:outline-none focus:ring-2 focus:ring-[#008DDA]/30"
                 value={formData.shortDescription}
                 onChange={(e) => setFormData({ ...formData, shortDescription: e.target.value })}
@@ -251,7 +264,6 @@ export const AdminProductFormPage: React.FC = () => {
               </label>
               <textarea
                 rows={4}
-                required
                 className="w-full text-xs p-3 border border-[#E2E8F0] rounded-[8px] focus:outline-none focus:ring-2 focus:ring-[#008DDA]/30"
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
@@ -294,7 +306,7 @@ export const AdminProductFormPage: React.FC = () => {
                 onChange={(e) => setFormData({ ...formData, categoryId: e.target.value })}
                 className="w-full bg-[#FFFFFF] text-xs border border-[#E2E8F0] rounded-[8px] py-2 px-3 focus:outline-none"
               >
-                {mockCategories.map((c) => (
+                {shopCategories.map((c) => (
                   <option key={c.id} value={c.id}>{c.name}</option>
                 ))}
               </select>
@@ -338,7 +350,6 @@ export const AdminProductFormPage: React.FC = () => {
             <Input
               label="Selling Price (₦)"
               type="number"
-              required
               error={errors.price}
               value={formData.price}
               onChange={(e) => setFormData({ ...formData, price: Number(e.target.value) })}
@@ -368,10 +379,14 @@ export const AdminProductFormPage: React.FC = () => {
             <Input
               label="Quantity in Stock"
               type="number"
-              required
               error={errors.stockQuantity}
-              value={formData.stockQuantity}
-              onChange={(e) => setFormData({ ...formData, stockQuantity: Number(e.target.value) })}
+              placeholder={formData.stockQuantityKnown ? 'Enter verified quantity' : 'Unknown'}
+              value={formData.stockQuantityKnown ? formData.stockQuantity : ''}
+              onChange={(e) => setFormData({
+                ...formData,
+                stockQuantity: Number(e.target.value),
+                stockQuantityKnown: e.target.value !== '',
+              })}
             />
 
             <Input

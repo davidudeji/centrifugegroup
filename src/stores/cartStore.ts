@@ -28,6 +28,7 @@ export const useCartStore = create<CartState>()(
       isOpen: false,
 
       addItem: (product, quantity = 1, variantId) => {
+        if (!product.priceAvailable || product.price <= 0 || product.purchasable === false) return
         set((state) => {
           const existingIndex = state.items.findIndex(
             (item) => item.product.id === product.id && item.selectedVariantId === variantId
@@ -81,7 +82,7 @@ export const useCartStore = create<CartState>()(
       toggleCart: () => set((state) => ({ isOpen: !state.isOpen })),
     }),
     {
-      name: 'centrifuge-cart-storage',
+      name: 'centrifuge-cart-storage-v2',
     }
   )
 )

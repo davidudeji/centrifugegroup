@@ -54,20 +54,29 @@ export interface Product {
   shortDescription: string
   sku: string
   price: number
+  priceAvailable?: boolean
+  purchasable?: boolean
+  currency?: 'NGN'
   compareAtPrice?: number
   costPrice?: number
   categoryId: string
+  categoryIds?: string[]
   categoryName?: string
   brand: string
   images: string[]
+  imageAlts?: string[]
   stockQuantity: number
+  stockQuantityKnown?: boolean
   lowStockThreshold: number
+  availability?: string
   weight?: string
   dimensions?: string
   status: ProductStatus
   featured: boolean
   specifications: Record<string, string>
   variants?: ProductVariant[]
+  sourceUrl?: string
+  sourceVerifiedAt?: string
   seoTitle?: string
   seoDescription?: string
   createdAt: string
@@ -141,7 +150,7 @@ export interface InventoryMovement {
   sku: string
   type: InventoryMovementType
   quantity: number
-  previousStock: number
+  previousStock?: number
   newStock: number
   reason: string
   userId: string

@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useCartStore } from '../../stores/cartStore'
 import { X, Trash2, Plus, Minus, ArrowRight, ShoppingBag } from 'lucide-react'
 import { Button } from '../ui/Button'
+import { formatCatalogAmount, formatProductPrice } from '../../utils/productCatalog'
 
 export const CartDrawer: React.FC = () => {
   const { items, isOpen, setIsOpen, removeItem, updateQuantity, getSubtotal } = useCartStore()
@@ -80,10 +81,10 @@ export const CartDrawer: React.FC = () => {
                       {item.product.name}
                     </h4>
                     <p className="text-[10px] font-mono text-[#64748B] mt-0.5">
-                      SKU: {item.product.sku}
+                      {item.product.sku ? `SKU: ${item.product.sku}` : 'Centrifuge product'}
                     </p>
                     <div className="mt-1 font-mono font-bold text-[13px] text-[#0F2C59]">
-                      ₦{item.product.price.toLocaleString()}
+                      {formatProductPrice(item.product)}
                     </div>
 
                     <div className="mt-2.5 flex items-center justify-between">
@@ -129,7 +130,7 @@ export const CartDrawer: React.FC = () => {
               <div className="flex items-center justify-between text-xs text-[#64748B]">
                 <span>Estimated Subtotal</span>
                 <span className="font-mono font-bold text-base text-[#0F2C59]">
-                  ₦{subtotal.toLocaleString()}
+                  {formatCatalogAmount(subtotal)}
                 </span>
               </div>
               <p className="text-[11px] text-[#94A3B8]">

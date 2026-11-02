@@ -5,11 +5,12 @@ import { productService } from '../../services/productService'
 import { useCartStore } from '../../stores/cartStore'
 import { useUIStore } from '../../stores/uiStore'
 import type { Product } from '../../types'
-import { mockCategories } from '../../data/mockData'
+import { shopCategories } from '../../data/shopCatalog'
 import { Search, ShoppingBag } from 'lucide-react'
 import { Button } from '../../components/ui/Button'
 import { Input } from '../../components/ui/Input'
 import { Badge } from '../../components/ui/Badge'
+import { formatProductPrice } from '../../utils/productCatalog'
 
 export const ShopPage: React.FC = () => {
   const [products, setProducts] = useState<Product[]>([])
@@ -32,7 +33,9 @@ export const ShopPage: React.FC = () => {
   const filteredProducts = products
     .filter((p) => {
       const matchesCategory =
-        selectedCategory === 'all' || p.categoryId === selectedCategory
+        selectedCategory === 'all' ||
+        p.categoryIds?.includes(selectedCategory) ||
+        p.categoryId === selectedCategory
       const matchesSearch =
         searchQuery === '' ||
         p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -41,8 +44,10 @@ export const ShopPage: React.FC = () => {
       return matchesCategory && matchesSearch
     })
     .sort((a, b) => {
-      if (sortBy === 'price-low') return a.price - b.price
-      if (sortBy === 'price-high') return b.price - a.price
+      if (sortBy === 'price-low' || sortBy === 'price-high') {
+        if (a.priceAvailable !== b.priceAvailable) return a.priceAvailable ? -1 : 1
+        return sortBy === 'price-low' ? a.price - b.price : b.price - a.price
+      }
       if (sortBy === 'name') return a.name.localeCompare(b.name)
       return (b.featured ? 1 : 0) - (a.featured ? 1 : 0)
     })
@@ -70,13 +75,13 @@ export const ShopPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-3">
             <p className="text-xs font-semibold text-sky-100">
-              Demonstration inventory
+              Official Centrifuge product catalogue
             </p>
             <h1 className="text-3xl sm:text-5xl font-extrabold font-heading tracking-tight">
               Technology for the way you work.
             </h1>
             <p className="text-sm sm:text-base text-[#A0AEC0] leading-relaxed">
-              Industrial-grade pure sine wave hybrid inverters, online double-conversion UPS units, MPPT solar controllers, and ruggedized IoT fleet telemetry gateways.
+              Browse products listed by Centrifuge. Contact us for current pricing where a price is not published.
             </p>
           </div>
         </div>
@@ -99,7 +104,7 @@ export const ShopPage: React.FC = () => {
               >
                 All Products ({products.length})
               </button>
-              {mockCategories.map((cat) => (
+              {shopCategories.map((cat) => (
                 <button
                   key={cat.id}
                   onClick={() => setSelectedCategory(cat.id)}
@@ -165,7 +170,7 @@ export const ShopPage: React.FC = () => {
               {filteredProducts.map((prod) => (
                 <Link
                   key={prod.id}
-                  to={`/shop/product/${prod.slug}`}
+                  to={`/shop/${prod.slug}`}
                   className="bg-[#FFFFFF] rounded-[14px] border border-[#E2E8F0] overflow-hidden flex flex-col justify-between hover:border-[#E2E8F0] hover:shadow-md transition-all group"
                 >
                   <div>
@@ -173,27 +178,25 @@ export const ShopPage: React.FC = () => {
                     <div className="h-52 relative overflow-hidden bg-[#F5F7FA] p-4 flex items-center justify-center border-b border-[#E2E8F0]/80">
                       <img
                         src={prod.images[0]}
-                        alt={prod.name}
+                        alt={prod.imageAlts?.[0] || prod.name}
                         className="max-h-full max-w-full object-contain group-hover:scale-104 transition-transform duration-300"
                       />
                       <div className="absolute top-2.5 left-2.5 flex flex-col gap-1">
-                        {prod.stockQuantity <= prod.lowStockThreshold ? (
-                          <Badge variant="warning" size="sm" dot>
-                            Low Stock ({prod.stockQuantity})
-                          </Badge>
-                        ) : (
-                          <Badge variant="success" size="sm" dot>
-                            In Stock
-                          </Badge>
-                        )}
+                        <Badge
+                          variant={prod.availability?.toLowerCase().includes('out of stock') ? 'error' : 'success'}
+                          size="sm"
+                          dot
+                        >
+                          {prod.availability || 'Availability not specified'}
+                        </Badge>
                       </div>
                     </div>
 
                     {/* Content */}
                     <div className="p-5">
                       <div className="flex items-center justify-between text-[11px] text-[#64748B] font-mono">
-                        <span>{prod.brand}</span>
-                        <span>{prod.sku}</span>
+                        <span>{prod.categoryName}</span>
+                        {prod.sku && <span>{prod.sku}</span>}
                       </div>
 
                       <h3 className="text-sm font-bold text-[#1A1A1A] font-heading mt-1.5 group-hover:text-[#008DDA] transition-colors line-clamp-2 leading-snug">
@@ -201,7 +204,7 @@ export const ShopPage: React.FC = () => {
                       </h3>
 
                       <p className="text-[11px] text-[#64748B] mt-1.5 line-clamp-2 leading-relaxed">
-                        {prod.shortDescription}
+                        {prod.shortDescription || 'View product details for the full description and specifications.'}
                       </p>
                     </div>
                   </div>
@@ -211,23 +214,27 @@ export const ShopPage: React.FC = () => {
                     <div className="pt-3 border-t border-[#E2E8F0]/80 flex items-center justify-between">
                       <div>
                         <div className="text-base font-extrabold text-[#1A1A1A] font-heading">
-                          ₦{prod.price.toLocaleString()}
+                          {formatProductPrice(prod)}
                         </div>
                         {prod.compareAtPrice && (
                           <div className="text-[10px] text-[#64748B] line-through font-mono">
-                            ₦{prod.compareAtPrice.toLocaleString()}
+                            {formatProductPrice({ ...prod, price: prod.compareAtPrice, priceAvailable: true })}
                           </div>
                         )}
                       </div>
 
-                      <Button
-                        variant="primary"
-                        size="sm"
-                        onClick={(e) => handleAddToCart(prod, e)}
-                        leftIcon={<ShoppingBag className="h-3.5 w-3.5" />}
-                      >
-                        Add to Cart
-                      </Button>
+                      {prod.priceAvailable && prod.purchasable !== false ? (
+                        <Button
+                          variant="primary"
+                          size="sm"
+                          onClick={(e) => handleAddToCart(prod, e)}
+                          leftIcon={<ShoppingBag className="h-3.5 w-3.5" />}
+                        >
+                          Add to Cart
+                        </Button>
+                      ) : (
+                        <span className="text-[11px] font-semibold text-[#64748B]">Enquiry only</span>
+                      )}
                     </div>
                   </div>
                 </Link>

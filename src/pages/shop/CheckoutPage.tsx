@@ -9,6 +9,7 @@ import type { ShippingAddress } from '../../types'
 import { CheckCircle2, ShieldCheck, ArrowRight, ArrowLeft, CreditCard, Building, Check } from 'lucide-react'
 import { Button } from '../../components/ui/Button'
 import { Input } from '../../components/ui/Input'
+import { formatCatalogAmount } from '../../utils/productCatalog'
 
 export const CheckoutPage: React.FC = () => {
   const { items, getSubtotal, clearCart } = useCartStore()
@@ -293,19 +294,19 @@ export const CheckoutPage: React.FC = () => {
             <div className="p-4 rounded-[10px] bg-[#F5F7FA] border border-[#E2E8F0] space-y-2 text-xs">
               <div className="flex justify-between text-[#64748B]">
                 <span>Items Subtotal:</span>
-                <span className="font-semibold text-[#1A1A1A]">₦{subtotal.toLocaleString()}</span>
+                <span className="font-semibold text-[#1A1A1A]">{formatCatalogAmount(subtotal)}</span>
               </div>
               <div className="flex justify-between text-[#64748B]">
                 <span>Freight Shipping:</span>
-                <span className="font-semibold text-[#1A1A1A]">₦{shipping.toLocaleString()}</span>
+                <span className="font-semibold text-[#1A1A1A]">{formatCatalogAmount(shipping)}</span>
               </div>
               <div className="flex justify-between text-[#64748B]">
                 <span>VAT (7.5%):</span>
-                <span className="font-semibold text-[#1A1A1A]">₦{tax.toLocaleString()}</span>
+                <span className="font-semibold text-[#1A1A1A]">{formatCatalogAmount(tax)}</span>
               </div>
               <div className="pt-2 border-t border-[#E2E8F0] flex justify-between items-baseline font-bold text-sm text-[#1A1A1A]">
                 <span>Total Amount Due:</span>
-                <span className="text-lg font-extrabold text-[#1A1A1A] font-heading">₦{total.toLocaleString()}</span>
+                <span className="text-lg font-extrabold text-[#1A1A1A] font-heading">{formatCatalogAmount(total)}</span>
               </div>
             </div>
 
@@ -356,7 +357,7 @@ export const CheckoutPage: React.FC = () => {
               </div>
               <div className="flex justify-between">
                 <span className="text-[#64748B]">Total Paid:</span>
-                <span className="font-bold text-[#1A1A1A]">₦{total.toLocaleString()}</span>
+                <span className="font-bold text-[#1A1A1A]">{formatCatalogAmount(total)}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-[#64748B]">Status:</span>

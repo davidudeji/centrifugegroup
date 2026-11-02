@@ -4,12 +4,13 @@ import { SEO } from '../../components/ui/SEO'
 import { productService } from '../../services/productService'
 import { useUIStore } from '../../stores/uiStore'
 import type { Product } from '../../types'
-import { mockCategories } from '../../data/mockData'
+import { shopCategories } from '../../data/shopCatalog'
 import { Plus, Search, Edit, Trash2, ExternalLink, Filter } from 'lucide-react'
 import { Button } from '../../components/ui/Button'
 import { Input } from '../../components/ui/Input'
 import { Badge } from '../../components/ui/Badge'
 import { Modal } from '../../components/ui/Modal'
+import { formatProductPrice } from '../../utils/productCatalog'
 
 export const AdminProductsPage: React.FC = () => {
   const { addToast } = useUIStore()
@@ -45,7 +46,8 @@ export const AdminProductsPage: React.FC = () => {
   }
 
   const filtered = products.filter((p) => {
-    const matchesCat = categoryFilter === 'all' || p.categoryId === categoryFilter
+    const matchesCat = categoryFilter === 'all' ||
+      p.categoryIds?.includes(categoryFilter) || p.categoryId === categoryFilter
     const matchesStatus = statusFilter === 'all' || p.status === statusFilter
     const matchesSearch =
       search === '' ||
@@ -94,7 +96,7 @@ export const AdminProductsPage: React.FC = () => {
             className="bg-[#FFFFFF] text-xs border border-[#E2E8F0] rounded-[8px] py-2 px-3 focus:outline-none"
           >
             <option value="all">All Categories</option>
-            {mockCategories.map((c) => (
+            {shopCategories.map((c) => (
               <option key={c.id} value={c.id}>{c.name}</option>
             ))}
           </select>
@@ -165,15 +167,15 @@ export const AdminProductsPage: React.FC = () => {
                       {prod.categoryName || 'Hardware'}
                     </td>
                     <td className="px-6 py-3.5 font-bold text-[#1A1A1A]">
-                      ₦{prod.price.toLocaleString()}
+                      {formatProductPrice(prod)}
                     </td>
                     <td className="px-6 py-3.5">
                       <Badge
-                        variant={prod.stockQuantity <= prod.lowStockThreshold ? 'warning' : 'success'}
+                        variant={!prod.stockQuantityKnown ? 'neutral' : prod.stockQuantity <= prod.lowStockThreshold ? 'warning' : 'success'}
                         size="sm"
                         dot
                       >
-                        {prod.stockQuantity} units
+                        {prod.stockQuantityKnown ? `${prod.stockQuantity} units` : 'Quantity unknown'}
                       </Badge>
                     </td>
                     <td className="px-6 py-3.5">
