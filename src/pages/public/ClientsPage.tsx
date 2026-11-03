@@ -37,10 +37,13 @@ export const ClientsPage: React.FC = () => {
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl space-y-5">
             <h1 className="text-[32px] sm:text-[48px] font-bold text-[#F0F4FF] tracking-tight leading-[1.1]">
-              Organizations That Depend on Centrifuge Systems
+              Organizations That Depend on Centrifuge Group
             </h1>
             <p className="text-[17px] text-[#8BA4C8] leading-relaxed max-w-2xl">
-              We design and deliver mission-critical software, national healthcare registries, cloud connectivity, and institutional capacity for multilateral institutions, federal ministries, and corporate enterprises across Nigeria and Africa.
+              We design and deliver mission-critical software, national
+              healthcare registries, cloud connectivity, and institutional
+              capacity for multilateral institutions, federal ministries, and
+              corporate enterprises across Nigeria and Africa.
             </p>
           </div>
         </div>
@@ -58,9 +61,9 @@ export const ClientsPage: React.FC = () => {
               <button
                 key={sec}
                 onClick={() => setSelectedSector(sec)}
-                className={`dark-pill ${selectedSector === sec ? 'is-active' : ''}`}
+                className={`dark-pill ${selectedSector === sec ? "is-active" : ""}`}
               >
-                {sec === 'all' ? 'All Partners' : sec}
+                {sec === "all" ? "All Partners" : sec}
               </button>
             ))}
           </div>
@@ -124,7 +127,9 @@ export const ClientsPage: React.FC = () => {
                 Partner with Centrifuge on your next institutional program.
               </h3>
               <p className="text-sm text-[#8BA4C8] mt-1.5 max-w-xl leading-relaxed">
-                Our consultancy practice assists development agencies and state ministries from system feasibility through nationwide rollout and capacity building.
+                Our consultancy practice assists development agencies and state
+                ministries from system feasibility through nationwide rollout
+                and capacity building.
               </p>
             </div>
             <Link
@@ -138,7 +143,7 @@ export const ClientsPage: React.FC = () => {
         </div>
       </section>
     </div>
-  )
+  );
 }
 
 export default ClientsPage

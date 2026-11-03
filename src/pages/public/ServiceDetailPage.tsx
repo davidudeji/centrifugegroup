@@ -216,10 +216,8 @@ export const ServiceDetailPage: React.FC = () => {
         description={service.solution}
       />
 
-      {/* â”€â”€â”€ Hero Header (UI/UX Spec Â§1.1 & Â§4.1) â”€â”€â”€ */}
-      {/* â”€â”€â”€ Hero Header â”€â”€â”€ */}
       <section className="dark-section-hero pt-32 pb-20 sm:pt-36 sm:pb-24">
-<div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-5 relative z-10">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-5 relative z-10">
           <Link
             to="/services"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8BA4C8] hover:text-[#E87916] transition-colors"
@@ -298,7 +296,10 @@ export const ServiceDetailPage: React.FC = () => {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               {service.capabilities.map((cap, i) => (
-                <div key={i} className="flex items-start gap-2.5 text-[13.5px] text-[#F0F4FF]">
+                <div
+                  key={i}
+                  className="flex items-start gap-2.5 text-[13.5px] text-[#F0F4FF]"
+                >
                   <CheckCircle2 className="h-4 w-4 text-[#10B981] shrink-0 mt-0.5" />
                   <span className="leading-relaxed font-medium">{cap}</span>
                 </div>
@@ -318,10 +319,7 @@ export const ServiceDetailPage: React.FC = () => {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {service.process.map((p) => (
-                <div
-                  key={p.step}
-                  className="dark-card p-6"
-                >
+                <div key={p.step} className="dark-card p-6">
                   <span className="text-[11px] font-mono font-bold text-[#60ABFF] px-2 py-0.5 rounded-[4px] border border-[#008DDA]/30 bg-[#008DDA]/10 inline-block">
                     STEP {p.step}
                   </span>
@@ -360,7 +358,10 @@ export const ServiceDetailPage: React.FC = () => {
               </span>
               <div className="space-y-2.5">
                 {service.useCases.map((uc, i) => (
-                  <div key={i} className="flex items-center gap-2.5 text-[13.5px] text-[#F0F4FF]">
+                  <div
+                    key={i}
+                    className="flex items-center gap-2.5 text-[13.5px] text-[#F0F4FF]"
+                  >
                     <span className="h-1.5 w-1.5 rounded-full bg-[#008DDA] shrink-0" />
                     <span className="font-medium">{uc}</span>
                   </div>
@@ -376,7 +377,8 @@ export const ServiceDetailPage: React.FC = () => {
                 Ready to Scope Your Technical Requirements?
               </h3>
               <p className="text-[13px] text-[#8BA4C8] mt-1">
-                Consult with our senior system architects and receive a detailed implementation breakdown.
+                Consult with our senior system architects and receive a detailed
+                implementation breakdown.
               </p>
             </div>
             <Link
@@ -390,7 +392,7 @@ export const ServiceDetailPage: React.FC = () => {
         </div>
       </section>
     </div>
-  )
+  );
 }
 
 export default ServiceDetailPage
