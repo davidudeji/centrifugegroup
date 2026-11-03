@@ -1,195 +1,186 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { mockProjects } from '../../data/mockData'
-import { ArrowRight, ExternalLink, ArrowUpRight } from 'lucide-react'
-import { Reveal, StaggerReveal } from '../../components/ui/Reveal'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { projectService } from '../../services/projectService'
+import type { Project } from '../../types'
 
 export const ProjectsShowcaseSection: React.FC = () => {
-  const featuredProject = mockProjects.find((p) => p.featured) || mockProjects[0]
-  const secondaryProjects = mockProjects.filter((p) => p.id !== featuredProject.id).slice(0, 3)
+  const [projects, setProjects] = useState<Project[]>([])
+
+  useEffect(() => {
+    projectService.getProjects().then((items) => {
+      setProjects(items.filter((project) => project.status !== 'archived'))
+    }).catch((error: unknown) => {
+      console.error('Unable to load homepage projects:', error)
+    })
+  }, [])
+
+  const featuredProject = projects.find((project) => project.slug === 'optimax-enterprise-erp')
+    ?? projects.find((project) => project.featured)
+    ?? projects[0]
+  const secondaryProjects = projects
+    .filter((project) => project.id !== featuredProject?.id)
+    .slice(0, 3)
+
+  if (!featuredProject) return null
 
   return (
-    <section className="py-20 lg:py-28 bg-[#F5F7FA] border-b border-[#E2E8F0]">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-
-        {/* Section Header */}
-        <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[#F28C28]">
-              Showcase & Delivered Systems
-            </p>
-            <h2 className="text-[1.875rem] font-bold leading-tight tracking-[-0.04em] text-[#0B1F33] sm:text-[2.25rem] lg:text-[2.75rem]">
-              Delivered Institutional & Enterprise Systems
+    <section className="border-b border-white/[0.07] bg-[#11143C] py-20 lg:py-28">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+        <div className="mb-12 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-[680px]">
+            <h2 className="text-[2.4rem] font-bold leading-[1.02] tracking-[-0.055em] text-[#F0F4FF] sm:text-[3.25rem]">
+              What we&apos;ve built.
             </h2>
-            <p className="mt-3 max-w-[560px] text-[0.9375rem] leading-[1.7] text-[#475569]">
-              Platforms, products, and digital systems designed and delivered for governments,
-              institutions, and enterprises.
+            <p className="mt-4 max-w-[590px] text-[1rem] leading-[1.8] text-[#8BA4C8]">
+              Explore the platforms, products and digital systems we&apos;ve designed and delivered.
             </p>
           </div>
           <Link
             to="/projects"
-            className="inline-flex shrink-0 items-center gap-1.5 text-[0.875rem] font-semibold text-[#0756A5] hover:text-[#073B70] transition-colors group"
+            className="group inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-[#FDBA74] transition-colors hover:text-white"
           >
-            <span>Explore all projects</span>
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            Explore all projects
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
 
-        {/* Featured Project — editorial image-left layout */}
-        <Reveal className="mb-8" from="up" duration={600}>
-          <div className="overflow-hidden rounded-[16px] border border-[#E2E8F0] bg-white shadow-[0_8px_32px_rgba(11,31,51,0.06)] transition-all duration-250 hover:shadow-[0_16px_48px_rgba(11,31,51,0.1)]">
-            <div className="grid grid-cols-1 lg:grid-cols-12">
-              {/* Image */}
-              <div className="relative overflow-hidden bg-[#F1F5F9] lg:col-span-7 lg:min-h-[440px]">
-                <div className="aspect-[16/10] lg:aspect-auto lg:h-full">
-                  <img
-                    src={featuredProject.image}
-                    alt={featuredProject.name}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.02]"
-                  />
-                </div>
-                {/* Badges */}
-                <div className="absolute left-4 top-4 flex gap-2">
-                  <span className="rounded-[5px] bg-[#0F2C59] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-white">
-                    Featured Platform
-                  </span>
-                  <span className="rounded-[5px] bg-[#10B981] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-white">
-                    Live
-                  </span>
-                </div>
+        <article className="overflow-hidden rounded-[16px] border border-white/[0.1] bg-white/[0.035] shadow-[0_16px_50px_rgba(0,0,0,0.22)]">
+          <Link
+            to={`/projects/${featuredProject.slug}`}
+            aria-label={`View ${featuredProject.name} project`}
+            className="group grid focus-visible:outline-offset-[-4px] lg:grid-cols-[1.15fr_0.85fr]"
+          >
+            <div className="relative min-h-[280px] overflow-hidden bg-[#102A43] sm:min-h-[380px]">
+              <img
+                src={featuredProject.image}
+                alt={`${featuredProject.name} project`}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.035]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#071A2E]/75 via-transparent to-[#071A2E]/10" />
+              <div className="absolute left-5 top-5 flex flex-wrap gap-2 sm:left-7 sm:top-7">
+                <span className="rounded-full bg-[#F28C28] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#102A43]">
+                  Featured project
+                </span>
+                <span className="rounded-full border border-white/30 bg-[#102A43]/45 px-3 py-1 text-[10px] font-semibold capitalize text-white backdrop-blur-sm">
+                  {featuredProject.status}
+                </span>
               </div>
-
-              {/* Narrative */}
-              <div className="flex flex-col justify-between lg:col-span-5 p-8 sm:p-10">
-                <div className="space-y-4">
-                  <div>
-                    <span className="text-[0.75rem] font-mono font-semibold uppercase tracking-wider text-[#0756A5]">
-                      {featuredProject.category} · {featuredProject.industry}
-                    </span>
-                    <h3 className="mt-1.5 text-[1.5rem] font-bold leading-snug tracking-tight text-[#0F2C59] sm:text-[1.75rem]">
-                      {featuredProject.name}
-                    </h3>
-                  </div>
-                  <p className="text-[0.875rem] leading-[1.7] text-[#475569]">
-                    {featuredProject.description}
-                  </p>
-                  {/* Tech stack */}
-                  <div className="flex flex-wrap gap-1.5">
-                    {featuredProject.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-[4px] border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-0.5 font-mono text-[11px] text-[#475569]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#F1F5F9] pt-5">
-                  <Link
-                    to={`/projects/${featuredProject.slug}`}
-                    className="inline-flex min-h-[42px] items-center gap-2 rounded-[6px] bg-[#0756A5] px-5 py-2.5 text-[0.875rem] font-semibold text-white transition-colors hover:bg-[#073B70]"
-                  >
-                    <span>View Project</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                  {featuredProject.demoUrl && (
-                    <a
-                      href={featuredProject.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[42px] items-center gap-2 rounded-[6px] border border-[#0756A5] px-4 py-2.5 text-[0.875rem] font-semibold text-[#0756A5] transition-colors hover:bg-[#0756A5] hover:text-white"
-                    >
-                      <span>Live Demo</span>
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                  )}
-                  {featuredProject.caseStudySlug && (
-                    <Link
-                      to={`/case-studies/${featuredProject.caseStudySlug}`}
-                      className="text-[0.8125rem] font-semibold text-[#64748B] hover:text-[#0F2C59] hover:underline transition-colors"
-                    >
-                      Case Study →
-                    </Link>
-                  )}
-                </div>
-              </div>
+              <p className="absolute bottom-6 left-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/75 sm:bottom-8 sm:left-8">
+                {featuredProject.industry}
+              </p>
             </div>
-          </div>
-        </Reveal>
 
-        {/* Secondary Projects Grid */}
-        <StaggerReveal className="grid grid-cols-1 gap-5 md:grid-cols-3" childClassName="h-full" stagger={70}>
-          {secondaryProjects.map((proj) => (
-            <div
-              key={proj.id}
-              className="group flex h-full flex-col overflow-hidden rounded-[14px] border border-[#E2E8F0] bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CBD5E1] hover:shadow-[0_16px_40px_rgba(11,31,51,0.08)]"
-            >
-              {/* Image */}
-              <div className="relative aspect-[16/10] overflow-hidden bg-[#F1F5F9]">
-                <img
-                  src={proj.image}
-                  alt={proj.name}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                />
-                <span className="absolute left-3 top-3 rounded-[4px] bg-[#0F2C59]/90 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
-                  {proj.category}
-                </span>
-              </div>
-
-              {/* Content */}
-              <div className="flex flex-1 flex-col p-5">
-                <span className="text-[0.75rem] font-mono font-semibold uppercase tracking-wider text-[#0756A5]">
-                  {proj.industry}
-                </span>
-                <h4 className="mt-1 text-[1.0625rem] font-bold leading-snug tracking-tight text-[#0F2C59] transition-colors group-hover:text-[#0756A5]">
-                  {proj.name}
-                </h4>
-                <p className="mt-2 line-clamp-3 flex-1 text-[0.8125rem] leading-[1.65] text-[#64748B]">
-                  {proj.description}
-                </p>
-
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {proj.technologies.slice(0, 3).map((tech) => (
+            <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#60ABFF]">
+                {featuredProject.category}
+              </p>
+              <h3 className="mt-3 text-[2rem] font-bold leading-[1.06] tracking-[-0.045em] text-[#F0F4FF] transition-colors group-hover:text-[#FDBA74] sm:text-[2.65rem]">
+                OPTIMAX
+              </h3>
+              <p className="mt-2 text-lg font-medium tracking-[-0.02em] text-[#C8D8F0]">
+                Your business. Connected.
+              </p>
+              <p className="mt-5 max-w-[520px] text-[0.95rem] leading-[1.8] text-[#8BA4C8]">
+                {featuredProject.description}
+              </p>
+              {featuredProject.technologies.length > 0 && (
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {featuredProject.technologies.slice(0, 4).map((technology) => (
                     <span
-                      key={tech}
-                      className="rounded-[4px] border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 font-mono text-[10px] text-[#64748B]"
+                      key={technology}
+                      className="rounded-full border border-white/[0.1] bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-[#8BA4C8]"
                     >
-                      {tech}
+                      {technology}
                     </span>
                   ))}
                 </div>
-              </div>
-
-              {/* Card footer */}
-              <div className="flex items-center justify-between border-t border-[#F1F5F9] bg-[#FAFBFC] px-5 py-3">
-                <Link
-                  to={`/projects/${proj.slug}`}
-                  className="inline-flex items-center gap-1 text-[0.8125rem] font-semibold text-[#0756A5] transition-colors hover:text-[#073B70]"
-                >
-                  <span>View Details</span>
-                  <ArrowRight className="h-3 w-3" />
-                </Link>
-                {proj.demoUrl && (
-                  <a
-                    href={proj.demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-[0.75rem] font-semibold text-[#64748B] hover:text-[#0F2C59]"
-                  >
-                    <span>Live Demo</span>
-                    <ArrowUpRight className="h-3 w-3" />
-                  </a>
-                )}
-              </div>
+              )}
+              <span className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-[#FDBA74]">
+                View Project <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </span>
             </div>
-          ))}
-        </StaggerReveal>
+          </Link>
+
+          {(featuredProject.liveUrl || featuredProject.demoUrl || featuredProject.githubUrl || featuredProject.documentationUrl || featuredProject.caseStudySlug) && (
+            <div className="flex flex-wrap gap-x-6 gap-y-3 border-t border-white/[0.08] bg-white/[0.025] px-6 py-4 sm:px-8">
+              {featuredProject.liveUrl && (
+                <a href={featuredProject.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#FDBA74] hover:text-white">
+                  Live Site <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              )}
+              {featuredProject.demoUrl && (
+                <a href={featuredProject.demoUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8BA4C8] hover:text-white">
+                  View Demo <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              )}
+              {featuredProject.githubUrl && (
+                <a href={featuredProject.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8BA4C8] hover:text-white">
+                  GitHub <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              )}
+              {featuredProject.documentationUrl && (
+                <a href={featuredProject.documentationUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8BA4C8] hover:text-white">
+                  Documentation <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              )}
+              {featuredProject.caseStudySlug && (
+                <Link to={`/case-studies/${featuredProject.caseStudySlug}`} className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8BA4C8] hover:text-white">
+                  Case Study <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              )}
+            </div>
+          )}
+        </article>
+
+        {secondaryProjects.length > 0 && (
+          <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-3">
+            {secondaryProjects.map((project) => (
+              <article
+                key={project.id}
+                className="dark-card group overflow-hidden transition-all duration-300 hover:-translate-y-1"
+              >
+                <Link to={`/projects/${project.slug}`} className="block">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#11143C]">
+                    <img
+                      src={project.image}
+                      alt={`${project.name} project`}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                    />
+                    <span className="absolute left-4 top-4 rounded-full border border-white/15 bg-[#11143C]/80 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#F0F4FF] backdrop-blur-sm">
+                      {project.category}
+                    </span>
+                  </div>
+                  <div className="p-5 sm:p-6">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#60ABFF]">
+                      {project.industry}
+                    </p>
+                    <h3 className="mt-2 text-[1.15rem] font-bold leading-snug tracking-[-0.025em] text-[#F0F4FF]">
+                      {project.name}
+                    </h3>
+                    <p className="mt-2 line-clamp-3 text-[0.85rem] leading-[1.7] text-[#8BA4C8]">
+                      {project.description}
+                    </p>
+                    <span className="mt-5 inline-flex items-center gap-2 text-[0.8125rem] font-bold text-[#FDBA74]">
+                      View Project <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                </Link>
+                {(project.liveUrl || project.demoUrl || project.githubUrl) && (
+                  <div className="flex gap-4 border-t border-white/[0.08] px-5 py-3 sm:px-6">
+                    {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="text-[11px] font-semibold text-[#8BA4C8] hover:text-[#FDBA74]">Live Site ↗</a>}
+                    {project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="text-[11px] font-semibold text-[#8BA4C8] hover:text-[#FDBA74]">Demo ↗</a>}
+                    {project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="text-[11px] font-semibold text-[#8BA4C8] hover:text-[#FDBA74]">GitHub ↗</a>}
+                  </div>
+                )}
+              </article>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   )

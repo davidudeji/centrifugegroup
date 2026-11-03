@@ -10,7 +10,7 @@ import type {
   Article,
   JobOpening
 } from '../types'
-import { verifiedClients } from '../assets'
+import { productAssets, verifiedClients } from '../assets'
 
 export const mockCategories: Category[] = [
   {
@@ -561,12 +561,9 @@ export const mockProjects: Project[] = [
     category: 'Enterprise ERP',
     industry: 'Commerce & Operations',
     description: 'An all-in-one business management platform connecting commerce, finance, inventory, multi-warehouse logistics, HR, and real-time business intelligence.',
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
+    image: productAssets.optimaxSalesDashboard,
     technologies: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Tailwind CSS', 'Recharts'],
     status: 'live',
-    liveUrl: 'https://centrifugegroup.co',
-    demoUrl: 'https://demo.centrifugegroup.co/optimax',
-    caseStudySlug: 'enterprise-digital-transformation',
     featured: true,
     displayOrder: 1,
     overview: 'Optimax was engineered from the ground up to address the fragmented software landscape in growing African enterprises, unifying disparate accounting, inventory, and supply chain tools into a single source of truth.',
@@ -590,9 +587,8 @@ export const mockProjects: Project[] = [
     image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80',
     technologies: ['React', 'GIS / Mapbox', 'Node.js', 'WebSockets', 'IoT Gateways', 'PostGIS'],
     status: 'live',
-    demoUrl: 'https://demo.centrifugegroup.co/logistics',
     caseStudySlug: 'nationwide-fleet-telematics',
-    featured: true,
+    featured: false,
     displayOrder: 2,
     overview: 'High-precision operational management system for transport companies, 3PL providers, and internal corporate fleets.',
     challenge: 'Lack of real-time visibility on long-haul routes, high fuel wastage from unoptimized routing, and delayed delivery documentation.',
@@ -616,7 +612,7 @@ export const mockProjects: Project[] = [
     technologies: ['Angular / React', 'PostgreSQL', 'DHIS2 Standards', 'Docker', 'OpenHIE'],
     status: 'live',
     caseStudySlug: 'fmoh-national-health-workforce',
-    featured: true,
+    featured: false,
     displayOrder: 3,
     overview: 'Collaborative initiative deployed in partnership with federal healthcare institutions to streamline medical personnel distribution and licensing nationwide.',
     challenge: 'Paper-based records led to ghost workers, inequitable rural/urban doctor allocations, and multi-month delays in professional license renewal.',

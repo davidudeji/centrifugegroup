@@ -183,9 +183,9 @@ export const Footer: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Centrifuge Group on ${label}`}
-                  className="footer-social-link flex h-9 w-9 items-center justify-center rounded-[6px] border border-white/[0.1] bg-white/[0.04] text-white transition-all hover:border-[#E87916]/60 hover:bg-[#E87916] hover:text-white hover:scale-105"
+                  className="footer-social-link flex h-9 w-9 items-center justify-center rounded-[6px] border border-white/[0.2] bg-white/[0.08] transition-all hover:border-[#E87916]/60 hover:bg-[#E87916] hover:text-white hover:scale-105"
                 >
-                  <Icon className="h-3.5 w-3.5" />
+                  <Icon className="h-4 w-4" />
                 </a>
               ))}
             </div>

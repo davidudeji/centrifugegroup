@@ -6,10 +6,8 @@ import { useCartStore } from '../../stores/cartStore'
 import { useUIStore } from '../../stores/uiStore'
 import type { Product } from '../../types'
 import { shopCategories } from '../../data/shopCatalog'
-import { Search, ShoppingBag } from 'lucide-react'
+import { ArrowRight, Search, ShoppingBag } from 'lucide-react'
 import { Button } from '../../components/ui/Button'
-import { Input } from '../../components/ui/Input'
-import { Badge } from '../../components/ui/Badge'
 import { formatProductPrice } from '../../utils/productCatalog'
 
 export const ShopPage: React.FC = () => {
@@ -18,16 +16,29 @@ export const ShopPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState<string>('')
   const [sortBy, setSortBy] = useState<string>('featured')
   const [isLoading, setIsLoading] = useState<boolean>(true)
+  const [loadError, setLoadError] = useState('')
 
   const { addItem } = useCartStore()
   const { addToast } = useUIStore()
 
   useEffect(() => {
-    productService.getProducts().then((data) => {
-      setProducts(data)
-      setIsLoading(false)
-    })
+    let active = true
+    productService.getProducts()
+      .then((data) => {
+        if (active) setProducts(data)
+      })
+      .catch((error: unknown) => {
+        console.error('Unable to load the product catalogue:', error)
+        if (active) setLoadError('The product catalogue could not be loaded. Please try again later.')
+      })
+      .finally(() => {
+        if (active) setIsLoading(false)
+      })
+    return () => { active = false }
   }, [])
+
+  const normalizeSearchTerm = (value: string) =>
+    value.toLocaleLowerCase().replace(/\binventer\b/g, 'inverter')
 
   // Filter and sort
   const filteredProducts = products
@@ -36,11 +47,18 @@ export const ShopPage: React.FC = () => {
         selectedCategory === 'all' ||
         p.categoryIds?.includes(selectedCategory) ||
         p.categoryId === selectedCategory
-      const matchesSearch =
-        searchQuery === '' ||
-        p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.sku.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.description.toLowerCase().includes(searchQuery.toLowerCase())
+      const query = normalizeSearchTerm(searchQuery.trim())
+      const categoryNames = (p.categoryIds ?? [p.categoryId])
+        .map((id) => shopCategories.find((category) => category.id === id)?.name ?? '')
+      const searchableText = normalizeSearchTerm([
+        p.name,
+        p.sku,
+        p.shortDescription,
+        p.description,
+        p.categoryName ?? '',
+        ...categoryNames,
+      ].join(' '))
+      const matchesSearch = !query || searchableText.includes(query)
       return matchesCategory && matchesSearch
     })
     .sort((a, b) => {
@@ -51,6 +69,13 @@ export const ShopPage: React.FC = () => {
       if (sortBy === 'name') return a.name.localeCompare(b.name)
       return (b.featured ? 1 : 0) - (a.featured ? 1 : 0)
     })
+
+  const categoriesWithCounts = shopCategories.map((category) => ({
+    ...category,
+    count: products.filter((product) =>
+      product.categoryIds?.includes(category.id) || product.categoryId === category.id
+    ).length,
+  }))
 
   const handleAddToCart = (product: Product, e: React.MouseEvent) => {
     e.preventDefault()
@@ -64,23 +89,20 @@ export const ShopPage: React.FC = () => {
   }
 
   return (
-    <div className="w-full text-left">
+    <div className="dark-page w-full text-left">
       <SEO
         title="Centrifuge Hardware Store | Inverters, UPS & Solar Systems"
         description="Industrial pure sine wave inverters, online UPS backup systems, and MPPT solar charge controllers."
       />
 
       {/* Header Banner */}
-      <section className="bg-[#0F2C59] text-white py-14 sm:py-20 border-b border-[#1E3A8A]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-3">
-            <p className="text-xs font-semibold text-sky-100">
-              Official Centrifuge product catalogue
-            </p>
-            <h1 className="text-3xl sm:text-5xl font-extrabold font-heading tracking-tight">
+      <section className="dark-section-hero pb-16 pt-32 text-white sm:pb-20 sm:pt-36">
+        <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl space-y-4">
+            <h1 className="text-[34px] font-bold leading-[1.08] tracking-[-0.04em] text-[#F0F4FF] sm:text-[48px]">
               Technology for the way you work.
             </h1>
-            <p className="text-sm sm:text-base text-[#A0AEC0] leading-relaxed">
+            <p className="max-w-2xl text-sm leading-relaxed text-[#8BA4C8] sm:text-base">
               Browse products listed by Centrifuge. Contact us for current pricing where a price is not published.
             </p>
           </div>
@@ -88,53 +110,60 @@ export const ShopPage: React.FC = () => {
       </section>
 
       {/* Store Container */}
-      <section className="py-12 bg-[#F5F7FA]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="dark-section-b py-10 sm:py-14">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           {/* Controls Bar: Search, Category Filter, and Sorting */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8 pb-6 border-b border-[#E2E8F0]">
+          <div className="mb-8 flex flex-col gap-5 border-b border-white/[0.09] pb-6 xl:flex-row xl:items-center xl:justify-between">
             {/* Category tabs */}
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-2">
               <button
+                type="button"
                 onClick={() => setSelectedCategory('all')}
-                className={`text-xs px-3 py-1.5 rounded-[6px] font-medium transition-colors ${
+                className={`dark-pill ${
                   selectedCategory === 'all'
-                    ? 'bg-[#008DDA] text-white font-semibold shadow-xs'
-                    : 'bg-[#FFFFFF] text-[#64748B] border border-[#E2E8F0] hover:bg-[#F5F7FA]'
+                    ? 'is-active'
+                    : ''
                 }`}
               >
                 All Products ({products.length})
               </button>
-              {shopCategories.map((cat) => (
+              {categoriesWithCounts.map((cat) => (
                 <button
                   key={cat.id}
+                  type="button"
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`text-xs px-3 py-1.5 rounded-[6px] font-medium transition-colors ${
+                  className={`dark-pill ${
                     selectedCategory === cat.id
-                      ? 'bg-[#008DDA] text-white font-semibold shadow-xs'
-                      : 'bg-[#FFFFFF] text-[#64748B] border border-[#E2E8F0] hover:bg-[#F5F7FA]'
+                      ? 'is-active'
+                      : ''
                   }`}
                 >
-                  {cat.name}
+                  {cat.name} ({cat.count})
                 </button>
               ))}
             </div>
 
             {/* Search and Sort Controls */}
-            <div className="flex items-center gap-3 w-full lg:w-auto">
-              <div className="w-full sm:w-64">
-                <Input
+            <div className="flex w-full flex-col gap-3 sm:flex-row xl:w-auto">
+              <label className="relative block w-full sm:min-w-[280px] xl:w-[320px]">
+                <span className="sr-only">Search products and SKUs</span>
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8BA4C8]" />
+                <input
+                  type="search"
                   placeholder="Search products & SKUs..."
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  leftIcon={<Search className="h-4 w-4" />}
+                  onChange={(event) => setSearchQuery(event.target.value)}
+                  className="dark-input h-10 pl-10 pr-4"
                 />
-              </div>
+              </label>
 
-              <div className="shrink-0">
+              <div className="w-full sm:w-auto">
+                <label className="sr-only" htmlFor="shop-sort">Sort products</label>
                 <select
+                  id="shop-sort"
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="bg-[#FFFFFF] text-xs text-[#1A1A1A] border border-[#E2E8F0] rounded-[8px] py-2 px-3 focus:outline-none focus:ring-2 focus:ring-[#008DDA]/30"
+                  className="dark-select h-10 w-full py-2 sm:min-w-[190px]"
                 >
                   <option value="featured">Featured First</option>
                   <option value="price-low">Price: Low to High</option>
@@ -145,15 +174,38 @@ export const ShopPage: React.FC = () => {
             </div>
           </div>
 
+          <div className="mb-5 flex items-center justify-between gap-4 text-xs text-[#8BA4C8]">
+            <p>{filteredProducts.length} {filteredProducts.length === 1 ? 'product' : 'products'}</p>
+            {(selectedCategory !== 'all' || searchQuery) && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCategory('all')
+                  setSearchQuery('')
+                }}
+                className="font-semibold text-[#FDBA74] transition-colors hover:text-white"
+              >
+                Clear filters
+              </button>
+            )}
+          </div>
+
           {/* Product Grid */}
           {isLoading ? (
-            <div className="py-20 text-center text-xs text-[#64748B]">
+            <div className="py-20 text-center text-sm text-[#8BA4C8]" aria-live="polite">
               Loading commercial catalog...
             </div>
+          ) : loadError ? (
+            <div role="alert" className="dark-card space-y-3 p-8 text-center">
+              <p className="text-sm font-semibold text-[#F0F4FF]">{loadError}</p>
+              <Button variant="secondary" size="sm" onClick={() => window.location.reload()}>
+                Reload catalogue
+              </Button>
+            </div>
           ) : filteredProducts.length === 0 ? (
-            <div className="py-20 text-center bg-[#FFFFFF] rounded-[12px] border border-[#E2E8F0] p-8 space-y-3">
-              <p className="text-sm font-semibold text-[#1A1A1A]">No products found</p>
-              <p className="text-xs text-[#64748B]">Try clearing your search query or selecting a different category.</p>
+            <div className="dark-card space-y-3 p-8 py-16 text-center">
+              <p className="text-base font-semibold text-[#F0F4FF]">No products found</p>
+              <p className="text-sm text-[#8BA4C8]">Try clearing your search query or selecting a different category.</p>
               <Button
                 variant="secondary"
                 size="sm"
@@ -166,44 +218,48 @@ export const ShopPage: React.FC = () => {
               </Button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
               {filteredProducts.map((prod) => (
                 <Link
                   key={prod.id}
                   to={`/shop/${prod.slug}`}
-                  className="bg-[#FFFFFF] rounded-[14px] border border-[#E2E8F0] overflow-hidden flex flex-col justify-between hover:border-[#E2E8F0] hover:shadow-md transition-all group"
+                  className="dark-card group flex flex-col justify-between overflow-hidden"
                 >
                   <div>
                     {/* Image Area */}
-                    <div className="h-52 relative overflow-hidden bg-[#F5F7FA] p-4 flex items-center justify-center border-b border-[#E2E8F0]/80">
+                    <div className="relative flex h-52 items-center justify-center overflow-hidden border-b border-white/[0.08] bg-white/[0.035] p-5">
                       <img
                         src={prod.images[0]}
                         alt={prod.imageAlts?.[0] || prod.name}
-                        className="max-h-full max-w-full object-contain group-hover:scale-104 transition-transform duration-300"
+                        loading="lazy"
+                        className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-105"
                       />
                       <div className="absolute top-2.5 left-2.5 flex flex-col gap-1">
-                        <Badge
-                          variant={prod.availability?.toLowerCase().includes('out of stock') ? 'error' : 'success'}
-                          size="sm"
-                          dot
-                        >
+                        <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-semibold ${
+                          prod.availability?.toLowerCase().includes('out of stock')
+                            ? 'border-red-300/20 bg-red-500/10 text-red-200'
+                            : 'border-emerald-300/20 bg-emerald-500/10 text-emerald-200'
+                        }`}>
+                          <span className={`h-1.5 w-1.5 rounded-full ${
+                            prod.availability?.toLowerCase().includes('out of stock') ? 'bg-red-400' : 'bg-emerald-400'
+                          }`} aria-hidden="true" />
                           {prod.availability || 'Availability not specified'}
-                        </Badge>
+                        </span>
                       </div>
                     </div>
 
                     {/* Content */}
                     <div className="p-5">
-                      <div className="flex items-center justify-between text-[11px] text-[#64748B] font-mono">
+                      <div className="flex items-center justify-between gap-3 font-mono text-[11px] text-[#8BA4C8]">
                         <span>{prod.categoryName}</span>
-                        {prod.sku && <span>{prod.sku}</span>}
+                        {prod.sku && <span className="truncate text-right">{prod.sku}</span>}
                       </div>
 
-                      <h3 className="text-sm font-bold text-[#1A1A1A] font-heading mt-1.5 group-hover:text-[#008DDA] transition-colors line-clamp-2 leading-snug">
+                      <h3 className="mt-2 line-clamp-2 font-heading text-[15px] font-bold leading-snug text-[#F0F4FF] transition-colors group-hover:text-[#FDBA74]">
                         {prod.name}
                       </h3>
 
-                      <p className="text-[11px] text-[#64748B] mt-1.5 line-clamp-2 leading-relaxed">
+                      <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#8BA4C8]">
                         {prod.shortDescription || 'View product details for the full description and specifications.'}
                       </p>
                     </div>
@@ -211,13 +267,13 @@ export const ShopPage: React.FC = () => {
 
                   {/* Price & Add to Cart Footer */}
                   <div className="p-5 pt-0">
-                    <div className="pt-3 border-t border-[#E2E8F0]/80 flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-3 border-t border-white/[0.09] pt-4">
                       <div>
-                        <div className="text-base font-extrabold text-[#1A1A1A] font-heading">
+                        <div className="font-heading text-base font-extrabold text-[#F0F4FF]">
                           {formatProductPrice(prod)}
                         </div>
                         {prod.compareAtPrice && (
-                          <div className="text-[10px] text-[#64748B] line-through font-mono">
+                          <div className="font-mono text-[10px] text-[#8BA4C8] line-through">
                             {formatProductPrice({ ...prod, price: prod.compareAtPrice, priceAvailable: true })}
                           </div>
                         )}
@@ -225,15 +281,18 @@ export const ShopPage: React.FC = () => {
 
                       {prod.priceAvailable && prod.purchasable !== false ? (
                         <Button
-                          variant="primary"
+                          variant="secondary"
                           size="sm"
+                          className="shrink-0"
                           onClick={(e) => handleAddToCart(prod, e)}
                           leftIcon={<ShoppingBag className="h-3.5 w-3.5" />}
                         >
                           Add to Cart
                         </Button>
                       ) : (
-                        <span className="text-[11px] font-semibold text-[#64748B]">Enquiry only</span>
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#FDBA74]">
+                          Enquiry only <ArrowRight className="h-3 w-3" />
+                        </span>
                       )}
                     </div>
                   </div>

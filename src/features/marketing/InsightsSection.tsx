@@ -11,12 +11,6 @@ export const InsightsSection: React.FC = () => {
         {/* Header */}
         <div className="mb-12 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
-            <div className="flex items-center gap-3 mb-4">
-              <div className="h-px w-8 bg-[#F28C28]" aria-hidden="true" />
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F28C28]">
-                Technical Insights
-              </p>
-            </div>
             <h2 className="text-[2rem] font-bold leading-tight tracking-[-0.04em] text-[#0F2C59] sm:text-[2.5rem]">
               Architectural Perspectives & Field Notes
             </h2>

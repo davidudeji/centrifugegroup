@@ -37,7 +37,6 @@ const METRICS = [
 export const HeroSection: React.FC = () => {
   const prefersReduced = Boolean(useReducedMotion());
 
-  const eyebrowV = makeVariant(-20, 0, 0, 0.55, prefersReduced);
   const headlineV = makeVariant(-28, 0, 0.08, 0.75, prefersReduced);
   const subheadV = makeVariant(-20, 0, 0.2, 0.65, prefersReduced);
   const bodyV = makeVariant(-16, 0, 0.3, 0.65, prefersReduced);
@@ -113,16 +112,6 @@ export const HeroSection: React.FC = () => {
         >
           <div className="flex flex-col items-start max-w-[680px]">
 
-
-            <motion.div
-              initial={prefersReduced ? false : "hidden"}
-              animate="visible"
-              variants={subheadV}
-              className="mb-7 inline-flex items-center gap-2.5 rounded- px-4 py-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#FDBA74]"
-            >
-
-              Centrifuge Group · IT Consulting and Software Solutions
-            </motion.div>
 
             {/* Headline */}
             <motion.h1
@@ -229,11 +218,8 @@ export const HeroSection: React.FC = () => {
               }}
               className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.8125rem] text-slate-300/65"
             >
-              {CREDENTIALS.map((tag, i) => (
+              {CREDENTIALS.map((tag) => (
                 <React.Fragment key={tag}>
-                  {i > 0 && (
-                    <span className="h-1 w-1 rounded-full bg-[#F28C28]/50" aria-hidden="true" />
-                  )}
                   <span>{tag}</span>
                 </React.Fragment>
               ))}

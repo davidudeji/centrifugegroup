@@ -1,5 +1,5 @@
 import type { Product } from '../types'
-import { shopProducts } from '../data/shopCatalog'
+import { normalizeShopCategoryId, shopProducts } from '../data/shopCatalog'
 
 const STORAGE_KEY = 'centrifuge_products_data_v2'
 
@@ -8,7 +8,22 @@ function getInitialProducts(): Product[] {
   try {
     const stored = localStorage.getItem(STORAGE_KEY)
     if (stored) {
-      return JSON.parse(stored)
+      const products: Product[] = JSON.parse(stored)
+      return products.map((product) => {
+        const categoryId = normalizeShopCategoryId(product.categoryId)
+        const categoryIds = [...new Set(
+          (product.categoryIds ?? [product.categoryId]).map(normalizeShopCategoryId),
+        )]
+        const categoryName = product.categoryName?.trim().toLowerCase()
+        return {
+          ...product,
+          categoryId,
+          categoryIds,
+          categoryName: categoryName === 'inventer' || categoryName === 'inverter'
+            ? 'Inverter'
+            : product.categoryName,
+        }
+      })
     }
   } catch (err) {
     console.error('Error reading products from storage:', err)

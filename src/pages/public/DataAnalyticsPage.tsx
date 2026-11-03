@@ -15,10 +15,6 @@ export const DataAnalyticsPage: React.FC = () => {
       <section className="dark-section-hero pt-32 pb-20 sm:pt-36 sm:pb-24">
 <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 dark-badge">
-              <span className="h-2 w-2 rounded-full bg-[#E87916] ring-4 ring-[#E87916]/20" aria-hidden="true" />
-              <span>Data Science & Spatial Analytics</span>
-            </div>
             <h1 className="text-[32px] sm:text-[44px] font-bold text-[#F0F4FF] tracking-tight leading-[1.2]">
               Data Architecture, Spatial GIS & Business Intelligence
             </h1>
@@ -89,6 +85,5 @@ export const DataAnalyticsPage: React.FC = () => {
 }
 
 export default DataAnalyticsPage
-
 
 

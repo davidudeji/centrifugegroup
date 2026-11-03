@@ -129,12 +129,6 @@ export const ServicesSection: React.FC = () => {
         {/* Section header */}
         <div className="mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-[640px]">
-            <div className="flex items-center gap-3 mb-5">
-              <div className="h-px w-8 bg-[#F28C28]" aria-hidden="true" />
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F28C28]">
-                Capabilities
-              </p>
-            </div>
             <h2
               className="text-white"
               style={{ fontSize: 'clamp(2.125rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.06, letterSpacing: '-0.04em' }}

@@ -95,8 +95,21 @@ function extractSpecifications(html: string): Record<string, string> {
 const sourceProducts = rawProducts as SourceProduct[]
 const sourceCategories = rawCategories as SourceCategoryRecord[]
 
+const inverterCategoryIds = new Set(['37', '39'])
+
+export function normalizeShopCategoryId(id: string): string {
+  return inverterCategoryIds.has(id) ? '37' : id
+}
+
+function normalizeShopCategoryName(name: string | undefined): string {
+  return name?.trim().toLowerCase() === 'inventer' || name?.trim().toLowerCase() === 'inverter'
+    ? 'Inverter'
+    : name ?? 'Uncategorized'
+}
+
 export const shopProducts: Product[] = sourceProducts.map((source) => {
   const primaryCategory = source.categories[0]
+  const primaryCategoryId = primaryCategory ? normalizeShopCategoryId(String(primaryCategory.id)) : 'uncategorized'
   const divisor = 10 ** source.currencyMinorUnit
   const price = source.priceMinor / divisor
   const regularPrice = source.regularPriceMinor / divisor
@@ -119,9 +132,9 @@ export const shopProducts: Product[] = sourceProducts.map((source) => {
     purchasable: source.isPurchasable && source.isInStock,
     currency: source.currency === 'NGN' ? 'NGN' : undefined,
     compareAtPrice: source.priceMinor > 0 && regularPrice > price ? regularPrice : undefined,
-    categoryId: primaryCategory ? String(primaryCategory.id) : 'uncategorized',
-    categoryIds: source.categories.map((category) => String(category.id)),
-    categoryName: primaryCategory?.name ?? 'Uncategorized',
+    categoryId: primaryCategoryId,
+    categoryIds: [...new Set(source.categories.map((category) => normalizeShopCategoryId(String(category.id))))],
+    categoryName: normalizeShopCategoryName(primaryCategory?.name),
     brand: source.brands[0] ?? specifications.Brand ?? '',
     images: source.images.map((image) => image.src).filter(Boolean),
     imageAlts: source.images.map((image) => image.alt),
@@ -143,11 +156,20 @@ export const shopProducts: Product[] = sourceProducts.map((source) => {
   }
 })
 
-export const shopCategories: Category[] = sourceCategories.map((category) => ({
-  id: String(category.id),
-  name: category.name,
-  slug: category.slug,
-  description: category.description,
-  productCount: category.count,
-  createdAt: sourceProducts[0]?.verifiedAt ?? '',
-}))
+export const shopCategories: Category[] = sourceCategories
+  .filter((category) => category.id !== 39)
+  .map((category) => {
+    const isInverterCategory = inverterCategoryIds.has(String(category.id))
+    return {
+      id: normalizeShopCategoryId(String(category.id)),
+      name: normalizeShopCategoryName(category.name),
+      slug: isInverterCategory ? 'inverter' : category.slug,
+      description: category.description,
+      productCount: isInverterCategory
+        ? sourceProducts.filter((product) =>
+          product.categories.some((item) => inverterCategoryIds.has(String(item.id))),
+        ).length
+        : category.count,
+      createdAt: sourceProducts[0]?.verifiedAt ?? '',
+    }
+  })

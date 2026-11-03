@@ -7,13 +7,14 @@ function getInitialProjects(): Project[] {
   if (typeof window === 'undefined') return mockProjects
   try {
     const stored = localStorage.getItem(STORAGE_KEY)
-    if (stored) {
-      return JSON.parse(stored)
-    }
+    if (!stored) return mockProjects
+    const parsed: unknown = JSON.parse(stored)
+    if (!Array.isArray(parsed)) throw new Error('Stored project data is not a list')
+    return parsed
   } catch (err) {
     console.error('Error reading projects from storage:', err)
+    throw err
   }
-  return mockProjects
 }
 
 function saveProjects(projects: Project[]) {
@@ -22,6 +23,7 @@ function saveProjects(projects: Project[]) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(projects))
   } catch (err) {
     console.error('Error saving projects to storage:', err)
+    throw err
   }
 }
 
@@ -58,7 +60,7 @@ export const projectService = {
           p.technologies.some((t) => t.toLowerCase().includes(q))
       )
     }
-    return projects
+    return projects.sort((a, b) => (a.displayOrder ?? Number.MAX_SAFE_INTEGER) - (b.displayOrder ?? Number.MAX_SAFE_INTEGER))
   },
 
   async getProjectBySlug(slug: string): Promise<Project | null> {
@@ -98,6 +100,9 @@ export const projectService = {
   async deleteProject(id: string): Promise<boolean> {
     await new Promise((resolve) => setTimeout(resolve, 200))
     const projects = getInitialProjects()
+    if (!projects.some((project) => project.id === id)) {
+      throw new Error(`Project with ID ${id} not found`)
+    }
     const filtered = projects.filter((p) => p.id !== id)
     saveProjects(filtered)
     return true

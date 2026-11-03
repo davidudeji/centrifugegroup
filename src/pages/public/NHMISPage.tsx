@@ -37,7 +37,6 @@ interface NHMISPageProps {
 interface PageMetadata {
   title: string
   description: string
-  eyebrow: string
   heading: string
   intro: string
 }
@@ -47,7 +46,6 @@ const pageMeta: Record<NHMISPageKey, PageMetadata> = {
     title: "NHMIS Integration Platform | Centrifuge Group",
     description:
       "National health data integration middleware connecting electronic medical records (EMR) to DHIS2 for the Federal Ministry of Health, Nigeria.",
-    eyebrow: "NATIONAL HEALTH INFORMATION INFRASTRUCTURE",
     heading: "Unified health data integration for national HMIS reporting.",
     intro:
       "Developed by Centrifuge Information Technology Ltd on behalf of the Federal Ministry of Health (DHPRS), the NHMIS Integration Platform connects diverse healthcare software and EMR systems directly to the national DHIS2 instance with automated validation, retry resilience, and auditability.",
@@ -57,7 +55,6 @@ const pageMeta: Record<NHMISPageKey, PageMetadata> = {
       "How It Works — Architecture & Data Flow | NHMIS Integration Platform",
     description:
       "Explore the 8 microservices, RabbitMQ message queues, metadata cache validation, and automated DHIS2 submission workflow.",
-    eyebrow: "ARCHITECTURE & DATA FLOW",
     heading: "Resilient middleware between clinical systems and DHIS2.",
     intro:
       "Understand how incoming health data passes through secure authentication, live metadata verification, format transformation, asynchronous queuing, and automated retry before landing in the national DHIS2 database.",
@@ -66,7 +63,6 @@ const pageMeta: Record<NHMISPageKey, PageMetadata> = {
     title: "Integration & Standards — APIs, FHIR R4 & SDKs | NHMIS Platform",
     description:
       "Integration methods for healthcare software: REST/JSON aggregate, HL7 FHIR R4 MeasureReport, CSV bulk upload, offline sync, and SDKs.",
-    eyebrow: "APIS, STANDARDS & INTEGRATION MODES",
     heading:
       "Six flexible integration pathways for every clinical environment.",
     intro:
@@ -76,7 +72,6 @@ const pageMeta: Record<NHMISPageKey, PageMetadata> = {
     title: "Health Data & Reporting — 372 Elements & Quality Rules | NHMIS",
     description:
       "The official platform guides describe 372 data elements across 37 report sections for PHC, SHF, and THF facilities in all 36 states and FCT.",
-    eyebrow: "REPORTING CAPABILITIES & DATA QUALITY",
     heading:
       "High-integrity aggregate data for national public health decision-making.",
     intro:
@@ -86,7 +81,6 @@ const pageMeta: Record<NHMISPageKey, PageMetadata> = {
     title: "Security, Governance & Deployment | NHMIS Integration Platform",
     description:
       "Ministry data ownership, role-based access control (RBAC), OAuth2 security, and containerised OCI/Docker deployment.",
-    eyebrow: "TECHNICAL & OPERATIONAL READINESS",
     heading:
       "Documented security controls, governance responsibilities, and deployment options.",
     intro:
@@ -96,7 +90,6 @@ const pageMeta: Record<NHMISPageKey, PageMetadata> = {
     title: "Stakeholders & Implementation — Adoption & Onboarding | NHMIS",
     description:
       "Implementation pathways and onboarding roadmaps for Ministries of Health, International Partners, EMR Vendors, and System Integrators.",
-    eyebrow: "ADOPTION, ONBOARDING & PARTNERSHIPS",
     heading: "Clear implementation pathways for every healthcare stakeholder.",
     intro:
       "From national HMIS directors to clinical software developers and deployment engineers, find the technical prerequisites, onboarding steps, and documentation required for seamless adoption.",
@@ -281,10 +274,6 @@ function NHMISHero({ page }: { page: NHMISPageKey }) {
           duration={450}
         >
           <div className="space-y-4">
-            <div className="dark-badge">
-              <span className="h-2 w-2 rounded-full bg-[#E87916] ring-4 ring-[#E87916]/20" aria-hidden="true" />
-              <span>{meta.eyebrow}</span>
-            </div>
 
             <h1 className="text-[32px] sm:text-[46px] font-bold text-[#F0F4FF] tracking-tight leading-[1.16]">
               {meta.heading}

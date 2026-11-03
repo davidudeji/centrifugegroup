@@ -114,12 +114,6 @@ export const WhatWeBuildSection: React.FC = () => {
 
           {/* Left: Text */}
           <div>
-            <div className="flex items-center gap-3 mb-5">
-              <div className="h-px w-8 bg-[#F28C28]" aria-hidden="true" />
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F28C28]">
-                What We Build
-              </p>
-            </div>
             <h2 className="text-[2.125rem] font-bold leading-[1.06] tracking-[-0.04em] text-[#0B1F33] sm:text-[2.75rem] lg:text-[3.25rem]">
               Engineering digital solutions that scale with your ambition.
             </h2>

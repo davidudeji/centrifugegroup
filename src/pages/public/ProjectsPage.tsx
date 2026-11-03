@@ -1,168 +1,172 @@
-﻿import React, { useState, useEffect } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { ArrowRight, ArrowUpRight, Search } from 'lucide-react'
 import { SEO } from '../../components/ui/SEO'
 import { projectService } from '../../services/projectService'
 import type { Project } from '../../types'
-import { ArrowRight, ArrowUpRight, Search } from 'lucide-react'
-import { LoadingState } from '../../components/ui/LoadingState'
 
 export const ProjectsPage: React.FC = () => {
   const [projects, setProjects] = useState<Project[]>([])
-  const [selectedCategory, setSelectedCategory] = useState<string>('all')
-  const [searchQuery, setSearchQuery] = useState<string>('')
-  const [isLoading, setIsLoading] = useState<boolean>(true)
+  const [selectedCategory, setSelectedCategory] = useState('all')
+  const [searchQuery, setSearchQuery] = useState('')
+  const [isLoading, setIsLoading] = useState(true)
+  const [loadError, setLoadError] = useState('')
 
   useEffect(() => {
-    projectService.getProjects().then((data) => {
-      setProjects(data)
-      setIsLoading(false)
-    })
+    let active = true
+    projectService.getProjects()
+      .then((items) => {
+        if (active) setProjects(items.filter((project) => project.status !== 'archived'))
+      })
+      .catch((error: unknown) => {
+        console.error('Unable to load projects:', error)
+        if (active) setLoadError('Projects could not be loaded. Please try again later.')
+      })
+      .finally(() => {
+        if (active) setIsLoading(false)
+      })
+    return () => { active = false }
   }, [])
 
-  const categories = [
-    'all',
-    'Enterprise ERP',
-    'Logistics Management',
-    'HRHIS',
-    'Electronic Hospital Management',
-    'Geospatial & Mapping',
-    'IoT Solutions',
-  ]
+  const categories = useMemo(
+    () => ['all', ...new Set(projects.map((project) => project.category).filter(Boolean))],
+    [projects],
+  )
 
-  const filtered = projects.filter((p) => {
-    const matchesCat = selectedCategory === 'all' || p.category === selectedCategory
-    const matchesSearch =
-      searchQuery === '' ||
-      p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.industry.toLowerCase().includes(searchQuery.toLowerCase())
-    return matchesCat && matchesSearch
-  })
+  const filteredProjects = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase()
+    return projects.filter((project) => {
+      const matchesCategory = selectedCategory === 'all' || project.category === selectedCategory
+      const searchableText = [
+        project.name,
+        project.description,
+        project.industry,
+        project.category,
+        ...project.technologies,
+      ].join(' ').toLowerCase()
+      return matchesCategory && (!query || searchableText.includes(query))
+    })
+  }, [projects, searchQuery, selectedCategory])
 
   return (
     <div className="dark-page">
       <SEO
-        title="What We've Built | Projects & Products Showcase"
-        description="Explore the platforms, products, and digital systems designed and delivered by Centrifuge Group."
+        title="What we've built | Projects & Products"
+        description="Explore the platforms, products and digital systems designed and delivered by Centrifuge Group."
       />
 
-      {/* â”€â”€â”€ Header Banner â”€â”€â”€ */}
-      <section className="dark-section-hero pt-32 pb-20 sm:pt-36 sm:pb-24">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-3xl space-y-5">
-            <span className="dark-badge">
-              <span className="h-2 w-2 rounded-full bg-[#F28C28] ring-4 ring-[#F28C28]/20" aria-hidden="true" />
-              Projects & Portfolio
-            </span>
-            <h1 className="text-[32px] sm:text-[48px] font-bold text-[#F0F4FF] tracking-tight leading-[1.1]">
-              What We Have Architected & Delivered
-            </h1>
-            <p className="text-[17px] text-[#8BA4C8] leading-relaxed max-w-2xl">
-              Explore the platforms, enterprise software, and mission-critical systems we've designed and delivered for commercial operations, healthcare, logistics, and government institutions.
-            </p>
-          </div>
+      <section className="dark-section-hero pb-16 pt-32 sm:pb-20 sm:pt-36">
+        <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <h1 className="mt-5 max-w-3xl text-[2.75rem] font-bold leading-[1.02] tracking-[-0.055em] text-[#F0F4FF] sm:text-[4.25rem]">
+            What we&apos;ve built.
+          </h1>
+          <p className="mt-5 max-w-[620px] text-[1rem] leading-[1.8] text-[#8BA4C8] sm:text-[1.1rem]">
+            Explore the platforms, products and digital systems we&apos;ve designed and delivered.
+          </p>
         </div>
       </section>
 
-      {/* â”€â”€â”€ Showcase Grid â”€â”€â”€ */}
-      <section className="dark-section-b py-16 sm:py-20">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Filter Bar */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10 pb-6 border-b border-white/[0.07]">
-            <div className="flex flex-wrap gap-2">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`dark-pill ${selectedCategory === cat ? 'is-active' : ''}`}
-                >
-                  {cat === 'all' ? 'All Systems' : cat}
-                </button>
-              ))}
+      <section className="dark-section-b py-10 sm:py-14">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="mb-9 flex flex-col gap-5 border-b border-white/[0.09] pb-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="flex flex-wrap gap-2" aria-label="Filter projects by category">
+              {categories.map((category) => {
+                const active = selectedCategory === category
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    onClick={() => setSelectedCategory(category)}
+                    aria-pressed={active}
+                    className={`dark-pill min-h-10 rounded-full px-4 ${active ? 'is-active' : ''}`}
+                  >
+                    {category === 'all' ? 'All projects' : category}
+                  </button>
+                )
+              })}
             </div>
-
-            <div className="w-full md:w-72 relative">
-              <Search className="absolute left-3 top-2.5 h-4 w-4 text-[#8BA4C8] pointer-events-none" />
+            <label className="relative block w-full lg:max-w-[300px]">
+              <span className="sr-only">Search projects</span>
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8BA4C8]" />
               <input
-                type="text"
-                placeholder="Search systems..."
+                type="search"
+                placeholder="Search projects"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="dark-input pl-9"
+                onChange={(event) => setSearchQuery(event.target.value)}
+                className="dark-input h-11 rounded-full pl-11 pr-4"
               />
-            </div>
+            </label>
           </div>
 
           {isLoading ? (
-            <LoadingState message="Loading engineering portfolio..." />
+            <div className="py-20 text-center text-sm text-[#8BA4C8]" aria-live="polite">
+              Loading projects...
+            </div>
+          ) : loadError ? (
+            <div role="alert" className="dark-card p-8 text-center text-sm text-red-200">
+              {loadError}
+            </div>
+          ) : filteredProjects.length === 0 ? (
+            <div className="dark-card px-6 py-16 text-center">
+              <p className="text-lg font-semibold text-[#F0F4FF]">No projects found</p>
+              <p className="mt-2 text-sm text-[#8BA4C8]">Try another search or category.</p>
+            </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {filtered.map((proj) => (
-                <div
-                  key={proj.id}
-                  className="dark-card overflow-hidden flex flex-col justify-between group text-left"
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+              {filteredProjects.map((project) => (
+                <article
+                  key={project.id}
+                  className="dark-card group overflow-hidden transition-all duration-300 hover:-translate-y-1"
                 >
-                  <div>
-                    {/* Media Thumbnail */}
-                    <div className="h-48 w-full relative bg-white/[0.03] overflow-hidden">
+                  <Link to={`/projects/${project.slug}`} className="group grid h-full">
+                    <div className="relative aspect-[16/10] overflow-hidden bg-[#11143C]">
                       <img
-                        src={proj.image}
-                        alt={proj.name}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-80"
+                        src={project.image}
+                        alt={`${project.name} project`}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                       />
-                      <div className="absolute top-3 left-3 flex gap-2">
-                        <span className="px-2 py-0.5 rounded-[4px] bg-black/60 backdrop-blur-xs border border-white/10 text-[10px] font-mono font-bold uppercase text-[#C8D8F0]">
-                          {proj.category}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="p-6">
-                      <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#60ABFF] block mb-1">
-                        {proj.industry}
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B0A2A]/65 to-transparent" />
+                      <span className="absolute left-4 top-4 rounded-full border border-white/15 bg-[#11143C]/80 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#F0F4FF] backdrop-blur-sm">
+                        {project.category}
                       </span>
-                      <h3 className="text-[18px] font-bold text-[#F0F4FF] tracking-tight group-hover:text-[#60ABFF] transition-colors leading-snug">
-                        <Link to={`/projects/${proj.slug}`}>{proj.name}</Link>
-                      </h3>
-                      <p className="text-[13px] text-[#8BA4C8] mt-2 line-clamp-3 leading-relaxed">
-                        {proj.description}
-                      </p>
-
-                      <div className="mt-4 pt-3 border-t border-white/[0.07] flex flex-wrap gap-1.5">
-                        {proj.technologies.slice(0, 3).map((tag) => (
-                          <span
-                            key={tag}
-                            className="px-2 py-0.5 rounded-[4px] bg-white/[0.04] border border-white/[0.08] text-[10px] font-mono font-medium text-[#8BA4C8]"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
+                      <span className="absolute bottom-4 right-4 rounded-full border border-white/20 bg-[#11143C]/75 px-3 py-1 text-[10px] font-semibold capitalize text-[#F0F4FF] backdrop-blur-sm">
+                        {project.status}
+                      </span>
                     </div>
-                  </div>
-
-                  <div className="px-6 pb-6 pt-0 flex items-center justify-between">
-                    <Link
-                      to={`/projects/${proj.slug}`}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#60ABFF] hover:text-[#F28C28] transition-colors"
-                    >
-                      <span>Explore specifications</span>
-                      <ArrowRight className="h-3 w-3" />
-                    </Link>
-
-                    {proj.liveUrl && (
-                      <a
-                        href={proj.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs font-mono text-[#8BA4C8] hover:text-[#F0F4FF] flex items-center gap-1 transition-colors"
-                      >
-                        <span>Live</span>
-                        <ArrowUpRight className="h-3 w-3" />
-                      </a>
-                    )}
-                  </div>
-                </div>
+                    <div className="flex h-full flex-col p-5 sm:p-6">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#60ABFF]">
+                        {project.industry}
+                      </p>
+                      <h2 className="mt-2 text-lg font-bold leading-snug tracking-[-0.03em] text-[#F0F4FF] transition-colors group-hover:text-[#FDBA74]">
+                        {project.name}
+                      </h2>
+                      <p className="mt-3 line-clamp-3 flex-1 text-[0.86rem] leading-[1.75] text-[#8BA4C8]">
+                        {project.description}
+                      </p>
+                      {project.technologies.length > 0 && (
+                        <div className="mt-5 flex flex-wrap gap-2">
+                          {project.technologies.slice(0, 3).map((technology) => (
+                            <span key={technology} className="rounded-full border border-white/[0.1] bg-white/[0.04] px-3 py-1 text-[10px] font-medium text-[#8BA4C8]">
+                              {technology}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                      <span className="mt-6 inline-flex items-center gap-2 text-[0.8125rem] font-bold text-[#FDBA74]">
+                        View Project <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      </span>
+                    </div>
+                  </Link>
+                  {(project.liveUrl || project.demoUrl || project.githubUrl || project.caseStudySlug) && (
+                    <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-white/[0.08] bg-white/[0.025] px-5 py-3 sm:px-6">
+                      {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#8BA4C8] hover:text-[#FDBA74]">Live Site <ArrowUpRight className="h-3 w-3" /></a>}
+                      {project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#8BA4C8] hover:text-[#FDBA74]">View Demo <ArrowUpRight className="h-3 w-3" /></a>}
+                      {project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#8BA4C8] hover:text-[#FDBA74]">GitHub <ArrowUpRight className="h-3 w-3" /></a>}
+                      {project.caseStudySlug && <Link to={`/case-studies/${project.caseStudySlug}`} className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#8BA4C8] hover:text-[#FDBA74]">Case Study <ArrowRight className="h-3 w-3" /></Link>}
+                    </div>
+                  )}
+                </article>
               ))}
             </div>
           )}
@@ -172,6 +176,4 @@ export const ProjectsPage: React.FC = () => {
   )
 }
 
-
 export default ProjectsPage
-

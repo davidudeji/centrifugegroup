@@ -53,10 +53,6 @@ export const IndustriesPage: React.FC = () => {
       <section className="dark-section-hero pt-32 pb-20 sm:pt-36 sm:pb-24">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl space-y-5">
-            <span className="dark-badge">
-              <span className="h-2 w-2 rounded-full bg-[#F28C28] ring-4 ring-[#F28C28]/20" aria-hidden="true" />
-              Target Sectors & Verticals
-            </span>
             <h1 className="text-[32px] sm:text-[48px] font-bold text-[#F0F4FF] tracking-tight leading-[1.1]">
               Deep Domain Expertise for Complex Industries
             </h1>
@@ -116,4 +112,3 @@ export const IndustriesPage: React.FC = () => {
 }
 
 export default IndustriesPage
-

@@ -64,9 +64,6 @@ export const CaseStudiesSection: React.FC = () => {
         {/* Header */}
         <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[#F28C28]">
-              Case Studies
-            </p>
             <h2 className="text-[1.875rem] font-bold leading-tight tracking-[-0.04em] text-[#0F2C59] sm:text-[2.25rem]">
               Production & Active Deployments
             </h2>

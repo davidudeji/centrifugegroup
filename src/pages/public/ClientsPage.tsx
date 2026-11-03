@@ -36,10 +36,6 @@ export const ClientsPage: React.FC = () => {
       <section className="dark-section-hero pt-32 pb-20 sm:pt-36 sm:pb-24">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl space-y-5">
-            <span className="dark-badge">
-              <span className="h-2 w-2 rounded-full bg-[#F28C28] ring-4 ring-[#F28C28]/20" aria-hidden="true" />
-              Verified Partners & Clients
-            </span>
             <h1 className="text-[32px] sm:text-[48px] font-bold text-[#F0F4FF] tracking-tight leading-[1.1]">
               Organizations That Depend on Centrifuge Systems
             </h1>
@@ -124,7 +120,6 @@ export const ClientsPage: React.FC = () => {
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="dark-cta-banner flex flex-col sm:flex-row items-center justify-between gap-6">
             <div>
-              <span className="dark-section-label">Government & Multilateral Advisory</span>
               <h3 className="text-[22px] sm:text-[26px] font-bold text-[#F0F4FF] tracking-tight mt-2">
                 Partner with Centrifuge on your next institutional program.
               </h3>
@@ -147,4 +142,3 @@ export const ClientsPage: React.FC = () => {
 }
 
 export default ClientsPage
-

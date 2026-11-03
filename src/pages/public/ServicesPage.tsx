@@ -151,10 +151,6 @@ export const ServicesPage: React.FC = () => {
       <section className="dark-section-hero pt-32 pb-20 sm:pt-36 sm:pb-24">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl space-y-5">
-            <span className="dark-badge">
-              <span className="h-2 w-2 rounded-full bg-[#F28C28] ring-4 ring-[#F28C28]/20" aria-hidden="true" />
-              Core Capabilities & Advisory
-            </span>
             <h1 className="text-[32px] sm:text-[48px] font-bold text-[#F0F4FF] tracking-tight leading-[1.1]">
               From Architectural Strategy to High-Scale Production Systems
             </h1>
@@ -170,7 +166,6 @@ export const ServicesPage: React.FC = () => {
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b border-white/[0.07] gap-4">
             <div>
-              <span className="dark-section-label">Core Pillars</span>
               <h2 className="text-[28px] sm:text-[34px] font-bold text-[#F0F4FF] tracking-tight mt-2">
                 Our Engineering & Advisory Pillars
               </h2>
@@ -260,7 +255,6 @@ export const ServicesPage: React.FC = () => {
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="dark-cta-banner flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
-              <span className="dark-section-label">Custom Engagements</span>
               <h3 className="text-[22px] font-bold text-[#F0F4FF] mt-2">
                 Require a Multi-Pillar Institutional Partnership?
               </h3>
@@ -282,4 +276,3 @@ export const ServicesPage: React.FC = () => {
   )
 }
 export default ServicesPage
-

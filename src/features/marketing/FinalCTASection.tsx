@@ -70,12 +70,6 @@ export const FinalCTASection: React.FC = () => {
 
           {/* Left: Main CTA content */}
           <div>
-            {/* Eyebrow */}
-            <div className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-white/[0.12] bg-white/[0.05] px-4 py-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#FDBA74]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F28C28] shadow-[0_0_6px_rgba(242,140,40,0.7)]" aria-hidden="true" />
-              Enterprise Architecture Consultation
-            </div>
-
             <h2
               className="text-white"
               style={{
@@ -124,10 +118,7 @@ export const FinalCTASection: React.FC = () => {
               boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.04), 0 24px 56px rgba(8,10,28,0.45)',
             }}
           >
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#F28C28] mb-5">
-              Get In Touch
-            </p>
-            <h3 className="text-[1.25rem] font-bold text-white leading-snug mb-6">
+            <h3 className="mb-6 text-[1.25rem] font-bold leading-snug text-white">
               Ready to start a conversation? Reach us directly.
             </h3>
 

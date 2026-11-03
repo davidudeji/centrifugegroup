@@ -149,10 +149,6 @@ export const IndustryDetailPage: React.FC = () => {
           </Link>
 
           <div>
-            <div className="inline-flex items-center gap-2 dark-badge mb-3">
-              <span className="h-2 w-2 rounded-full bg-[#E87916] ring-4 ring-[#E87916]/20" aria-hidden="true" />
-              <span>Industry Focus</span>
-            </div>
             <h1 className="text-[32px] sm:text-[44px] font-bold text-[#F0F4FF] tracking-tight leading-[1.2]">
               {ind.title}
             </h1>
@@ -277,6 +273,5 @@ export const IndustryDetailPage: React.FC = () => {
 }
 
 export default IndustryDetailPage
-
 
 

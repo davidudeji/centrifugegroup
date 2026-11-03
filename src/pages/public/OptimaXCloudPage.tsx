@@ -42,13 +42,12 @@ type SectionContent = {
 
 const pageMeta: Record<
   CloudPageKey,
-  { title: string; description: string; eyebrow: string; heading: string; intro: string }
+  { title: string; description: string; heading: string; intro: string }
 > = {
   overview: {
     title: 'OptimaXCloud | Cloud Infrastructure and Application Operations',
     description:
       'Explore OptimaXCloud from Centrifuge Group for cloud infrastructure management, application deployment, integrations, migration, and managed cloud services.',
-    eyebrow: 'CLOUD INFRASTRUCTURE & APPLICATION OPERATIONS',
     heading: 'Cloud infrastructure. Connected operations.',
     intro:
       'OptimaXCloud brings cloud infrastructure management, application deployment, networking, and operational workflows into a unified experience. From hosting business applications to managing cloud environments, Centrifuge Group helps organizations plan, deploy, and operate the technology their business depends on.',
@@ -57,7 +56,6 @@ const pageMeta: Record<
     title: 'OptimaXCloud Platform | Cloud Infrastructure Management',
     description:
       'Explore the OptimaXCloud infrastructure and cloud operations approach, from service catalogs and provisioning workflows to tenant management and recovery planning.',
-    eyebrow: 'PLATFORM & CAPABILITIES',
     heading: 'Manage the infrastructure behind your applications.',
     intro:
       'Explore the operational capabilities that connect infrastructure provisioning, application delivery, networking, customer environments, and ongoing cloud management.',
@@ -66,7 +64,6 @@ const pageMeta: Record<
     title: 'OptimaXCloud Integrations | CloudStack, Terraform and Proxmox',
     description:
       'Learn about the documented OptimaXCloud integration approach for Apache CloudStack, Terraform, and Proxmox, subject to implementation and availability confirmation.',
-    eyebrow: 'INTEGRATIONS & ARCHITECTURE',
     heading: 'Connect cloud operations with the infrastructure you use.',
     intro:
       'OptimaXCloud is designed around a provider-adapter approach that separates the customer-facing experience from infrastructure-specific operations. This approach can support a more consistent management experience across different environments, subject to the integrations implemented and enabled.',
@@ -75,7 +72,6 @@ const pageMeta: Record<
     title: 'Cloud Hosting for Business Applications | Centrifuge Group',
     description:
       'Explore cloud infrastructure and managed services considerations for enterprise applications, websites, healthcare systems, collaboration, and specialized workloads.',
-    eyebrow: 'SOLUTIONS & WORKLOADS',
     heading: 'Cloud infrastructure designed around your applications.',
     intro:
       'Different workloads have different requirements. Explore how cloud infrastructure, deployment workflows, and managed services can support the applications and systems your organization depends on.',
@@ -84,7 +80,6 @@ const pageMeta: Record<
     title: 'Cloud Migration and Managed Services | Centrifuge Group',
     description:
       'Plan cloud transitions with Centrifuge Group: assess dependencies, prepare destination environments, validate critical services, and coordinate cutover.',
-    eyebrow: 'CLOUD MIGRATION & MANAGED SERVICES',
     heading: 'Move your workloads with confidence and a clear migration plan.',
     intro:
       'Centrifuge Group helps organizations assess existing environments, plan cloud transitions, prepare destination infrastructure, validate critical services, and coordinate cutover procedures.',
@@ -93,7 +88,6 @@ const pageMeta: Record<
     title: 'OptimaXCloud Pricing | Cloud Plans and Services',
     description:
       'Review indicative OptimaXCloud plan ranges and the infrastructure, application, and support factors that determine a final quotation.',
-    eyebrow: 'PLANS & PRICING',
     heading: 'Choose a cloud plan that fits your workload.',
     intro:
       'Start with an indicative service tier, then confirm the infrastructure, application, support, and operational requirements that determine your final quotation.',
@@ -102,7 +96,6 @@ const pageMeta: Record<
     title: 'OptimaXCloud Documentation and Technical Guides',
     description:
       'Browse OptimaXCloud product information, user and technical documentation, integration guides, migration resources, pricing, and account access.',
-    eyebrow: 'DOCUMENTATION & RESOURCES',
     heading: 'Everything you need to explore OptimaXCloud.',
     intro:
       'Browse the available product documentation, integration guides, and migration resources to understand the platform and plan your implementation.',
@@ -378,10 +371,6 @@ function PageHero({ page }: { page: CloudPageKey }) {
           distance={14}
         >
           <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 dark-badge">
-              <span className="h-2 w-2 rounded-full bg-[#E87916] ring-4 ring-[#E87916]/20" aria-hidden="true" />
-              <span>{meta.eyebrow}</span>
-            </div>
             <h1 className="text-[32px] sm:text-[46px] font-bold text-[#F0F4FF] tracking-tight leading-[1.18]">
               {meta.heading}
             </h1>

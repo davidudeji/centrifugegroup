@@ -343,6 +343,10 @@ img {
   transition: color var(--motion-fast) ease;
 }
 
+.site-footer a.footer-social-link {
+  color: #F0F4FF;
+}
+
 .cloud-light-button:hover {
   border-color: rgba(255, 255, 255, 0.35);
   background: rgba(255, 255, 255, 0.12);
@@ -1702,22 +1706,6 @@ textarea {
   pointer-events: none;
 }
 
-/* ── Dark page badge (replaces light pill) ── */
-.dark-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
-  padding: 6px 14px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #C8D8F0;
-}
-
 /* ── Dark glass cards ── */
 .dark-card {
   background: rgba(255, 255, 255, 0.04);
@@ -1885,15 +1873,4 @@ textarea {
 .dark-logo-card:hover img {
   opacity: 1;
   filter: brightness(1.6) saturate(0.8);
-}
-
-/* ── Section header group ── */
-.dark-section-label {
-  display: block;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #60ABFF;
-  font-family: var(--font-mono);
 }

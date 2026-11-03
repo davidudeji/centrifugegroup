@@ -194,6 +194,8 @@ export interface Project {
   challenge?: string
   solution?: string
   capabilities?: string[]
+  screenshots?: string[]
+  results?: string[]
 }
 
 // Case Study Types

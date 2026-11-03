@@ -116,12 +116,6 @@ export const IndustriesSection: React.FC = () => {
 
         {/* Header */}
         <div className="mb-14">
-          <div className="flex items-center gap-3 mb-5">
-            <div className="h-px w-8 bg-[#F28C28]" aria-hidden="true" />
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F28C28]">
-              Industries
-            </p>
-          </div>
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <h2
               className="max-w-[560px] text-white"

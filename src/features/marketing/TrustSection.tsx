@@ -40,14 +40,8 @@ export const TrustSection: React.FC = () => {
       {/* ── Contained header ── */}
       <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
 
-        {/* Top strip: label + link */}
-        <div className="flex flex-col items-start gap-3 mb-10 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-3">
-            <div className="h-px w-8 bg-[#F28C28]" aria-hidden="true" />
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F28C28]">
-              Institutional Trust
-            </p>
-          </div>
+        {/* Client directory link */}
+        <div className="mb-10 flex justify-end">
           <Link
             to="/clients"
             className="inline-flex shrink-0 items-center gap-1.5 text-[0.8125rem] font-semibold text-blue-300 hover:text-white transition-colors group"
