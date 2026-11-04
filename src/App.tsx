@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 
@@ -61,6 +62,12 @@ import { AdminMediaPage } from './pages/admin/AdminMediaPage'
 import { AdminProjectsPage } from './pages/admin/AdminProjectsPage'
 import { AdminSettingsPage } from './pages/admin/AdminSettingsPage'
 import { AdminUsersPage } from './pages/admin/AdminUsersPage'
+
+const LeadList = lazy(() =>
+  import('./features/leads/pages/LeadList').then((module) => ({
+    default: module.LeadList,
+  })),
+)
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -292,6 +299,20 @@ export default function App() {
             <Route path="customers/:id" element={<AdminCustomerDetailPage />} />
             <Route path="discounts" element={<AdminDiscountsPage />} />
             <Route path="analytics" element={<AdminAnalyticsPage />} />
+            <Route
+              path="leads"
+              element={
+                <Suspense
+                  fallback={
+                    <div className="p-8 text-sm text-[#667085]" role="status">
+                      Loading leads…
+                    </div>
+                  }
+                >
+                  <LeadList />
+                </Suspense>
+              }
+            />
             <Route path="media" element={<AdminMediaPage />} />
             <Route path="projects" element={<AdminProjectsPage />} />
             <Route path="settings" element={<AdminSettingsPage />} />

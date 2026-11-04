@@ -11,7 +11,6 @@ import {
   Archive,
   Users,
   Tag,
-  MessageSquare,
   Image,
   BarChart2,
   FolderKanban,
@@ -25,12 +24,7 @@ import {
   ExternalLink,
   ChevronRight,
   ChevronLeft,
-  Cpu,
-  Workflow,
-  Network,
-  Database,
-  Radio,
-  Sliders,
+  Target,
 } from 'lucide-react'
 import { ToastContainer } from '../ui/ToastContainer'
 
@@ -62,7 +56,7 @@ export const AdminLayout: React.FC = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, [setAdminSidebarCollapsed]);
 
-  // Navigation sections with Project Development & Management Studio & Store Modules
+  // Navigation sections for dashboard, store, content, and system modules.
   const navSections = [
     {
       title: "PROJECT DELIVERY",
@@ -74,16 +68,15 @@ export const AdminLayout: React.FC = () => {
           exact: true,
         },
         {
-          path: "/solutions/project-development-management",
-          label: "Project Governance",
-          icon: Workflow,
-        },
-        {
           path: "/admin/analytics",
           label: "Delivery Insights",
           icon: BarChart2,
         },
       ],
+    },
+    {
+      title: "SALES & ENQUIRIES",
+      items: [{ path: "/admin/leads", label: "Leads", icon: Target }],
     },
     {
       title: "STORE & HARDWARE",
@@ -125,13 +118,11 @@ export const AdminLayout: React.FC = () => {
   const getBreadcrumbs = () => {
     const p = location.pathname;
     if (p === "/admin")
-      return ["Home", "Solutions", "Project Development & Management"];
+      return ["Home", "Admin", "Dashboard"];
     if (p === "/admin/analytics")
-      return [
-        "Home",
-        "Project Development & Management",
-        "API Load & Telemetry",
-      ];
+      return ["Home", "Admin", "Delivery Insights"];
+    if (p.startsWith("/admin/leads"))
+      return ["Home", "Sales & Enquiries", "Leads"];
     if (p.startsWith("/admin/orders"))
       return ["Portal", "Store Management", "Orders"];
     if (p.startsWith("/admin/products"))
@@ -448,4 +439,3 @@ export const AdminLayout: React.FC = () => {
   );
 };
 export default AdminLayout
-
