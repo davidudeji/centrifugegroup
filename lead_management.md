@@ -11,7 +11,7 @@ An internal dashboard for managing website enquiries so the sales team can:
 - Categorize leads by product or service
 - Assign leads to sales reps
 - Track follow-ups
-- Update lead status
+<!-- - Update lead status -->
 - View lead conversion statistics
 
 Success = a rep can open the dashboard, see what needs action today, work a lead from New to Won/Lost, and a manager can see how the pipeline performs.

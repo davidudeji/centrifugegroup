@@ -5,12 +5,15 @@ import {
   CalendarDays,
   ChevronLeft,
   ChevronRight,
+  Plus,
   Search,
   Target,
   X,
 } from 'lucide-react'
 import { useAuthStore } from '../../../stores/authStore'
+import { Button } from '../../../components/ui/Button'
 import { useLeadStore } from '../store'
+import { ManualLeadModal } from '../components/ManualLeadModal'
 import type { Lead, Rep, Source, Status } from '../types'
 
 const PAGE_SIZE = 20
@@ -101,6 +104,7 @@ export function LeadList() {
   const [lostReason, setLostReason] = useState('')
   const [lostReasonNote, setLostReasonNote] = useState('')
   const [savingStatus, setSavingStatus] = useState(false)
+  const [isAddLeadOpen, setIsAddLeadOpen] = useState(false)
 
   useEffect(() => {
     void load().catch(() => undefined)
@@ -278,19 +282,38 @@ export function LeadList() {
               Search, qualify, and move each enquiry to its next step.
             </p>
           </div>
-          <div className="relative z-10 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-[#667085]">
-              Showing
-            </p>
-            <p className="mt-0.5 text-xl font-bold tabular-nums text-[#102A43]">
-              {filteredLeads.length}
-              <span className="ml-1 text-xs font-medium text-[#667085]">
-                / {visibleLeads.length} leads
-              </span>
-            </p>
+          <div className="relative z-10 flex flex-wrap items-center gap-3">
+            <Button
+              type="button"
+              leftIcon={<Plus aria-hidden="true" className="h-4 w-4" />}
+              onClick={() => setIsAddLeadOpen(true)}
+            >
+              Add lead
+            </Button>
+            <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-[#667085]">
+                Showing
+              </p>
+              <p className="mt-0.5 text-xl font-bold tabular-nums text-[#102A43]">
+                {filteredLeads.length}
+                <span className="ml-1 text-xs font-medium text-[#667085]">
+                  / {visibleLeads.length} leads
+                </span>
+              </p>
+            </div>
           </div>
         </div>
       </header>
+
+      <ManualLeadModal
+        isOpen={isAddLeadOpen}
+        onClose={() => setIsAddLeadOpen(false)}
+        onCreated={clearFilters}
+        categories={categories}
+        reps={reps}
+        existingLeads={allLeads}
+        currentRep={currentRep}
+      />
 
       {(loadError || actionError) && (
         <div
