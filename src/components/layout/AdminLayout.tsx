@@ -223,11 +223,6 @@ export const AdminLayout: React.FC = () => {
                 </span>
               )}
             </button>
-            {/* Active System Health indicator badge */}
-            <span
-              className="hidden sm:inline-block ml-1 h-2 w-2 rounded-full bg-[#10B981]"
-              title="System Node Status: 100% Operational"
-            />
           </div>
 
           <div className="h-7 w-px bg-[#E2E8F0]" />
@@ -235,7 +230,7 @@ export const AdminLayout: React.FC = () => {
           {/* User Profile Trigger: Rounded avatar (36px) alongside user name and role */}
           <div className="flex items-center gap-3 cursor-pointer group">
             <div className="h-9 w-9 rounded-full bg-[#0F2C59] text-white flex items-center justify-center font-bold text-sm shadow-xs border border-[#1E3A8A] shrink-0">
-              {user?.name ? user.name.charAt(0) : "K"}
+              {user?.name ? user.name.charAt(0) : "A"}
             </div>
             <div className="hidden lg:block text-left">
               <span className="text-[13px] font-bold text-[#1A1A1A] block leading-tight group-hover:text-[#008DDA] transition-colors">
@@ -243,7 +238,6 @@ export const AdminLayout: React.FC = () => {
               </span>
               <span className="text-[11px] text-[#64748B] font-medium flex items-center gap-1">
                 <span>Enterprise Admin</span>
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#10B981]" />
               </span>
             </div>
           </div>
