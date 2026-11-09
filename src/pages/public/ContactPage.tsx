@@ -4,8 +4,6 @@ import { Button } from '../../components/ui/Button'
 import { Input } from '../../components/ui/Input'
 import { Select } from '../../components/ui/Select'
 import {
-  Mail,
-  Phone,
   MapPin,
   Clock,
   Send,
@@ -16,8 +14,6 @@ import {
 import { submitLead, type LeadPayload } from '../../services/leadService'
 
 // ─── Constants ──────────────────────────────────────────────────────────────
-
-const FALLBACK_EMAIL = 'enquiries@centrifugegroup.com'
 
 const SERVICE_OPTIONS = [
   { value: 'Project Development & Management', label: 'Project Development & Management' },
@@ -59,16 +55,10 @@ const contactDetails = [
     ],
   },
   {
-    icon: Mail,
-    label: 'Enquiries',
-    lines: ['enquiries@centrifugegroup.com', 'solutions@centrifugegroup.com'],
-    hrefs: ['mailto:enquiries@centrifugegroup.com', 'mailto:solutions@centrifugegroup.com'],
-  },
-  {
-    icon: Phone,
-    label: 'Direct Telephone',
-    lines: ['+234 815 5026 555'],
-    hrefs: ['tel:+2348155026555'],
+    icon: null,
+    label: 'WhatsApp',
+    lines: ['Chat with us on WhatsApp'],
+    hrefs: ['https://wa.me/2348155026555'],
   },
   {
     icon: Clock,
@@ -271,16 +261,7 @@ export const ContactPage: React.FC = () => {
                   <AlertTriangle className="h-5 w-5 text-red-400 shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
                     <p className="text-[14px] font-semibold text-red-400">Submission Failed</p>
-                    <p className="text-[13px] text-[#8BA4C8] mt-0.5">
-                      {statusMessage} Or email us directly at{' '}
-                      <a
-                        href={`mailto:${FALLBACK_EMAIL}`}
-                        className="text-[#60ABFF] hover:text-[#F28C28] transition-colors underline underline-offset-2"
-                      >
-                        {FALLBACK_EMAIL}
-                      </a>
-                      .
-                    </p>
+                    <p className="text-[13px] text-[#8BA4C8] mt-0.5">{statusMessage}</p>
                   </div>
                 </div>
               )}
@@ -299,7 +280,7 @@ export const ContactPage: React.FC = () => {
                     <Input
                       label="Full Name"
                       required
-                      placeholder="e.g. Dr. Aliyu Ibrahim"
+                      placeholder="Mr Damilola Awe"
                       autoComplete="name"
                       {...field('name')}
                     />
@@ -309,7 +290,7 @@ export const ContactPage: React.FC = () => {
                       label="Work Email"
                       type="email"
                       required
-                      placeholder="aliyu@organisation.gov.ng"
+                      placeholder="enquires@centrifugegroup.com"
                       autoComplete="email"
                       {...field('email')}
                     />
@@ -420,9 +401,23 @@ export const ContactPage: React.FC = () => {
                     const Icon = detail.icon
                     return (
                       <div key={detail.label} className="flex items-start gap-3">
-                        <div className="dark-icon-bubble mt-0.5 shrink-0">
-                          <Icon className="h-4 w-4" />
-                        </div>
+                        {detail.label === 'WhatsApp' ? (
+                          <a
+                            href={detail.hrefs?.[0]}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Chat with us on WhatsApp"
+                            className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white transition-transform duration-200 hover:scale-105 hover:bg-[#1DA851] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
+                          >
+                            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor">
+                              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.875 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.999-3.648-.235-.374a9.83 9.83 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.886 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+                            </svg>
+                          </a>
+                        ) : (
+                          <div className="dark-icon-bubble mt-0.5 shrink-0">
+                            {Icon && <Icon className="h-4 w-4" />}
+                          </div>
+                        )}
                         <div>
                           <p className="font-bold text-[#F0F4FF] text-[13px]">{detail.label}</p>
                           {detail.hrefs
@@ -430,7 +425,9 @@ export const ContactPage: React.FC = () => {
                               <a
                                 key={i}
                                 href={detail.hrefs![i]}
-                                className="block mt-0.5 text-[#60ABFF] hover:text-[#F28C28] transition-colors"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="block mt-0.5 text-[#60ABFF] transition-colors hover:text-[#25D366]"
                               >
                                 {line}
                               </a>
