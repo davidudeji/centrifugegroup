@@ -29,6 +29,8 @@ A React + TypeScript web platform for Centrifuge Group, an enterprise software a
 
 ### Tawk.to live chat
 - Official Tawk.to JavaScript widget embed, enabled with property and widget IDs from the Tawk.to dashboard
+- Detects common visitor requests for a human agent and marks the conversation with the `human-request` tag and `human-agent-requested` event
+- Configure agent notifications/routing for the `human-request` tag and offline behavior in the Tawk.to dashboard; the site cannot directly assign an agent or guarantee availability
 - Optional Express webhook endpoint that verifies Tawk.to's HMAC-SHA1 signature against the original request body
 
 ## Tech Stack
