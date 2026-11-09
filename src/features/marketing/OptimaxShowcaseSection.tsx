@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -6,7 +6,9 @@ import {
   CheckCircle2,
   CircleDollarSign,
   Cpu,
+  ExternalLink,
   Layers3,
+  LoaderCircle,
   PackageCheck,
   Users,
 } from 'lucide-react'
@@ -26,7 +28,79 @@ const pillars = [
   { label: 'Multi-tenant ready', sub: 'Enterprise & SME configurations' },
 ]
 
-const OPTIMAX_VIDEO_ID = "VTntzBr227k";
+const OPTIMAX_VIDEO_ID = 'VTntzBr227k'
+const COMPANY_YOUTUBE_URL = 'http://www.youtube.com/@OptimaXSuites'
+const PREVIEW_DURATION_SECONDS = 15
+
+interface YouTubePlayer {
+  destroy: () => void
+  getCurrentTime: () => number
+  getIframe: () => HTMLIFrameElement
+  pauseVideo: () => void
+  playVideo: () => void
+}
+
+interface YouTubePlayerEvent {
+  data: number
+  target: YouTubePlayer
+}
+
+declare global {
+  interface Window {
+    YT?: {
+      Player: new (
+        element: HTMLElement,
+        options: {
+          videoId: string
+          playerVars: Record<string, number | string>
+          events: {
+            onReady: (event: { target: YouTubePlayer }) => void
+            onStateChange: (event: YouTubePlayerEvent) => void
+            onError: () => void
+          }
+        },
+      ) => YouTubePlayer
+      PlayerState: {
+        PLAYING: number
+        ENDED: number
+      }
+    }
+    onYouTubeIframeAPIReady?: () => void
+  }
+}
+
+let youtubeApiPromise: Promise<void> | undefined
+
+const loadYouTubeIframeApi = () => {
+  if (window.YT?.Player) return Promise.resolve()
+  if (youtubeApiPromise) return youtubeApiPromise
+
+  youtubeApiPromise = new Promise<void>((resolve, reject) => {
+    const script = document.createElement('script')
+    const timeout = window.setTimeout(() => {
+      reject(new Error('YouTube player API did not load in time.'))
+    }, 10000)
+
+    window.onYouTubeIframeAPIReady = () => {
+      window.clearTimeout(timeout)
+      if (window.YT?.Player) {
+        resolve()
+      } else {
+        reject(new Error('YouTube player API is unavailable.'))
+      }
+    }
+
+    script.src = 'https://www.youtube.com/iframe_api'
+    script.async = true
+    script.onerror = () => {
+      window.clearTimeout(timeout)
+      reject(new Error('YouTube player API could not be loaded.'))
+    }
+    document.head.appendChild(script)
+  })
+
+  return youtubeApiPromise
+}
 
 export const OptimaxShowcaseSection: React.FC = () => {
   const optimaxDashboard = new URL(
@@ -34,9 +108,100 @@ export const OptimaxShowcaseSection: React.FC = () => {
     import.meta.url,
   ).href;
   const [activeModule, setActiveModule] = useState("finance");
-  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+  const [hasStartedPreview, setHasStartedPreview] = useState(false)
+  const [previewStatus, setPreviewStatus] = useState<
+    'idle' | 'loading' | 'playing' | 'complete' | 'error'
+  >('idle')
+  const playerMountRef = useRef<HTMLDivElement>(null)
+  const playerRef = useRef<YouTubePlayer | null>(null)
+  const previewTimerRef = useRef<number | null>(null)
+  const previewFinishedRef = useRef(false)
   const activeModData =
     modules.find((m) => m.id === activeModule) || modules[1];
+
+  useEffect(() => {
+    if (!hasStartedPreview) return
+
+    let isMounted = true
+
+    const clearPreviewTimer = () => {
+      if (previewTimerRef.current !== null) {
+        window.clearInterval(previewTimerRef.current)
+        previewTimerRef.current = null
+      }
+    }
+
+    const finishPreview = () => {
+      if (previewFinishedRef.current) return
+      previewFinishedRef.current = true
+      clearPreviewTimer()
+      playerRef.current?.pauseVideo()
+      playerRef.current?.destroy()
+      playerRef.current = null
+      if (isMounted) setPreviewStatus('complete')
+    }
+
+    const failPreview = () => {
+      clearPreviewTimer()
+      playerRef.current?.destroy()
+      playerRef.current = null
+      if (isMounted) setPreviewStatus('error')
+    }
+
+    void loadYouTubeIframeApi()
+      .then(() => {
+        if (!isMounted || !playerMountRef.current || !window.YT) return
+
+        playerRef.current = new window.YT.Player(playerMountRef.current, {
+          videoId: OPTIMAX_VIDEO_ID,
+          playerVars: {
+            autoplay: 1,
+            controls: 0,
+            disablekb: 1,
+            end: PREVIEW_DURATION_SECONDS,
+            fs: 1,
+            modestbranding: 1,
+            origin: window.location.origin,
+            playsinline: 1,
+            rel: 0,
+            start: 0,
+          },
+          events: {
+            onReady: ({ target }) => {
+              const iframe = target.getIframe()
+              iframe.title = 'Optimax Platform Demonstration'
+              iframe.referrerPolicy = 'strict-origin-when-cross-origin'
+              iframe.setAttribute('loading', 'lazy')
+              target.playVideo()
+              previewTimerRef.current = window.setInterval(() => {
+                if (
+                  target.getCurrentTime() >= PREVIEW_DURATION_SECONDS ||
+                  previewFinishedRef.current
+                ) {
+                  finishPreview()
+                }
+              }, 100)
+            },
+            onStateChange: ({ data }) => {
+              if (!window.YT) return
+              if (data === window.YT.PlayerState.PLAYING && isMounted) {
+                setPreviewStatus('playing')
+              }
+              if (data === window.YT.PlayerState.ENDED) finishPreview()
+            },
+            onError: failPreview,
+          },
+        })
+      })
+      .catch(failPreview)
+
+    return () => {
+      isMounted = false
+      clearPreviewTimer()
+      playerRef.current?.destroy()
+      playerRef.current = null
+    }
+  }, [hasStartedPreview])
 
   return (
     <section
@@ -76,20 +241,14 @@ export const OptimaxShowcaseSection: React.FC = () => {
 
         <div className="mx-auto mb-14 max-w-[1040px] overflow-hidden rounded-[20px] border border-[#CBD5E1] bg-[#0B1F33] shadow-[0_24px_70px_rgba(15,44,89,0.18)] sm:mb-20">
           <div className="relative aspect-video w-full bg-black">
-            {isVideoPlaying ? (
-              <iframe
-                className="absolute inset-0 h-full w-full"
-                src={`https://www.youtube.com/embed/${OPTIMAX_VIDEO_ID}?autoplay=1`}
-                title="Optimax Platform Demonstration"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-              />
-            ) : (
+            {previewStatus === 'idle' ? (
               <button
                 type="button"
-                onClick={() => setIsVideoPlaying(true)}
+                onClick={() => {
+                  previewFinishedRef.current = false
+                  setPreviewStatus('loading')
+                  setHasStartedPreview(true)
+                }}
                 aria-label="Play Optimax platform demonstration"
                 className="group absolute inset-0 flex h-full w-full items-center justify-center overflow-hidden bg-[#0B1F33] text-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-[-6px] focus-visible:outline-[#FBBF24]"
               >
@@ -115,19 +274,53 @@ export const OptimaxShowcaseSection: React.FC = () => {
                   Watch the Optimax platform demonstration
                 </span>
               </button>
+            ) : null}
+            {(previewStatus === 'loading' || previewStatus === 'playing') && (
+              <>
+                <div
+                  ref={playerMountRef}
+                  className="absolute inset-0 h-full w-full [&_iframe]:h-full [&_iframe]:w-full"
+                />
+                {previewStatus === 'loading' && (
+                  <div
+                    role="status"
+                    className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#0B1F33]/90 text-sm font-medium text-white"
+                  >
+                    <LoaderCircle aria-hidden="true" className="h-6 w-6 animate-spin text-[#FDBA74]" />
+                    Loading video preview…
+                  </div>
+                )}
+              </>
             )}
-          </div>
-
-          <div className="flex flex-col gap-2 border-t border-white/10 bg-[#102A43] px-4 py-3 text-xs text-slate-300 sm:flex-row sm:items-center sm:justify-between sm:px-5">
-            <span>Explore a connected view of your business operations.</span>
-            <a
-              href={`https://www.youtube.com/watch?v=${OPTIMAX_VIDEO_ID}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-fit font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:text-[#FDBA74]"
-            >
-              Open video on YouTube
-            </a>
+            {(previewStatus === 'complete' || previewStatus === 'error') && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="absolute inset-0 flex flex-col items-center justify-center bg-[#0B1F33] px-5 py-8 text-center text-white sm:px-10"
+              >
+                <span className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-[#FDBA74]">
+                  {previewStatus === 'complete' ? (
+                    <CheckCircle2 aria-hidden="true" className="h-6 w-6" />
+                  ) : (
+                    <ExternalLink aria-hidden="true" className="h-6 w-6" />
+                  )}
+                </span>
+                <h3 className="mt-2 text-xl font-bold tracking-tight sm:text-2xl">
+                  {previewStatus === 'complete'
+                    ? 'Want to watch the full video?'
+                    : 'Video unavailable'}
+                </h3>
+                <a
+                  href={COMPANY_YOUTUBE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex items-center gap-2 rounded-[8px] bg-[#E87916] px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(232,121,22,0.25)] transition-colors hover:bg-[#D0690E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  Watch on YouTube
+                  <ExternalLink aria-hidden="true" className="h-4 w-4" />
+                </a>
+              </div>
+            )}
           </div>
         </div>
 

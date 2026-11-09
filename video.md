@@ -26,8 +26,7 @@ Maintain the existing section's visual identity while improving its presentation
 
 Use the following hierarchy:
 
-**Eyebrow text:**
-OPTIMAX PLATFORM SHOWCASE
+
 
 **Main heading:**
 See How Optimax Connects Your Entire Business
@@ -45,9 +44,9 @@ The CTA should link to the existing relevant Optimax product or inquiry page. Re
 
 ## 4. YouTube Integration
 
-Implement the video using an HTML iframe.
+Implement the video using the YouTube IFrame Player API (which uses an HTML iframe).
 
-Use this URL structure:
+Use this embed URL structure:
 
 https://www.youtube.com/embed/VIDEO_ID
 
@@ -63,12 +62,14 @@ Requirements:
 - Include the necessary permissions for video playback.
 - Use `loading="lazy"` where appropriate.
 - Add `referrerPolicy="strict-origin-when-cross-origin"`.
+- Use the YouTube IFrame Player API to enforce the 15-second preview limit and
+  detect when the preview ends.
 
 Example implementation:
 
 ```jsx
 <iframe
-  src="https://www.youtube.com/embed/VTntzBr227k"
+  src="https://www.youtube.com/embed/VTntzBr227k?enablejsapi=1&controls=0&disablekb=1&end=15"
   title="Optimax Platform Demonstration"
   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
   allowFullScreen
@@ -77,7 +78,28 @@ Example implementation:
 />
 ```
 
-Do not enable autoplay with sound.
+The snippet shows the required player configuration; initialize it with the
+IFrame Player API and handle the 15-second stop and prompt in the application.
+
+Do not enable autoplay with sound. Do not allow the user to seek past the
+15-second preview limit.
+
+### 15-second preview and full-video destination
+
+- Play only the first 15 seconds of the video in the embedded player.
+- At 15 seconds, pause playback and replace/cover the player with a clear
+  prompt such as **"Want to watch the full video?"** and a
+  **"Watch on YouTube"** button.
+- The button must open the company's official YouTube channel/page, using the
+  channel URL supplied for the project. Do not link to a personal channel,
+  unrelated YouTube page, or an invented URL.
+- Open the company YouTube page in a new tab with
+  `target="_blank"` and `rel="noopener noreferrer"`.
+- Keep the company channel URL configurable alongside the video ID.
+- The preview limit must not be bypassable through player controls or seeking.
+- If the player API fails to load, show a clear fallback and the same link to
+  the official company YouTube page; do not silently make the full video
+  playable in the embed.
 
 ## 5. Video Container Styling
 
@@ -102,8 +124,11 @@ Optimize the implementation for performance.
 - Lazy-load the YouTube iframe.
 - Avoid loading the YouTube player before the section is needed.
 - Consider a lightweight thumbnail with a play button that loads the iframe only after user interaction.
+- Do not load the player until the visitor starts the preview, if using a
+  thumbnail-based approach.
 - Ensure the video does not cause layout shifts.
-- Provide a fallback message if the video cannot load.
+- Provide a fallback message and company YouTube page link if the player cannot
+  load or the preview cannot be started.
 - Avoid unnecessary JavaScript dependencies.
 
 If using a thumbnail-based approach, ensure the play button is keyboard accessible and has an appropriate accessible label.
@@ -150,13 +175,18 @@ Mobile:
 The implementation is complete when:
 
 1. The Optimax Showcase section contains the YouTube demonstration.
-2. The video plays directly within the website.
-3. Fullscreen playback works.
-4. The video remains responsive across desktop, tablet, and mobile.
-5. The section follows the existing Optimax brand identity.
-6. The implementation does not negatively affect page performance.
-7. No existing landing page functionality is broken.
-8. The page builds successfully without errors.
+2. The embedded preview plays no more than the first 15 seconds and cannot be
+   extended by seeking or player controls.
+3. At the 15-second limit, playback stops and a prompt offers to watch the
+   full video on the company's official YouTube page.
+4. The prompt opens only the configured company YouTube page in a new tab.
+5. Fullscreen playback works during the preview, without bypassing the
+   15-second limit.
+6. The video remains responsive across desktop, tablet, and mobile.
+7. The section follows the existing Optimax brand identity.
+8. The implementation does not negatively affect page performance.
+9. No existing landing page functionality is broken.
+10. The page builds successfully without errors.
 
 ## 11. Final Validation
 
@@ -165,6 +195,9 @@ After implementation:
 - Run the project's build command.
 - Check browser console errors.
 - Test video playback.
+- Confirm playback stops at 15 seconds and seeking cannot bypass the limit.
+- Confirm the full-video prompt opens the configured official company YouTube
+  page, and no other YouTube destination is used.
 - Test fullscreen functionality.
 - Verify mobile and tablet layouts.
 - Confirm that the iframe uses the correct YouTube embed URL.
