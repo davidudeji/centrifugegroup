@@ -3,27 +3,28 @@ import { persist } from 'zustand/middleware'
 import type { User, UserRole } from '../types'
 
 export const DEMO_ADMIN_USER: User = {
-  id: 'usr-admin-1',
-  name: 'Kelechi Nwosu',
-  email: 'admin@centrifugegroup.co',
-  role: 'super_admin',
-  avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
+  id: "usr-admin-1",
+  name: "Admin User",
+  email: "admin@centrifugegroup.co",
+  role: "super_admin",
+  avatar:
+    "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
   permissions: [
-    'products.read',
-    'products.create',
-    'products.update',
-    'products.delete',
-    'orders.read',
-    'orders.update',
-    'inventory.read',
-    'inventory.update',
-    'customers.read',
-    'analytics.read',
-    'settings.update',
-    'projects.manage'
+    "products.read",
+    "products.create",
+    "products.update",
+    "products.delete",
+    "orders.read",
+    "orders.update",
+    "inventory.read",
+    "inventory.update",
+    "customers.read",
+    "analytics.read",
+    "settings.update",
+    "projects.manage",
   ],
-  createdAt: '2023-01-01T00:00:00Z'
-}
+  createdAt: "2023-01-01T00:00:00Z",
+};
 
 export const DEMO_CUSTOMER_USER: User = {
   id: 'usr-cust-1',

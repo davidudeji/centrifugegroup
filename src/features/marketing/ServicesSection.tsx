@@ -137,7 +137,7 @@ export const ServicesSection: React.FC = () => {
             </h2>
             <p className="mt-4 max-w-[560px] text-[1rem] leading-[1.75]" style={{ color: 'rgba(191,219,254,0.62)' }}>
               From application design and systems integration to cloud operations and enterprise
-              advisory, we support every stage of digital evolution.
+              advisory, we support every digital journey.
             </p>
           </div>
           <Link

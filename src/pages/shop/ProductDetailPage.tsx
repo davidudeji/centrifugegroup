@@ -19,6 +19,7 @@ import {
 import { Button } from '../../components/ui/Button'
 import { Badge } from '../../components/ui/Badge'
 import { formatProductPrice, sanitizeProductDescription } from '../../utils/productCatalog'
+import { ProductShareButton } from '../../features/shop/components/ProductShareButton'
 
 export const ProductDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>()
@@ -95,7 +96,9 @@ export const ProductDetailPage: React.FC = () => {
     <div className="w-full text-left">
       <SEO
         title={`${product.name} | Centrifuge Store`}
-        description={product.shortDescription}
+        description={product.shortDescription || product.seoDescription}
+        image={product.images[0]}
+        type="product"
       />
 
       {/* Breadcrumb Bar */}
@@ -242,6 +245,7 @@ export const ProductDetailPage: React.FC = () => {
                   >
                     <Heart className={`h-5 w-5 ${isWishlisted ? 'fill-current' : ''}`} />
                   </button>
+                  <ProductShareButton product={product} variant="full" />
                 </div>
                 </div>
               ) : (
@@ -251,16 +255,19 @@ export const ProductDetailPage: React.FC = () => {
                       ? 'This item is not currently available for online purchase.'
                       : 'Contact Centrifuge for current pricing and availability.'}
                   </p>
-                  {product.sourceUrl && (
-                    <a
-                      href={product.sourceUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#0756A5] hover:underline"
-                    >
-                      Enquire about this product <ExternalLink className="h-4 w-4" />
-                    </a>
-                  )}
+                  <div className="flex flex-wrap items-center gap-3">
+                    {product.sourceUrl && (
+                      <a
+                        href={product.sourceUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 text-sm font-semibold text-[#0756A5] hover:underline"
+                      >
+                        Enquire about this product <ExternalLink className="h-4 w-4" />
+                      </a>
+                    )}
+                    <ProductShareButton product={product} variant="full" />
+                  </div>
                 </div>
               )}
 
