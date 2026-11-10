@@ -3,11 +3,17 @@ import React, { useEffect } from 'react'
 export interface SEOProps {
   title: string
   description?: string
+  /** Absolute URL of the primary image (used for OG and Twitter cards) */
+  image?: string
+  /** OG type — defaults to 'website'; use 'product' for product pages */
+  type?: string
 }
 
 export const SEO: React.FC<SEOProps> = ({
   title,
   description = 'Centrifuge Group designs and delivers enterprise software, healthcare platforms, logistics systems, and digital solutions that solve complex operational problems.',
+  image,
+  type = 'website',
 }) => {
   useEffect(() => {
     const fullTitle = title.includes('Centrifuge')
@@ -29,20 +35,31 @@ export const SEO: React.FC<SEOProps> = ({
     }
     canonical.href = canonicalUrl
 
-    const setMeta = (property: string, content: string) => {
-      let meta = document.querySelector<HTMLMetaElement>(`meta[property="${property}"]`)
+    // Helper: set or create a meta tag by property (og:*) or name (twitter:*)
+    const setMeta = (attr: 'property' | 'name', key: string, content: string) => {
+      let meta = document.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`)
       if (!meta) {
         meta = document.createElement('meta')
-        meta.setAttribute('property', property)
+        meta.setAttribute(attr, key)
         document.head.appendChild(meta)
       }
       meta.content = content
     }
-    setMeta('og:title', fullTitle)
-    setMeta('og:description', description)
-    setMeta('og:url', canonicalUrl)
-    setMeta('og:type', 'website')
-  }, [title, description])
+
+    // Open Graph
+    setMeta('property', 'og:title', fullTitle)
+    setMeta('property', 'og:description', description)
+    setMeta('property', 'og:url', canonicalUrl)
+    setMeta('property', 'og:type', type)
+    setMeta('property', 'og:site_name', 'Centrifuge Group')
+    if (image) setMeta('property', 'og:image', image)
+
+    // Twitter / X Cards
+    setMeta('name', 'twitter:card', image ? 'summary_large_image' : 'summary')
+    setMeta('name', 'twitter:title', fullTitle)
+    setMeta('name', 'twitter:description', description)
+    if (image) setMeta('name', 'twitter:image', image)
+  }, [title, description, image, type])
 
   return null
 }

@@ -9,6 +9,7 @@ import { shopCategories } from '../../data/shopCatalog'
 import { ArrowRight, Search, ShoppingBag } from 'lucide-react'
 import { Button } from '../../components/ui/Button'
 import { formatProductPrice } from '../../utils/productCatalog'
+import { ProductShareButton } from '../../features/shop/components/ProductShareButton'
 
 export const ShopPage: React.FC = () => {
   const [products, setProducts] = useState<Product[]>([])
@@ -279,21 +280,24 @@ export const ShopPage: React.FC = () => {
                         )}
                       </div>
 
-                      {prod.priceAvailable && prod.purchasable !== false ? (
-                        <Button
-                          variant="secondary"
-                          size="sm"
-                          className="shrink-0"
-                          onClick={(e) => handleAddToCart(prod, e)}
-                          leftIcon={<ShoppingBag className="h-3.5 w-3.5" />}
-                        >
-                          Add to Cart
-                        </Button>
-                      ) : (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#FDBA74]">
-                          Enquiry only <ArrowRight className="h-3 w-3" />
-                        </span>
-                      )}
+                      <div className="flex items-center gap-2 shrink-0">
+                        <ProductShareButton product={prod} variant="icon" className="border-white/10 text-[#8BA4C8] hover:text-white hover:bg-white/[0.08] hover:border-white/20" />
+                        {prod.priceAvailable && prod.purchasable !== false ? (
+                          <Button
+                            variant="secondary"
+                            size="sm"
+                            className="shrink-0"
+                            onClick={(e) => handleAddToCart(prod, e)}
+                            leftIcon={<ShoppingBag className="h-3.5 w-3.5" />}
+                          >
+                            Add to Cart
+                          </Button>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#FDBA74]">
+                            Enquiry only <ArrowRight className="h-3 w-3" />
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </Link>
