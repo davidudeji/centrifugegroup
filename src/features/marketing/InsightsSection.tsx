@@ -32,9 +32,8 @@ export const InsightsSection: React.FC = () => {
           {mockArticles.map((art, i) => (
             <article
               key={art.id}
-              className={`group flex flex-col overflow-hidden rounded-[16px] border border-[#E8EDF3] bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0756A5]/18 hover:shadow-[0_16px_40px_rgba(7,86,165,0.08)] ${
-                i === 1 ? "md:mt-6" : ""
-              }`}
+              className={`group flex flex-col overflow-hidden rounded-[16px] border border-[#E8EDF3] bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0756A5]/18 hover:shadow-[0_16px_40px_rgba(7,86,165,0.08)] ${i === 1 ? "md:mt-6" : ""
+                }`}
             >
               {/* Image */}
               <div className="relative h-48 overflow-hidden bg-[#F1F5F9]">
@@ -75,7 +74,7 @@ export const InsightsSection: React.FC = () => {
                   to={`/insights/${art.slug}`}
                   className="inline-flex items-center gap-1 text-[0.8125rem] font-semibold text-[#0756A5] transition-colors hover:text-[#073B70]"
                 >
-                  <span>Read</span>
+                  <span>Read more</span>
                   <ArrowRight className="h-3 w-3" />
                 </Link>
               </div>
