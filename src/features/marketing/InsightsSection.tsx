@@ -74,7 +74,7 @@ export const InsightsSection: React.FC = () => {
                   to={`/insights/${art.slug}`}
                   className="inline-flex items-center gap-1 text-[0.8125rem] font-semibold text-[#0756A5] transition-colors hover:text-[#073B70]"
                 >
-                  <span>Read more</span>
+                  <span>Read</span>
                   <ArrowRight className="h-3 w-3" />
                 </Link>
               </div>
