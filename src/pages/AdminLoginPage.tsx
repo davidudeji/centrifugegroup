@@ -51,7 +51,7 @@ export const AdminLoginPage: React.FC = () => {
           </Link>
 
           <div className="flex items-center justify-center gap-2 mb-3">
-            <Terminal className="h-4 w-4 text-[#008DDA]" aria-hidden="true" />
+
             <span className="text-xs font-mono font-bold text-[#008DDA] tracking-widest uppercase">Admin Access</span>
           </div>
 

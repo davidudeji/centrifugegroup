@@ -1,7 +1,12 @@
 // src/config/adminCredentials.ts
 // ─────────────────────────────────────────────────────────────────
-// ADMIN CREDENTIALS — hardcoded for internal prototype use only.
-// Change ADMIN_PASSWORD before any public deployment.
+// ADMIN CREDENTIALS — read from environment variables at build time.
+//
+// Set VITE_ADMIN_USERNAME and VITE_ADMIN_PASSWORD in your .env file
+// (never commit .env — it is already in .gitignore).
+//
+// On Netlify / Vercel: add these as Environment Variables in the
+// project dashboard so values are injected securely at build time.
 //
 // RULES:
 //   - Only authStore.ts should import from this file.
@@ -10,7 +15,6 @@
 // ─────────────────────────────────────────────────────────────────
 
 export const ADMIN_CREDENTIALS = {
-  username: 'admin@centrifugegroup',
-  password: 'Admin2026',   // ← Change this before deploying
+  username: import.meta.env.VITE_ADMIN_USERNAME ?? '',
+  password: import.meta.env.VITE_ADMIN_PASSWORD ?? '',
 } as const
-
