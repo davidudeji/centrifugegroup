@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 
-const propertyId = import.meta.env.VITE_TAWK_PROPERTY_ID?.trim()
-const widgetId = import.meta.env.VITE_TAWK_WIDGET_ID?.trim()
+const propertyId = '65a7cdc10ff6374032c16024'
+const widgetId = '1hkbnnh2p'
 const scriptId = 'tawk-messenger-script'
 const humanRequestTag = 'human-request'
 const humanRequestEvent = 'human-agent-requested'
