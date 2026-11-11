@@ -43,9 +43,9 @@ export const OptimaxPage: React.FC = () => {
         description="Optimax connects commerce, finance, HR, inventory, analytics, and business operations into one unified enterprise platform."
       />
 
-      {/* â”€â”€â”€ Hero Header â”€â”€â”€ */}
+      {/*  Hero Header */}
       <section className="dark-section-hero pt-32 pb-20 sm:pt-36 sm:pb-24">
-<div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl space-y-4">
             <h1 className="text-[32px] sm:text-[44px] font-bold text-[#F0F4FF] tracking-tight leading-[1.2]">
               Optimax ERP: Your Entire Enterprise Connected
@@ -118,7 +118,7 @@ export const OptimaxPage: React.FC = () => {
               MODULAR ARCHITECTURE
             </span>
             <h2 className="text-[28px] sm:text-[34px] font-bold text-[#F0F4FF] tracking-tight mt-2">
-              Eight Turnkey Enterprise Capabilities
+              Eight Enterprise Capabilities
             </h2>
             <p className="text-[14px] text-[#8BA4C8] mt-2">
               Deploy individually as specialized point solutions or connected as a full corporate enterprise stack.

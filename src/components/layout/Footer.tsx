@@ -113,11 +113,10 @@ const FooterColumn: React.FC<FooterColumnProps> = ({ heading, links, highlight }
         <li key={link.href}>
           <Link
             to={link.href}
-            className={`text-[#8BAACC] transition-colors hover:text-[#E87916] ${
-              link.label === highlight
+            className={`text-[#8BAACC] transition-colors hover:text-[#E87916] ${link.label === highlight
                 ? 'font-medium'
                 : ''
-            }`}
+              }`}
           >
             {link.label}
           </Link>
@@ -257,10 +256,7 @@ export const Footer: React.FC = () => {
         </p>
         <div className="flex items-center gap-5">
           <Link to="/contact" className="text-[#8BAACC] hover:text-[#E87916] transition-colors">Security Disclosure</Link>
-          <Link to="/admin" className="inline-flex items-center gap-1 text-[#8BAACC] hover:text-[#E87916] transition-colors">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            <span>Admin</span>
-          </Link>
+
         </div>
       </div>
     </footer>

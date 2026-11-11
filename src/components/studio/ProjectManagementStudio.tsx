@@ -112,7 +112,7 @@ export const ProjectManagementStudio: React.FC = () => {
             <span>&gt;</span>
             <span className="text-[#0F2C59] font-bold">Project Development & Management</span>
           </div>
-          <h1 className="text-[26px] sm:text-[32px] font-bold text-[#0F2C59] tracking-tight">
+          <h1 className="text-[26px] sm:text-[32px] font-bold text-[#fff] tracking-tight">
             Delivery Framework & Project Governance Dashboard
           </h1>
           <p className="text-xs sm:text-[13px] text-[#64748B] mt-0.5">
@@ -120,28 +120,7 @@ export const ProjectManagementStudio: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              setIsRefreshing(true)
-              window.setTimeout(() => setIsRefreshing(false), 400)
-            }}
-            leftIcon={<RefreshCw className="h-3.5 w-3.5" />}
-            isLoading={isRefreshing}
-          >
-            Refresh Dashboard
-          </Button>
 
-          <Button
-            variant="primary"
-            size="sm"
-            leftIcon={<Play className="h-3.5 w-3.5 fill-current" />}
-          >
-            Start Review Cycle
-          </Button>
-        </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -149,9 +128,8 @@ export const ProjectManagementStudio: React.FC = () => {
           <div key={label} className="rounded-[8px] bg-[#FFFFFF] border border-[#E2E8F0] p-6 hover:border-[#CBD5E1]">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">{label}</span>
-              <div className={`h-8 w-8 rounded-[4px] flex items-center justify-center ${
-                tone === 'emerald' ? 'bg-[#10B981]/10 text-[#10B981]' : tone === 'sky' ? 'bg-[#008DDA]/10 text-[#008DDA]' : 'bg-[#0F2C59]/10 text-[#0F2C59]'
-              }`}>
+              <div className={`h-8 w-8 rounded-[4px] flex items-center justify-center ${tone === 'emerald' ? 'bg-[#10B981]/10 text-[#10B981]' : tone === 'sky' ? 'bg-[#008DDA]/10 text-[#008DDA]' : 'bg-[#0F2C59]/10 text-[#0F2C59]'
+                }`}>
                 <Icon className="h-4.5 w-4.5" />
               </div>
             </div>
@@ -184,22 +162,20 @@ export const ProjectManagementStudio: React.FC = () => {
 
         <div className="grid grid-cols-1 xl:grid-cols-[1.4fr_1fr] gap-6 p-6">
           <div className="space-y-3">
-            {[1,2,3,4,5].map((step) => {
+            {[1, 2, 3, 4, 5].map((step) => {
               const isActive = selectedStep === step
               return (
                 <button
                   key={step}
                   type="button"
                   onClick={() => setSelectedStep(step as StepKey)}
-                  className={`w-full rounded-[6px] border p-4 text-left transition-colors ${
-                    isActive ? 'border-[#008DDA] bg-[#008DDA]/5' : 'border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#CBD5E1]'
-                  }`}
+                  className={`w-full rounded-[6px] border p-4 text-left transition-colors ${isActive ? 'border-[#008DDA] bg-[#008DDA]/5' : 'border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#CBD5E1]'
+                    }`}
                 >
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
-                      <div className={`h-8 w-8 rounded-[4px] flex items-center justify-center text-xs font-bold ${
-                        isActive ? 'bg-[#008DDA] text-white' : 'bg-[#E2E8F0] text-[#475569]'
-                      }`}>
+                      <div className={`h-8 w-8 rounded-[4px] flex items-center justify-center text-xs font-bold ${isActive ? 'bg-[#008DDA] text-white' : 'bg-[#E2E8F0] text-[#475569]'
+                        }`}>
                         {step}
                       </div>
                       <div>
