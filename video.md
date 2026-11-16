@@ -126,12 +126,20 @@ Optimize the implementation for performance.
 - Consider a lightweight thumbnail with a play button that loads the iframe only after user interaction.
 - Do not load the player until the visitor starts the preview, if using a
   thumbnail-based approach.
+- Show the configured video's YouTube thumbnail inside the 16:9 video frame as
+  its poster before playback. Place the play button over the thumbnail and
+  replace it with the player in the same frame after activation.
+- Do not add a separate video-thumbnail gallery outside the video frame.
 - Ensure the video does not cause layout shifts.
 - Provide a fallback message and company YouTube page link if the player cannot
   load or the preview cannot be started.
 - Avoid unnecessary JavaScript dependencies.
 
-If using a thumbnail-based approach, ensure the play button is keyboard accessible and has an appropriate accessible label.
+If using a thumbnail-based approach, ensure the play button is keyboard
+accessible and has an appropriate accessible label. Derive the poster from the
+configured video ID (for example,
+`https://i.ytimg.com/vi/VIDEO_ID/hqdefault.jpg`) so it always matches the video
+being previewed.
 
 ## 7. Responsive Design
 
@@ -186,7 +194,11 @@ The implementation is complete when:
 7. The section follows the existing Optimax brand identity.
 8. The implementation does not negatively affect page performance.
 9. No existing landing page functionality is broken.
-10. The page builds successfully without errors.
+10. Before playback, the company's video thumbnail and play button appear
+    inside the video frame; activating it replaces the poster with the player.
+11. The preview does not show a separate thumbnail gallery outside the video
+    frame.
+12. The page builds successfully without errors.
 
 ## 11. Final Validation
 
