@@ -418,9 +418,7 @@ export const AdminLayout: React.FC = () => {
           </div>
         )}
 
-        {/* â”€â”€â”€ Fluid Right-Side Workspace Canvas (UI/UX Spec Â§2.1) â”€â”€â”€
-            Gutter Width: 24px fixed. Outer Page Margins: 32px fixed.
-        â”€â”€â”€ */}
+      
         <main className="flex-1 overflow-y-auto p-6 sm:p-8 bg-[#F5F7FA]">
           <div className="max-w-[1440px] mx-auto">
             <Outlet />

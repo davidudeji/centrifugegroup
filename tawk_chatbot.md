@@ -7,7 +7,7 @@ Specify the existing customer-support chat integration and the requirements for 
 ## 2. Current implementation
 
 - `src/components/chatbot/TawkChatWidget.tsx` injects the official Tawk.to embed script from `https://embed.tawk.to/`.
-- The property ID and widget ID are read from `VITE_TAWK_PROPERTY_ID` and `VITE_TAWK_WIDGET_ID`, then whitespace is trimmed.
+- The property ID and widget ID are defined directly in `src/components/chatbot/TawkChatWidget.tsx`; they are not read from environment variables.
 - If either value is missing, or a script with the `tawk-messenger-script` ID already exists, the component does not inject another script.
 - Before loading, the component initializes `window.Tawk_API` and `window.Tawk_LoadStart`. The script is asynchronous and is appended to the document head.
 - A script load error is logged and the failed script element is removed. There is no automatic retry or custom in-app error UI.
@@ -20,7 +20,7 @@ Specify the existing customer-support chat integration and the requirements for 
 1. Provide visitors with a consistent way to start a support conversation from the public website.
 2. Load the vendor widget only when valid configuration is supplied, without blocking page rendering or breaking the site if the vendor script fails.
 3. Keep the widget mounted consistently during navigation among public pages and avoid duplicate script injection.
-4. Keep configuration and any future webhook secrets out of client-side code.
+4. Keep public widget identifiers in source code and any future webhook secrets out of client-side code.
 5. Make the actual implementation status and configuration steps clear to developers and site operators.
 
 ## 4. Scope
@@ -28,7 +28,7 @@ Specify the existing customer-support chat integration and the requirements for 
 ### In scope
 
 - Tawk.to widget loading and public-site availability.
-- Environment configuration for the Tawk.to property and widget IDs.
+- Source-code configuration for the Tawk.to property and widget IDs.
 - Safe, asynchronous integration with the existing React application lifecycle.
 - Basic operational error visibility and checks for correct route coverage.
 - Documenting the boundary between the frontend widget and optional server-side webhook processing.
@@ -45,11 +45,10 @@ Specify the existing customer-support chat integration and the requirements for 
 
 ### FR-1: Configuration
 
-- Read `VITE_TAWK_PROPERTY_ID` and `VITE_TAWK_WIDGET_ID` from the frontend environment.
-- Trim whitespace from both values.
+- Define the Tawk.to property ID and widget ID directly in `src/components/chatbot/TawkChatWidget.tsx`.
+- Do not require either ID to be provided through a frontend environment file or deployment environment variable.
 - Enable the widget only when both values are non-empty.
-- Document that Vite `VITE_` variables are public build-time configuration. They may contain widget identifiers, but must never contain a webhook signing secret or other credential.
-- Provide example environment entries with placeholder values, not real property identifiers.
+- Treat the IDs as public widget configuration, not credentials. Never place a webhook signing secret or other credential in frontend source.
 
 ### FR-2: Script loading
 
@@ -95,8 +94,8 @@ Specify the existing customer-support chat integration and the requirements for 
 
 ## 7. Acceptance criteria
 
-1. With either ID missing or blank, the app renders normally and does not append the Tawk.to script.
-2. With both IDs configured, one asynchronous Tawk.to embed script is added with the configured IDs.
+1. With either ID missing or blank in the component source, the app renders normally and does not append the Tawk.to script.
+2. With both IDs defined in the component source, one asynchronous Tawk.to embed script is added with those IDs.
 3. A script load failure is observable in logs and does not crash the app or leave a stale failed script element.
 4. Loading a public page and navigating across public routes results in no more than one widget script and one widget instance.
 5. The widget is present on public marketing and shop routes, and absent on standalone login and admin routes.
@@ -108,20 +107,13 @@ Specify the existing customer-support chat integration and the requirements for 
 
 ## 8. Configuration and operations
 
-Set these values in the frontend environment for local development and in the deployment platform's build environment for production:
-
-```dotenv
-VITE_TAWK_PROPERTY_ID=your-property-id
-VITE_TAWK_WIDGET_ID=your-widget-id
-```
-
-Obtain both identifiers from the Tawk.to dashboard's chat widget settings. Rebuild/redeploy the frontend after changing Vite environment variables. Configure appearance, greetings, availability, and offline behavior in the Tawk.to dashboard. Also configure staff routing/notifications for the `human-request` tag and verify the handoff and unavailable-agent response with test chats.
+Set the Tawk.to property ID and widget ID directly in `src/components/chatbot/TawkChatWidget.tsx`, using the values from the Tawk.to dashboard's chat widget settings. These public identifiers are part of the frontend source and are not secrets. Rebuild/redeploy the frontend after changing either ID. Configure appearance, greetings, availability, and offline behavior in the Tawk.to dashboard. Also configure staff routing/notifications for the `human-request` tag and verify the handoff and unavailable-agent response with test chats.
 
 For production, verify the deployed site over HTTPS, confirm the widget loads on representative public routes, and test the behavior when the vendor script is blocked or unavailable.
 
 ## 9. Implementation notes and gaps
 
-- The existing component already covers environment gating, asynchronous loading, global initialization, and a duplicate-script guard.
+- The component covers configuration gating, asynchronous loading, global initialization, and a duplicate-script guard. Keep the IDs defined in source code rather than reading them from environment variables.
 - The frontend recognizes common requests for a human in visitor messages and marks the chat using Tawk.to's `addTags` and `addEvent` APIs. It does not send the message text, directly assign an agent, or guarantee that staff are notified.
 - Tawk.to dashboard setup is still required for staff routing/notifications, bot handoff, agent availability, and the offline fallback. Test these behaviors in the dashboard before promising live-agent response.
 - Before describing the integration as complete, verify the current failed-load handling against the repository's logging conventions and test it in a browser.

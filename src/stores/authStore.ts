@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { User, UserRole } from '../types'
+import { ADMIN_CREDENTIALS } from '../config/adminCredentials'
 
 export const DEMO_ADMIN_USER: User = {
   id: "usr-admin-1",
@@ -40,7 +41,7 @@ interface AuthState {
   user: User | null
   isAuthenticated: boolean
   isLoading: boolean
-  login: (email: string, password?: string, role?: UserRole) => Promise<boolean>
+  login: (username: string, password: string, role?: UserRole) => Promise<boolean>
   logout: () => void
   hasPermission: (permission: string) => boolean
 }
@@ -48,27 +49,29 @@ interface AuthState {
 export const useAuthStore = create<AuthState>()(
   persist(
     (set, get) => ({
-      user: DEMO_ADMIN_USER, // Default to demo admin for seamless evaluation
-      isAuthenticated: true,
+      user: null,
+      isAuthenticated: false,
       isLoading: false,
 
-      login: async (email: string, _password?: string, role: UserRole = 'super_admin') => {
+      login: async (username: string, password: string, _role?: UserRole) => {
         set({ isLoading: true })
         // Simulate network latency
         await new Promise((resolve) => setTimeout(resolve, 400))
 
-        if (role === 'customer' || email.includes('customer') || email.includes('bello')) {
-          set({ user: DEMO_CUSTOMER_USER, isAuthenticated: true, isLoading: false })
+        // Verify credentials against the config file — never accept blank fields
+        const isValid =
+          username.trim() !== '' &&
+          password !== '' &&
+          username.trim() === ADMIN_CREDENTIALS.username &&
+          password === ADMIN_CREDENTIALS.password
+
+        if (isValid) {
+          set({ user: DEMO_ADMIN_USER, isAuthenticated: true, isLoading: false })
           return true
         }
 
-        const adminUser = {
-          ...DEMO_ADMIN_USER,
-          email,
-          role,
-        }
-        set({ user: adminUser, isAuthenticated: true, isLoading: false })
-        return true
+        set({ isLoading: false })
+        return false
       },
 
       logout: () => {
@@ -83,7 +86,12 @@ export const useAuthStore = create<AuthState>()(
       }
     }),
     {
-      name: 'centrifuge-auth-storage'
+      name: 'centrifuge-auth-storage',
+      // Only persist session flags — never the credentials themselves
+      partialize: (state) => ({
+        user: state.user,
+        isAuthenticated: state.isAuthenticated,
+      }),
     }
   )
 )

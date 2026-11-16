@@ -49,7 +49,7 @@ A React + TypeScript web platform for Centrifuge Group, an enterprise software a
 
 **Tawk.to chat and webhook flow**
 
-1. The frontend loads Tawk.to's official widget script when `VITE_TAWK_PROPERTY_ID` and `VITE_TAWK_WIDGET_ID` are configured.
+1. The frontend loads Tawk.to's official widget script using the property and widget IDs defined in `src/components/chatbot/TawkChatWidget.tsx`.
 2. Tawk.to sends selected chat and ticket events to `POST /tawk-webhook`.
 3. The Express endpoint verifies `X-Tawk-Signature` using HMAC-SHA1 over the exact raw JSON request body and `TAWK_WEBHOOK_SECRET`.
 4. Verified events are acknowledged with HTTP 200; the server logs only the event name and retry-stable `X-Hook-Event-Id`, not visitor or transcript contents.
@@ -92,9 +92,4 @@ Configure the webhook URL and selected events in the Tawk.to dashboard. The endp
 
 ### 1. Run the frontend
 
-Set these values in the root `.env` file using the IDs from **Tawk.to Admin > Channels > Chat Widget**:
-
-```dotenv
-VITE_TAWK_PROPERTY_ID=your-property-id
-VITE_TAWK_WIDGET_ID=your-widget-id
-`H
+The Tawk.to property and widget IDs are defined in `src/components/chatbot/TawkChatWidget.tsx`. Update those source-code constants with the IDs from **Tawk.to Admin > Channels > Chat Widget** when changing the configured widget.
