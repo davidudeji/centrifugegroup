@@ -29,7 +29,8 @@ const pillars = [
 ]
 
 const OPTIMAX_VIDEO_ID = 'VTntzBr227k'
-const COMPANY_YOUTUBE_URL = 'http://www.youtube.com/@OptimaXSuites'
+const OPTIMAX_VIDEO_TITLE = 'Optimax Platform Demonstration'
+const COMPANY_YOUTUBE_URL = 'https://www.youtube.com/@OptimaXSuites'
 const PREVIEW_DURATION_SECONDS = 15
 
 interface YouTubePlayer {
@@ -103,10 +104,6 @@ const loadYouTubeIframeApi = () => {
 }
 
 export const OptimaxShowcaseSection: React.FC = () => {
-  const optimaxDashboard = new URL(
-    "../../assets/optimax sales dashboard.PNG",
-    import.meta.url,
-  ).href;
   const [activeModule, setActiveModule] = useState("finance");
   const [hasStartedPreview, setHasStartedPreview] = useState(false)
   const [previewStatus, setPreviewStatus] = useState<
@@ -169,7 +166,7 @@ export const OptimaxShowcaseSection: React.FC = () => {
           events: {
             onReady: ({ target }) => {
               const iframe = target.getIframe()
-              iframe.title = 'Optimax Platform Demonstration'
+              iframe.title = OPTIMAX_VIDEO_TITLE
               iframe.referrerPolicy = 'strict-origin-when-cross-origin'
               iframe.setAttribute('loading', 'lazy')
               target.playVideo()
@@ -249,12 +246,13 @@ export const OptimaxShowcaseSection: React.FC = () => {
                   setPreviewStatus('loading')
                   setHasStartedPreview(true)
                 }}
-                aria-label="Play Optimax platform demonstration"
+                aria-label={`Play ${OPTIMAX_VIDEO_TITLE}`}
                 className="group absolute inset-0 flex h-full w-full items-center justify-center overflow-hidden bg-[#0B1F33] text-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-[-6px] focus-visible:outline-[#FBBF24]"
               >
                 <img
-                  src={optimaxDashboard}
+                  src={`https://i.ytimg.com/vi/${OPTIMAX_VIDEO_ID}/hqdefault.jpg`}
                   alt=""
+                  loading="lazy"
                   className="absolute inset-0 h-full w-full object-cover object-top opacity-70 transition-transform duration-500 group-hover:scale-[1.02]"
                 />
                 <span
